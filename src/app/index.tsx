@@ -357,6 +357,7 @@ const HOME_FAQ: FaqItem[] = [
 
 const CARDS: CardLink[] = [
   { href: '/increase-rating', title: 'How do I increase my rating?', sub: 'What it takes to reach your next rating, the official ways to raise it, and common VA ratings explained.', cta: 'Increase my rating →' },
+  { href: '/conditions', title: 'How is my condition rated?', sub: 'Tinnitus, PTSD, back, sleep apnea and more: what each rating requires and pays.', cta: 'VA ratings by condition →' },
   { href: '/back-pay', title: 'What’s my back pay?', sub: 'Month by month from your effective date.', cta: 'Back pay estimator →' },
   { href: '/abroad', title: 'Can I live abroad on this?', sub: 'What your payment covers in popular countries.', cta: 'Abroad tool →' },
 ];

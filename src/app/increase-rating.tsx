@@ -5,7 +5,8 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { ProfileStrip } from '@/components/ProfileStrip';
 import { Btn, Fine, Hero, Night, PageHead, Panel, PanelTitle, TextLink, Track, Wrap, useUi } from '@/components/ui';
-import { ABR_URL, BODY_SYSTEMS, COMMON_RATINGS, DBQ_URL, RATING_SCHEDULE_URL, VERIFIED_LABEL, cfrUrl, type BodySystem } from '@/data/common-ratings';
+import { ABR_URL, BODY_SYSTEMS, DBQ_URL, RATING_SCHEDULE_URL, VERIFIED_LABEL, cfrUrl, type BodySystem } from '@/data/common-ratings';
+import { CONDITIONS } from '@/data/rating-criteria';
 import { delta, money } from '@/lib/format';
 import { F, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
@@ -181,8 +182,8 @@ function Dictionary() {
 
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    const hay = (c: (typeof COMMON_RATINGS)[number]) => `${c.name} ${c.dc} ${c.system} ${c.keywords ?? ''}`.toLowerCase();
-    return COMMON_RATINGS
+    const hay = (c: (typeof CONDITIONS)[number]) => `${c.name} ${c.dc} ${c.system} ${c.keywords ?? ''}`.toLowerCase();
+    return CONDITIONS
       .filter((c) => (!system || c.system === system) && words.every((w) => hay(c).includes(w)))
       .sort((a, b) => (sort === 'highest' ? Math.max(...b.levels) - Math.max(...a.levels) : 0) || a.rank - b.rank);
   }, [q, sort, system]);
@@ -224,7 +225,7 @@ function Dictionary() {
           return (
             <View key={c.dc} style={st.entry}>
               <View style={st.entryTop}>
-                <Text style={st.entryName}>{c.name}</Text>
+                <TextLink href={`/conditions/${c.slug}`} style={st.entryName}>{c.name}</TextLink>
                 <Text style={st.max}>up to {max}%</Text>
               </View>
               <Text style={st.meta}>DC {c.dc} · {c.system}</Text>
@@ -236,6 +237,7 @@ function Dictionary() {
               <Text style={st.what}>{c.what}</Text>
               {c.note ? <Text style={st.note}>{c.note}</Text> : null}
               <View style={st.links}>
+                <TextLink href={`/conditions/${c.slug}`} style={st.small}>Every level explained, with pay →</TextLink>
                 <TextLink href={cfrUrl(c.cfr)} style={st.small}>Full criteria: 38 CFR § {c.cfr} ↗</TextLink>
                 {c.va ? <TextLink href={c.va.href} style={st.small}>{c.va.label} ↗</TextLink> : null}
               </View>

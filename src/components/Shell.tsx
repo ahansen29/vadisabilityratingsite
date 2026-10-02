@@ -13,6 +13,7 @@ import { TextLink, Wrap } from './ui';
 const NAV: [string, string][] = [
   ['/', 'Calculator'],
   ['/increase-rating', 'Increase rating'],
+  ['/conditions', 'Conditions'],
   ['/back-pay', 'Back pay'],
   ['/abroad', 'Abroad'],
   ['/pay-rates', 'Pay chart'],
@@ -287,7 +288,7 @@ function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdated
     <View style={[st.footer, { paddingBottom: 32 + bottom }]}>
       <Wrap>
         <View style={st.footNav} role="navigation" aria-label="Footer">
-          {[['/about', 'About'], ['/privacy', 'Privacy'], ['/disclaimer', 'Disclaimer'], ['/contact', 'Contact'], ['/learn', 'Guides']].map(([href, label]) => (
+          {[['/conditions', 'VA ratings by condition'], ['/about', 'About'], ['/privacy', 'Privacy'], ['/disclaimer', 'Disclaimer'], ['/contact', 'Contact'], ['/learn', 'Guides']].map(([href, label]) => (
             <TextLink key={href} href={href} style={st.footLink}>{label}</TextLink>
           ))}
         </View>

@@ -14,9 +14,10 @@ const data = (f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'));
 execSync('npx expo export --platform web --clear', { cwd: root, stdio: 'inherit', env: { ...process.env, CI: '1' } });
 
 // Expo's route index and the unrendered dynamic-route template aren't real pages.
-for (const f of ['_sitemap.html', 'learn/[slug].html']) rmSync(join(dist, f), { force: true });
+for (const f of ['_sitemap.html', 'learn/[slug].html', 'conditions/[slug].html']) rmSync(join(dist, f), { force: true });
 // Serve /learn itself rather than redirecting to /learn/ (the address in links, canonical and sitemap).
-if (existsSync(join(dist, 'learn/index.html'))) renameSync(join(dist, 'learn/index.html'), join(dist, 'learn.html'));
+for (const dir of ['learn', 'conditions'])
+  if (existsSync(join(dist, dir, 'index.html'))) renameSync(join(dist, dir, 'index.html'), join(dist, `${dir}.html`));
 // Static hosts serve 404.html for unknown addresses.
 if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found.html'), join(dist, '404.html'));
 
@@ -34,8 +35,9 @@ for (const f of htmlFiles(dist)) {
 
 // sitemap.xml: every indexable page. Rates change each December, so lastmod follows rates.json.
 const { lastUpdated } = data('rates.json');
-const pages = ['/', '/increase-rating', '/back-pay', '/abroad', '/pay-rates', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
-  ...data('content.json').guides.map((g) => `/learn/${g.slug}`)];
+const pages = ['/', '/increase-rating', '/conditions', '/back-pay', '/abroad', '/pay-rates', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
+  ...data('content.json').guides.map((g) => `/learn/${g.slug}`),
+  ...readdirSync(join(dist, 'conditions')).filter((f) => f.endsWith('.html')).map((f) => `/conditions/${f.slice(0, -5)}`)];
 const missing = pages.filter((p) => !existsSync(join(dist, p === '/' ? 'index.html' : `${p.slice(1)}.html`)) && !existsSync(join(dist, p.slice(1), 'index.html')));
 if (missing.length) throw new Error(`Sitemap lists pages that weren't built: ${missing.join(', ')}`);
 writeFileSync(join(dist, 'sitemap.xml'),

@@ -5,6 +5,7 @@
 ## Tools
 - [VA disability calculator](https://va-disability-rating.com/): combined rating (VA math, bilateral factor, 4.26(d) rule) and monthly pay with dependents
 - [How to increase your VA rating](https://va-disability-rating.com/increase-rating): what it takes to reach 70/80/90/100%, official ways to raise a rating, and common VA ratings by diagnostic code
+- [VA ratings by condition](https://va-disability-rating.com/conditions): plain-English criteria for every rating level of 23 common conditions (tinnitus, PTSD, back, sleep apnea, migraines and more), from 38 CFR Part 4
 - [VA disability pay chart](https://va-disability-rating.com/pay-rates): current monthly rates for every rating and family combination
 - [VA back pay calculator](https://va-disability-rating.com/back-pay): month-by-month retroactive pay using each year's rates
 - [VA disability abroad](https://va-disability-rating.com/abroad): what the monthly payment covers in 50 countries
