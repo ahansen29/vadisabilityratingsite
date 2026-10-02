@@ -1,11 +1,11 @@
 // Secondary conditions map: pick a condition, see what can cause it and what it can lead to.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useShell } from '@/components/Shell';
 import { Btn, Fine, Hero, PageHead, Panel, PanelTitle, TextLink, Wrap, useUi } from '@/components/ui';
-import { causesOf, DEFAULT_NODE, effectsOf, findNode, MAP_NODES, NODE_NOTES, STRENGTH, type SecondaryLink, type Strength } from '@/data/secondary-links';
+import { causesOf, DEFAULT_NODE, effectsOf, findNode, MAP_NODES, NODE_NOTES, POPULAR, searchNodes, STRENGTH, type SecondaryLink, type Strength } from '@/data/secondary-links';
 import { useViewportWidth } from '@/lib/device';
 import { toolLd } from '@/lib/site';
 import { F, R, type Palette } from '@/lib/theme';
@@ -15,6 +15,7 @@ import { useStyles, useTheme } from '@/lib/themeContext';
 const CHIP_H = 64;
 const GAP = 12;
 const WIDE_MIN = 640; // narrower than this, the map is a stacked list
+const COMPACT = 760; // narrower than this, the picker starts with the most common conditions only
 
 const keyOf = (l: SecondaryLink) => `${l.from}>${l.to}`;
 const nameOf = (id: string) => findNode(id)?.name ?? id;
@@ -35,7 +36,8 @@ export default function SecondaryConditions() {
   const { c } = useLocalSearchParams<{ c?: string }>();
   // The URL holds the chosen condition, so condition pages can link straight to it. The pre-built page shows the
   // default, so hold it until hydration is done (viewport width known) to keep the first render matching the HTML.
-  const hydrated = useViewportWidth() != null;
+  const vw = useViewportWidth();
+  const hydrated = vw != null;
   const id = hydrated && c && MAP_NODES.some((n) => n.id === c) ? c : DEFAULT_NODE;
   const node = findNode(id)!;
   const causes = causesOf(id);
@@ -43,6 +45,12 @@ export default function SecondaryConditions() {
   const [pickedKey, setPickedKey] = useState<string | null>(null);
   const picked = [...effects, ...causes].find((l) => keyOf(l) === pickedKey) ?? effects[0] ?? causes[0];
   const [width, setWidth] = useState(0);
+  const [q, setQ] = useState('');
+  const [showAll, setShowAll] = useState(false);
+  const { C } = useTheme();
+  // Searching shows every match. Otherwise phones (and the pre-built page) start with the most common conditions.
+  const brief = !q && !showAll && (vw == null || vw < COMPACT);
+  const shown = q ? searchNodes(q) : brief ? MAP_NODES.filter((n) => POPULAR.includes(n.id) || n.id === id) : MAP_NODES;
 
   const choose = (next: string, scroll = false) => {
     setPickedKey(null);
@@ -66,15 +74,32 @@ export default function SecondaryConditions() {
       <Wrap style={{ paddingVertical: 28, gap: 20 }}>
         <Panel>
           <PanelTitle>Pick a condition</PanelTitle>
+          <TextInput
+            value={q}
+            onChangeText={setQ}
+            onSubmitEditing={() => { const first = searchNodes(q)[0]; if (first) choose(first.id, true); }}
+            placeholder="Search: foot, sciatica, blood pressure, TBI…"
+            placeholderTextColor={C.muted2}
+            style={st.search}
+            aria-label="Search conditions"
+            autoCorrect={false}
+            returnKeyType="search"
+          />
+          {q ? <Text style={st.count} aria-live="polite">{shown.length ? `${shown.length} ${shown.length === 1 ? 'match' : 'matches'}` : 'No match in this map. Try another word, like “foot” or “nerve”.'}</Text> : null}
           <View style={st.picker}>
-            {MAP_NODES.map((n) => {
+            {shown.map((n) => {
               const on = n.id === id;
               return (
-                <Pressable key={n.id} onPress={() => choose(n.id)} role="button" aria-pressed={on} style={({ pressed }) => [st.pick, on && st.pickOn, pressed && { opacity: 0.7 }]}>
+                <Pressable key={n.id} onPress={() => choose(n.id, !!q || brief)} role="button" aria-pressed={on} style={({ pressed }) => [st.pick, on && st.pickOn, pressed && { opacity: 0.7 }]}>
                   <Text style={[st.pickText, on && st.pickTextOn]}>{n.name}</Text>
                 </Pressable>
               );
             })}
+            {brief ? (
+              <Pressable onPress={() => setShowAll(true)} role="button" aria-expanded={false} style={({ pressed }) => [st.pick, st.more, pressed && { opacity: 0.7 }]}>
+                <Text style={st.moreText}>Show all {MAP_NODES.length} ▾</Text>
+              </Pressable>
+            ) : null}
           </View>
         </Panel>
 
@@ -274,7 +299,11 @@ function Detail({ link, current, onExplore }: { link: SecondaryLink; current: st
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  picker: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  picker: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  search: { fontFamily: F.body, fontSize: 17, color: C.text, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16 },
+  count: { fontFamily: F.body, fontSize: 14, color: C.muted, marginTop: 10 },
+  more: { borderStyle: 'dashed', borderColor: C.steel },
+  moreText: { fontFamily: F.headSemi, fontSize: 14, color: C.steel },
   pick: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   pickOn: { backgroundColor: C.sel, borderColor: C.sel },
   pickText: { fontFamily: F.headSemi, fontSize: 14, color: C.text },

@@ -26,41 +26,42 @@ export type SecondaryNode = {
   id: string;
   name: string;
   page?: string; // slug of the /conditions page, when there is one
+  aka?: string; // other words people search for
 };
 
 // Ids match the /conditions slugs where a page exists.
 export const NODES: SecondaryNode[] = [
-  { id: 'flat-feet', name: 'Flat feet', page: 'flat-feet' },
-  { id: 'plantar-fasciitis', name: 'Plantar fasciitis', page: 'plantar-fasciitis' },
-  { id: 'ankle', name: 'Ankle', page: 'ankle-limited-motion' },
-  { id: 'knee', name: 'Knee', page: 'knee-limited-flexion' },
-  { id: 'hip', name: 'Hip', page: 'hip-limited-flexion' },
-  { id: 'back', name: 'Back or neck', page: 'back-and-neck-strain' },
-  { id: 'shoulder', name: 'Shoulder', page: 'shoulder-limited-motion' },
-  { id: 'radiculopathy', name: 'Radiculopathy (nerve pain in a leg or arm)', page: 'sciatic-nerve-radiculopathy' },
-  { id: 'ptsd', name: 'PTSD', page: 'ptsd' },
-  { id: 'depression', name: 'Depression or anxiety', page: 'ptsd' },
-  { id: 'tbi', name: 'TBI', page: 'tbi' },
-  { id: 'migraines', name: 'Migraines or headaches', page: 'migraines' },
-  { id: 'tinnitus', name: 'Tinnitus', page: 'tinnitus' },
-  { id: 'sleep-apnea', name: 'Sleep apnea', page: 'sleep-apnea' },
-  { id: 'hypertension', name: 'High blood pressure', page: 'hypertension' },
-  { id: 'heart', name: 'Heart disease' },
-  { id: 'kidney', name: 'Kidney disease' },
-  { id: 'diabetes', name: 'Type 2 diabetes', page: 'diabetes-type-2' },
-  { id: 'neuropathy', name: 'Peripheral neuropathy' },
-  { id: 'eye', name: 'Diabetic eye disease' },
-  { id: 'ed', name: 'Erectile dysfunction' },
-  { id: 'gerd', name: 'GERD or stomach irritation', page: 'gerd' },
-  { id: 'ibs', name: 'IBS', page: 'ibs' },
-  { id: 'asthma', name: 'Asthma', page: 'asthma' },
-  { id: 'rhinitis', name: 'Rhinitis', page: 'rhinitis' },
-  { id: 'sinusitis', name: 'Sinusitis', page: 'sinusitis' },
-  { id: 'amputation', name: 'Leg amputation' },
-  { id: 'seizures', name: 'Seizures' },
-  { id: 'parkinsonism', name: 'Parkinsonism' },
-  { id: 'dementia', name: 'Dementia' },
-  { id: 'hormone', name: 'Hormone deficiency (pituitary)' },
+  { id: 'flat-feet', name: 'Flat feet', page: 'flat-feet', aka: 'foot feet pes planus arches' },
+  { id: 'plantar-fasciitis', name: 'Plantar fasciitis', page: 'plantar-fasciitis', aka: 'foot feet heel arch' },
+  { id: 'ankle', name: 'Ankle', page: 'ankle-limited-motion', aka: 'foot sprain' },
+  { id: 'knee', name: 'Knee', page: 'knee-limited-flexion', aka: 'knees leg' },
+  { id: 'hip', name: 'Hip', page: 'hip-limited-flexion', aka: 'pelvis' },
+  { id: 'back', name: 'Back or neck', page: 'back-and-neck-strain', aka: 'spine lumbar cervical neck lower back pain degenerative disc ddd' },
+  { id: 'shoulder', name: 'Shoulder', page: 'shoulder-limited-motion', aka: 'arm rotator cuff' },
+  { id: 'radiculopathy', name: 'Radiculopathy (nerve pain in a leg or arm)', page: 'sciatic-nerve-radiculopathy', aka: 'sciatica nerve leg arm numbness' },
+  { id: 'ptsd', name: 'PTSD', page: 'ptsd', aka: 'mental health stress trauma' },
+  { id: 'depression', name: 'Depression or anxiety', page: 'ptsd', aka: 'mental health anxiety mdd' },
+  { id: 'tbi', name: 'TBI', page: 'tbi', aka: 'brain injury concussion head' },
+  { id: 'migraines', name: 'Migraines or headaches', page: 'migraines', aka: 'headache head' },
+  { id: 'tinnitus', name: 'Tinnitus', page: 'tinnitus', aka: 'ringing ears hearing' },
+  { id: 'sleep-apnea', name: 'Sleep apnea', page: 'sleep-apnea', aka: 'osa cpap snoring' },
+  { id: 'hypertension', name: 'High blood pressure', page: 'hypertension', aka: 'hypertension blood pressure htn' },
+  { id: 'heart', name: 'Heart disease', aka: 'cardiovascular ischemic ihd coronary' },
+  { id: 'kidney', name: 'Kidney disease', aka: 'renal nephropathy ckd' },
+  { id: 'diabetes', name: 'Type 2 diabetes', page: 'diabetes-type-2', aka: 'diabetes sugar dm2' },
+  { id: 'neuropathy', name: 'Peripheral neuropathy', aka: 'nerve numbness feet hands' },
+  { id: 'eye', name: 'Diabetic eye disease', aka: 'retinopathy vision eyes' },
+  { id: 'ed', name: 'Erectile dysfunction', aka: 'ed sexual smc-k' },
+  { id: 'gerd', name: 'GERD or stomach irritation', page: 'gerd', aka: 'acid reflux heartburn stomach gastritis ulcer' },
+  { id: 'ibs', name: 'IBS', page: 'ibs', aka: 'bowel gut stomach digestive' },
+  { id: 'asthma', name: 'Asthma', page: 'asthma', aka: 'breathing lungs' },
+  { id: 'rhinitis', name: 'Rhinitis', page: 'rhinitis', aka: 'nose allergies' },
+  { id: 'sinusitis', name: 'Sinusitis', page: 'sinusitis', aka: 'sinus' },
+  { id: 'amputation', name: 'Leg amputation', aka: 'leg amputee limb' },
+  { id: 'seizures', name: 'Seizures', aka: 'epilepsy' },
+  { id: 'parkinsonism', name: 'Parkinsonism', aka: 'parkinson\'s' },
+  { id: 'dementia', name: 'Dementia', aka: 'alzheimer memory' },
+  { id: 'hormone', name: 'Hormone deficiency (pituitary)', aka: 'pituitary hypothalamic' },
 ];
 
 export type SecondaryLink = { from: string; to: string; strength: Strength; how: string };
@@ -150,5 +151,15 @@ export const effectsOf = (id: string) => LINKS.filter((l) => l.from === id);
 // Every condition that appears in at least one link, A–Z.
 export const MAP_NODES = NODES.filter((n) => LINKS.some((l) => l.from === n.id || l.to === n.id)).sort((a, b) => a.name.localeCompare(b.name));
 export const DEFAULT_NODE = 'back';
+// Shown first on phones, before the full list is opened.
+export const POPULAR = ['back', 'knee', 'flat-feet', 'ptsd', 'tinnitus', 'sleep-apnea', 'migraines', 'diabetes'];
+// Conditions whose name or other names contain every word of the query.
+export function searchNodes(query: string) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return MAP_NODES.filter((n) => {
+    const hay = `${n.name} ${n.aka ?? ''}`.toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
+}
 // The map entry for a /conditions page, if it has one (several entries can share a page; the first wins).
 export const nodeForPage = (slug: string) => NODES.find((n) => n.page === slug && LINKS.some((l) => l.from === n.id || l.to === n.id));
