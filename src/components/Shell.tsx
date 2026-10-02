@@ -125,8 +125,8 @@ function Logo({ small }: { small?: boolean }) {
   return (
     <Link href="/" asChild>
       <Pressable style={st.logo} role="link" aria-label="VA Disability Rating Tools home">
-        <Flag width={small ? 36 : 44} />
-        <Text style={[st.logoText, small && { fontSize: 17 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
+        <Flag width={small ? 32 : 44} />
+        <Text style={[st.logoText, small && { fontSize: 16 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
       </Pressable>
     </Link>
   );
@@ -297,7 +297,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 14, flexWrap: 'wrap' },
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.nightLine },
   iconBtnOn: { backgroundColor: C.nightCard },
-  tagline: { fontFamily: F.body, fontSize: 14, color: C.nightMuted },
+  tagline: { fontFamily: F.bodySemi, fontSize: 15, color: C.gold },
   navWrap: { backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.border },
   tabs: { gap: 8, paddingVertical: 10, paddingHorizontal: 20, flexGrow: 1, justifyContent: 'center' },
   tab: { paddingVertical: 9, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },

@@ -88,10 +88,11 @@ export default function Calculator() {
                   onRemove={() => removeRating(r.id)}
                 />
               ))}
-              <View style={st.rowsFoot}>
-                <Fine style={{ flex: 1, marginTop: 0 }}>Marking arms and legs lets us apply the bilateral factor when both sides are rated.</Fine>
-                <Btn kind="link" label="Clear all" onPress={() => update((s) => ({ ...s, ratings: [] }))} />
-              </View>
+              <Pressable onPress={() => update((s) => ({ ...s, ratings: [] }))} style={st.clearAll} role="button" aria-label="Clear all ratings">
+                <MinusIcon />
+                <Text style={st.clearAllText}>Clear all ratings</Text>
+              </Pressable>
+              <Fine style={{ marginTop: 10 }}>Marking arms and legs lets us apply the bilateral factor when both sides are rated.</Fine>
             </>
           )}
         </View>
@@ -141,7 +142,12 @@ export default function Calculator() {
           },
         ]}
       />
-      <Hero eyebrow={`Built by a veteran · ${year} VA rates`} title="VA disability calculator" lead={`Tap your ratings. Your combined rating and ${year} monthly pay update instantly.`} />
+      <Hero
+        eyebrow={`${year} VA rates`}
+        title="VA disability calculator"
+        lead={`Tap your ratings. Your combined rating and ${year} monthly pay update instantly.`}
+        badges={['100% free', 'No sign-up', 'Built by a veteran', 'Private: stays on your device']}
+      />
       <Wrap style={[{ paddingVertical: 28, gap: 24 }, wide && { flexDirection: 'row', alignItems: 'flex-start' }]}>
         {inputs}
         <View ref={resultsRef} collapsable={false} style={wide ? { width: 380 } : undefined}>
@@ -152,6 +158,12 @@ export default function Calculator() {
       <Explain />
     </View>
   );
+}
+
+// Red circle with a white bar: reads as "remove" without words.
+function MinusIcon() {
+  const st = useStyles(makeStyles);
+  return <View style={st.minus} aria-hidden><View style={st.minusBar} /></View>;
 }
 
 function RatingRow({ index, v, limb, bilateral, onLimb, onRemove }: { index: number; v: number; limb: Limb; bilateral: boolean; onLimb: (l: Limb) => void; onRemove: () => void }) {
@@ -166,7 +178,8 @@ function RatingRow({ index, v, limb, bilateral, onLimb, onRemove }: { index: num
         {bilateral ? <Text style={st.badge}>BILATERAL</Text> : null}
         <View style={{ flex: 1 }} />
         <Pressable onPress={onRemove} style={st.rrX} role="button" aria-label={`Remove ${v}% rating`}>
-          <Text style={{ fontSize: 22, color: C.muted2, lineHeight: 24 }}>×</Text>
+          <MinusIcon />
+          <Text style={st.rrXText}>Remove</Text>
         </Pressable>
       </View>
       <Text style={st.limbLabel}>Affects an arm or leg?</Text>
@@ -376,17 +389,21 @@ function Explain() {
 const makeStyles = (C: Palette) => StyleSheet.create({
   empty: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: 10 },
   row: { backgroundColor: C.row, borderRadius: 10, padding: 12, marginBottom: 10 },
-  rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  rowTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rrNum: { fontFamily: F.mono, fontSize: 13, color: C.muted2 },
   rrVal: { fontFamily: F.head, fontSize: 22, color: C.ink },
-  badge: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 0.8, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 7, borderRadius: 5, overflow: 'hidden' },
-  rrX: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  badge: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 0.8, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 7, borderRadius: 5, overflow: 'hidden', flexShrink: 0 },
+  rrX: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 2, borderRadius: 22 },
+  rrXText: { fontFamily: F.bodySemi, fontSize: 14, color: C.red },
+  minus: { width: 22, height: 22, borderRadius: 11, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' },
+  minusBar: { width: 10, height: 2.5, borderRadius: 1.25, backgroundColor: C.surface },
+  clearAll: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, marginTop: 2, borderWidth: 1, borderColor: C.red, borderRadius: 10 },
+  clearAllText: { fontFamily: F.bodySemi, fontSize: 15, color: C.red },
   limbLabel: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: 6, marginBottom: 6 },
   limbs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   chipOn: { backgroundColor: C.sel, borderColor: C.sel },
   chipText: { fontFamily: F.bodySemi, fontSize: 13, color: C.text },
-  rowsFoot: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 4 },
   famRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
   famLabel: { fontFamily: F.bodySemi, fontSize: 17, color: C.text },
   famHint: { fontFamily: F.body, fontSize: 14, color: C.muted2 },

@@ -41,7 +41,7 @@ export function Wrap({ children, style }: { children: ReactNode; style?: StylePr
   return <View style={[s.wrap, style]}>{children}</View>;
 }
 
-export function Hero({ eyebrow, title, lead, note }: { eyebrow: string; title: string; lead: string; note?: string }) {
+export function Hero({ eyebrow, title, lead, note, badges }: { eyebrow: string; title: string; lead: string; note?: string; badges?: string[] }) {
   const s = useUi();
   return (
     <View style={s.hero}>
@@ -49,6 +49,16 @@ export function Hero({ eyebrow, title, lead, note }: { eyebrow: string; title: s
         <Text style={s.eyebrow}>{eyebrow.toUpperCase()}</Text>
         <Text style={s.heroTitle} role="heading" aria-level={1}>{title}</Text>
         <Text style={s.heroLead}>{lead}</Text>
+        {badges?.length ? (
+          <View style={s.badges} role="list">
+            {badges.map((b) => (
+              <View key={b} style={s.badge} role="listitem">
+                <Text style={s.badgeCheck} aria-hidden>✓</Text>
+                <Text style={s.badgeText}>{b}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
         {note ? <Text style={s.heroNote}>{note}</Text> : null}
       </Wrap>
     </View>
@@ -228,6 +238,10 @@ const makeUi = (C: Palette) => StyleSheet.create({
   eyebrow: { fontFamily: F.monoSemi, fontSize: 13, letterSpacing: 1, color: C.gold, marginBottom: 8 },
   heroTitle: { fontFamily: F.head, fontSize: 38, lineHeight: 42, color: C.white, marginBottom: 10, letterSpacing: -0.4 },
   heroLead: { fontFamily: F.body, fontSize: 19, lineHeight: 28, color: C.nightText2, maxWidth: 640 },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: C.nightCard, borderWidth: 1, borderColor: C.gold },
+  badgeCheck: { fontFamily: F.bodySemi, fontSize: 16, lineHeight: 18, color: C.gold },
+  badgeText: { fontFamily: F.bodySemi, fontSize: 16, color: C.white },
   heroNote: { fontFamily: F.body, fontSize: 14, color: C.nightMuted, marginTop: 14 },
   panel: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 22 },
   panelH: { fontFamily: F.headBold, fontSize: 22, lineHeight: 26, color: C.ink, flexShrink: 1 },
