@@ -2,12 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { CardLinks, type CardLink } from '@/components/CardLinks';
+import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { Blocks } from '@/components/Rich';
 import { useShell } from '@/components/Shell';
 import { Btn, Fine, Hero, MonoLabel, Pad, PadGrid, PageHead, Panel, Seg, StepHead, Stepper, Track, Wrap, useUi } from '@/components/ui';
 import type { CalculateResult } from '@/engine/engine';
 import { money } from '@/lib/format';
-import { engine, SITE_NAME, SITE_URL, useInputs, useMeta } from '@/lib/site';
+import { engine, meta as siteMeta, SITE_NAME, SITE_URL, toolLd, useInputs, useMeta } from '@/lib/site';
 import { LIMBS, MAX_RATINGS, TENS, toHash, useProfile, type Limb, type Profile } from '@/lib/profile';
 import { BAR_PALETTE, F, R, WIDE, type Palette } from '@/lib/theme';
 import { useViewportWidth } from '@/lib/device';
@@ -126,27 +127,26 @@ export default function Calculator() {
       <PageHead
         home
         title={`VA Disability Calculator ${year}: Combined Rating & Monthly Pay`}
-        description={`Free VA disability calculator. Tap your ratings to see your combined rating and ${year} monthly pay, including family, bilateral factor and tips to increase your rating.`}
+        description={`Free ${year} VA disability calculator. Tap your ratings to see your combined rating and monthly pay, with dependents and the bilateral factor. Built by a veteran.`}
         jsonLd={[
-          { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' },
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', inLanguage: 'en-US' },
           {
             '@context': 'https://schema.org',
-            '@type': 'WebApplication',
-            name: 'VA Disability Calculator',
+            '@type': 'Organization',
+            name: SITE_NAME,
             url: SITE_URL + '/',
-            applicationCategory: 'FinanceApplication',
-            operatingSystem: 'Any',
-            isAccessibleForFree: true,
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            description: `Combined VA disability rating and ${year} monthly pay, with the bilateral factor, dependents, increase-rating and back pay tools.`,
+            logo: `${SITE_URL}/apple-touch-icon.png`,
+            description: 'Free VA disability tools built by a U.S. military veteran. Not affiliated with the Department of Veterans Affairs.',
           },
+          toolLd('VA Disability Calculator', '/', `Combined VA disability rating and ${year} monthly pay, with the bilateral factor and dependents.`),
+          faqLd(HOME_FAQ),
         ]}
       />
       <Hero
         eyebrow={`${year} VA rates`}
         title="VA disability calculator"
         lead={`Tap your ratings. Your combined rating and ${year} monthly pay update instantly.`}
-        badges={['100% free', 'No sign-up', 'Built by a veteran', 'Private: stays on your device']}
+        note="Private: your numbers stay on your device. Nothing is saved or sent anywhere."
       />
       <Wrap style={[{ paddingVertical: 28, gap: 24 }, wide && { flexDirection: 'row', alignItems: 'flex-start' }]}>
         {inputs}
@@ -156,6 +156,7 @@ export default function Calculator() {
       </Wrap>
       <NextQuestions />
       <Explain />
+      <Faq band title="VA disability calculator: common questions" items={HOME_FAQ} />
     </View>
   );
 }
@@ -336,6 +337,23 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
     </View>
   );
 }
+
+const NO_FAMILY = { married: false, aa: false, kids: 0, school: 0, parents: 0 };
+const alone = (r: number) => money(engine.pay(r, NO_FAMILY).total);
+const withSpouse = (r: number) => money(engine.pay(r, { ...NO_FAMILY, married: true }).total);
+
+// Answers questions people type into Google. Dollar amounts come from rates.json, so they update each December.
+const HOME_FAQ: FaqItem[] = [
+  { q: 'How is a combined VA disability rating calculated?', a: 'The VA doesn’t add ratings together. It sorts them from highest to lowest, and each rating applies only to the “healthy” part left after the ones before it (38 CFR § 4.25). The result is rounded to the nearest 10. For example, 60% and 30% make 72, which rounds to **70%**. [Read how VA math works](/learn/how-va-math-works).' },
+  { q: `How much is 100% VA disability per month in ${siteMeta.year}?`, a: `**${alone(100)} a month** for a veteran alone, or ${withSpouse(100)} with a spouse, at rates effective ${siteMeta.effectiveLabel}. Children and dependent parents add more. [See the full ${siteMeta.year} pay chart](/pay-rates).` },
+  { q: `How much is 10% VA disability per month in ${siteMeta.year}?`, a: `**${alone(10)} a month**. At 10% and 20% the amount is the same whether or not you have dependents. Family amounts start at 30%.` },
+  { q: 'Does the VA round disability ratings up?', a: 'The final combined value is rounded to the nearest 10: a value ending in 5 or more rounds up, anything less rounds down. So 85 becomes **90%**, but 84 becomes **80%**.' },
+  { q: 'What is the bilateral factor?', a: 'When conditions affect both arms or both legs, the VA combines those ratings first and adds 10% of that value before combining with everything else (38 CFR § 4.26). Mark the arm or leg on each rating and the calculator applies it for you. [Bilateral factor explained](/learn/bilateral-factor-explained).' },
+  { q: 'When do dependents increase VA disability pay?', a: 'Once your combined rating is **30% or higher**. A spouse, children under 18, children 18–23 in school and dependent parents each add to your monthly pay. [How to add a dependent](/learn/adding-a-dependent-to-your-va-file).' },
+  { q: 'Is VA disability compensation taxable?', a: 'No. VA disability compensation is not taxable federal income, and you don’t report it on your federal tax return.' },
+  { q: 'How can I increase my VA disability rating?', a: 'File for an increase if a condition got worse, claim secondary conditions, or claim conditions you never filed for. [See every option and what it would take to reach your next rating](/increase-rating).' },
+  { q: 'Is this an official VA calculator?', a: 'No. It’s a free, independent tool built by a veteran using the VA’s published rate tables and the rating rules in 38 CFR Part 4. Your official VA decision is what counts.' },
+];
 
 const CARDS: CardLink[] = [
   { href: '/increase-rating', title: 'How do I increase my rating?', sub: 'What it takes to reach your next rating, the official ways to raise it, and common VA ratings explained.', cta: 'Increase my rating →' },

@@ -1,10 +1,26 @@
 // Pay chart: every rating and family combination, colour-coded. Reads straight from rates.json via the API.
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { Hero, PageHead, Panel, Wrap } from '@/components/ui';
 import { money } from '@/lib/format';
 import { engine, useMeta, useSummary } from '@/lib/site';
 import { F, shade, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
+
+const NO_FAMILY = { married: false, aa: false, kids: 0, school: 0, parents: 0 };
+const pays = (r: number, married = false) => money(engine.pay(r, { ...NO_FAMILY, married }).total);
+
+// One question per rating people search for most ("how much is 70% VA disability").
+function payFaq(year: number): FaqItem[] {
+  return [
+    ...[100, 90, 80, 70, 60, 50, 30].map((r) => ({
+      q: `How much is ${r}% VA disability per month in ${year}?`,
+      a: `**${pays(r)} a month** for a veteran alone, or ${pays(r, true)} with a spouse.`,
+    })),
+    { q: 'When do VA disability rates change?', a: 'Every December 1, when the cost-of-living adjustment takes effect. The new amounts show up in the payment you get at the start of January. [When VA rates change](/learn/when-va-rates-change).' },
+    { q: 'Why don’t 10% and 20% ratings pay more for a family?', a: 'Dependent amounts only apply at a combined rating of 30% or higher.' },
+  ];
+}
 
 export default function PayRates() {
   const { C } = useTheme();
@@ -17,7 +33,12 @@ export default function PayRates() {
 
   return (
     <View>
-      <PageHead title={`${year} VA Disability Pay Chart: Rates for Every Rating`} description={`The ${year} VA disability pay chart. Monthly compensation for every rating from 10% to 100%, with and without a spouse, children and parents.`} />
+      <PageHead
+        title={`${year} VA Disability Pay Chart: Rates for Every Rating`}
+        description={`The ${year} VA disability pay chart: monthly compensation for every rating from 10% to 100%, with a spouse, children and parents. Effective ${data.effectiveLabel}.`}
+        crumbs={[[`${year} pay chart`, '/pay-rates']]}
+        jsonLd={faqLd(payFaq(year))}
+      />
       <Hero eyebrow={`${year} pay chart`} title={`${year} VA disability pay chart`} lead="Every rating and family combination." />
       <Wrap style={{ paddingVertical: 28, gap: 16 }}>
         {(
@@ -55,6 +76,7 @@ export default function PayRates() {
           </>
         )}
       </Wrap>
+      <Faq band title={`${year} VA disability pay: common questions`} items={payFaq(year)} />
     </View>
   );
 }

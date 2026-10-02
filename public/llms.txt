@@ -1,0 +1,19 @@
+# VA Disability Rating Tools
+
+> Free VA disability calculators and plain-English guides, built by a U.S. military veteran. No sign-up, nothing saved: every calculation runs in the visitor's browser. Not affiliated with the U.S. Department of Veterans Affairs. Pay amounts follow the VA's published compensation rate tables (updated each December 1); rating math follows 38 CFR §§ 4.25 and 4.26.
+
+## Tools
+- [VA disability calculator](https://va-disability-rating.com/): combined rating (VA math, bilateral factor, 4.26(d) rule) and monthly pay with dependents
+- [How to increase your VA rating](https://va-disability-rating.com/increase-rating): what it takes to reach 70/80/90/100%, official ways to raise a rating, and common VA ratings by diagnostic code
+- [VA disability pay chart](https://va-disability-rating.com/pay-rates): current monthly rates for every rating and family combination
+- [VA back pay calculator](https://va-disability-rating.com/back-pay): month-by-month retroactive pay using each year's rates
+- [VA disability abroad](https://va-disability-rating.com/abroad): what the monthly payment covers in 50 countries
+
+## Guides
+- [How VA disability math works](https://va-disability-rating.com/learn/how-va-math-works)
+- [The bilateral factor explained](https://va-disability-rating.com/learn/bilateral-factor-explained)
+- [Why 50% + 50% isn't 100%](https://va-disability-rating.com/learn/why-50-plus-50-isnt-100)
+- [How to get from 90% to 100%](https://va-disability-rating.com/learn/how-to-get-from-90-to-100)
+- [Adding a dependent to your VA file](https://va-disability-rating.com/learn/adding-a-dependent-to-your-va-file)
+- [When VA disability rates change](https://va-disability-rating.com/learn/when-va-rates-change)
+- [Living in the Philippines on VA disability](https://va-disability-rating.com/learn/living-in-the-philippines-on-va-disability)

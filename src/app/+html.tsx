@@ -21,6 +21,9 @@ export default function Root({ children }: PropsWithChildren) {
         {/* White flag, transparent background. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="author" content="VA Disability Rating Tools, built by a U.S. veteran" />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: RESPONSIVE }} />
       </head>

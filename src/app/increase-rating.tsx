@@ -2,13 +2,14 @@
 // of common ratings with links to the VA rating schedule. Phrased as "what the schedule says", never a prediction.
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { ProfileStrip } from '@/components/ProfileStrip';
 import { Btn, Fine, Hero, Night, PageHead, Panel, PanelTitle, TextLink, Track, Wrap, useUi } from '@/components/ui';
 import { ABR_URL, BODY_SYSTEMS, COMMON_RATINGS, DBQ_URL, RATING_SCHEDULE_URL, VERIFIED_LABEL, cfrUrl, type BodySystem } from '@/data/common-ratings';
 import { delta, money } from '@/lib/format';
 import { F, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
-import { engine, useInputs } from '@/lib/site';
+import { engine, meta, useInputs } from '@/lib/site';
 
 type Way = { title: string; when: string; body: string; href: string; link: string };
 
@@ -53,6 +54,17 @@ const BEFORE: { text: string; href: string; link: string }[] = [
 
 type Sort = 'common' | 'highest';
 
+const INCREASE_FAQ: FaqItem[] = [
+  { q: 'Can my VA rating go down if I file for an increase?', a: 'Yes. A claim for an increase means a new exam, and if the condition has improved the VA can lower the rating. A rating held for 20 years or more can’t be reduced below that level except for fraud.' },
+  { q: 'What is a secondary service-connected condition?', a: 'A condition caused or made worse by a condition you’re already rated for, such as knee problems from favoring a rated ankle. It can be service-connected under 38 CFR § 3.310 and rated on its own.' },
+  { q: 'What are the most common VA disability ratings?', a: 'Tinnitus, hearing loss, limited knee motion, PTSD, and back or neck strain are among the most common, according to VA’s Annual Benefits Report. See the list of common VA ratings on this page.' },
+  { q: 'What is the VA rating for tinnitus?', a: '**10%**, and that’s the maximum. It’s a single rating whether the ringing is in one ear or both (diagnostic code 6260).' },
+  { q: 'What is the VA rating for sleep apnea with a CPAP?', a: '**50%** when a breathing device such as a CPAP is required, under diagnostic code 6847. Persistent daytime sleepiness alone is 30%.' },
+  { q: 'What is the VA rating for PTSD?', a: 'PTSD is rated 0, 10, 30, 50, 70 or 100% under the General Rating Formula for Mental Disorders, based on how much symptoms affect work and relationships. All mental health conditions share one rating.' },
+  { q: 'How long do I have to appeal a VA decision?', a: 'Generally **one year** from the date on your decision letter to request a Higher-Level Review or appeal to the Board. A Supplemental Claim with new evidence can be filed later, but filing within a year protects your effective date.' },
+  { q: 'What is TDIU?', a: 'Total Disability based on Individual Unemployability pays at the 100% rate if service-connected conditions keep you from holding a steady job. It usually needs one condition at 60%+, or a combined 70%+ with one condition at 40%+.' },
+];
+
 export default function IncreaseRating() {
   const { C } = useTheme();
   const st = useStyles(makeStyles);
@@ -67,8 +79,10 @@ export default function IncreaseRating() {
   return (
     <View>
       <PageHead
-        title="How to Increase Your VA Disability Rating (and Common VA Ratings)"
-        description="The official ways to raise a VA disability rating, what it takes to reach your next rating, and a quick guide to the most common VA ratings with links to 38 CFR."
+        title={`How to Increase Your VA Disability Rating (${meta.year} Guide)`}
+        description="The official ways to raise your VA disability rating, what it takes to reach 70, 80, 90 or 100%, and the most common VA ratings explained with 38 CFR links."
+        crumbs={[['Increase your rating', '/increase-rating']]}
+        jsonLd={faqLd(INCREASE_FAQ)}
       />
       <Hero
         eyebrow="Increase my rating"
@@ -146,6 +160,8 @@ export default function IncreaseRating() {
 
         {/* 3. Mini dictionary */}
         <Dictionary />
+
+        <Faq title="Questions about raising a VA rating" items={INCREASE_FAQ} />
 
         <Fine>
           Free general information, not legal or medical advice. Only claim conditions you actually have. Your official VA decision governs your benefits.

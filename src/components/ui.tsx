@@ -8,30 +8,50 @@ import { useStyles, useTheme } from '@/lib/themeContext';
 
 
 // Search and sharing tags for a page (web only; no-op on native): title, description, canonical URL,
-// Open Graph / Twitter card, and optional structured data (JSON-LD).
-type HeadProps = { title: string; description?: string; home?: boolean; noindex?: boolean; type?: 'website' | 'article'; jsonLd?: object | object[] };
-export function PageHead({ title, description, home, noindex, type = 'website', jsonLd }: HeadProps) {
+// Open Graph / Twitter card, breadcrumbs, and optional structured data (JSON-LD).
+// Long titles drop the " | site name" suffix so Google shows the keywords instead of cutting them off.
+type Crumb = [name: string, path: string];
+type HeadProps = { title: string; description?: string; home?: boolean; noindex?: boolean; type?: 'website' | 'article'; jsonLd?: object | object[]; crumbs?: Crumb[] };
+export function PageHead({ title, description, home, noindex, type = 'website', jsonLd, crumbs }: HeadProps) {
   const path = usePathname();
   if (Platform.OS !== 'web') return null;
-  const fullTitle = home ? title : `${title} | ${SITE_NAME}`;
+  const branded = `${title} | ${SITE_NAME}`;
+  const fullTitle = home || branded.length > 65 ? title : branded;
   const url = SITE_URL + (path === '/' ? '/' : path);
   const image = `${SITE_URL}/og.png`;
+  const trail: Crumb[] = home || noindex ? [] : [['Home', '/'], ...(crumbs ?? [[title.split(/[:(]/)[0].trim(), path]])];
+  const ld = [
+    ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+    ...(trail.length ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + p })),
+    }] : []),
+  ];
   return (
     <Head>
       <title>{fullTitle}</title>
       {description ? <meta name="description" content={description} /> : null}
-      {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+      {noindex
+        ? <meta name="robots" content="noindex" />
+        : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+      {noindex ? null : <link rel="canonical" href={url} />}
       <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content="en_US" />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={fullTitle} />
       {description ? <meta property="og:description" content={description} /> : null}
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="VA Disability Rating Tools: free VA disability calculator" />
+      <meta property="og:image:alt" content="VA Disability Rating Tools: free VA disability calculator, built by a veteran" />
       <meta name="twitter:card" content="summary_large_image" />
-      {jsonLd ? <script type="application/ld+json">{JSON.stringify(jsonLd)}</script> : null}
+      <meta name="twitter:title" content={fullTitle} />
+      {description ? <meta name="twitter:description" content={description} /> : null}
+      <meta name="twitter:image" content={image} />
+      {ld.length ? <script type="application/ld+json">{JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script> : null}
     </Head>
   );
 }

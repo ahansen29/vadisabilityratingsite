@@ -35,6 +35,7 @@ export default function GuideScreen() {
         title={data.title}
         description={data.description}
         type="article"
+        crumbs={[['Guides', '/learn'], [data.short, `/learn/${data.slug}`]]}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -44,16 +45,10 @@ export default function GuideScreen() {
             url: `${SITE_URL}/learn/${data.slug}`,
             dateModified: meta.lastUpdated,
             image: `${SITE_URL}/og.png`,
-            author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' },
-            publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' },
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Guides', item: `${SITE_URL}/learn` },
-              { '@type': 'ListItem', position: 2, name: data.short, item: `${SITE_URL}/learn/${data.slug}` },
-            ],
+            mainEntityOfPage: `${SITE_URL}/learn/${data.slug}`,
+            inLanguage: 'en-US',
+            author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/about', description: 'Built by a U.S. military veteran' },
+            publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/', logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` } },
           },
         ]}
       />
@@ -65,6 +60,12 @@ export default function GuideScreen() {
           <Text style={st.ctaText}>See it with your own numbers.</Text>
           <Btn href={data.cta.href} label={`${data.cta.label} →`} />
         </View>
+        <View style={st.related} role="navigation" aria-label="More guides">
+          <Text style={st.relatedH} role="heading" aria-level={2}>More guides</Text>
+          {guides.filter((g) => g.slug !== data.slug).map((g) => (
+            <Text key={g.slug} style={st.relatedItem}><TextLink href={`/learn/${g.slug}`}>{g.title}</TextLink></Text>
+          ))}
+        </View>
         <Fine>Estimates only. Your official VA decision is what counts. See the <TextLink href="/disclaimer">disclaimer</TextLink>.</Fine>
       </Article>
     </View>
@@ -75,4 +76,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   eyebrow: { marginBottom: 10, fontSize: 13, letterSpacing: 1 },
   cta: { backgroundColor: C.navy, borderRadius: R, padding: 22, marginTop: 20, gap: 14, alignItems: 'flex-start' },
   ctaText: { fontFamily: F.headBold, fontSize: 20, color: C.white },
+  related: { marginTop: 28, paddingTop: 20, borderTopWidth: 1, borderTopColor: C.border, gap: 8 },
+  relatedH: { fontFamily: F.headBold, fontSize: 20, color: C.ink, marginBottom: 4 },
+  relatedItem: { fontFamily: F.body, fontSize: 16, lineHeight: 24 },
 });

@@ -8,7 +8,7 @@ import type { Country } from '@/engine/engine';
 import { money } from '@/lib/format';
 import { F, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
-import { engine, useInputs } from '@/lib/site';
+import { engine, toolLd, useInputs } from '@/lib/site';
 
 const FACTS: [string, string][] = [
   ['Payments overseas', 'VA compensation can be deposited to a bank account in the U.S. or to many foreign banks. Check the VA’s current direct deposit options.'],
@@ -25,7 +25,12 @@ export default function Abroad() {
 
   return (
     <View>
-      <PageHead title="VA Disability Abroad: Can You Live Overseas on Your Payment?" description="See what your monthly VA disability payment covers in popular countries for veterans, plus how healthcare, taxes and your VA file work abroad." />
+      <PageHead
+        title="VA Disability Abroad: Can You Live Overseas on Your Payment?"
+        description="Living abroad on VA disability? See what your monthly payment covers in the Philippines, Thailand, Mexico and 47 more countries, plus healthcare and taxes overseas."
+        crumbs={[['VA disability abroad', '/abroad']]}
+        jsonLd={toolLd('VA Disability Abroad Calculator', '/abroad', 'Compare your monthly VA disability payment with typical living costs in 50 countries.')}
+      />
       <Hero eyebrow="VA disability abroad" title="Can I live abroad on this?" lead="See what your monthly payment covers in popular countries for veterans." />
       <ProfileStrip summary={data?.summary ?? null} />
       <Wrap style={{ paddingVertical: 28, gap: 20 }}>

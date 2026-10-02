@@ -3,7 +3,7 @@
 //   2. This script adds sitemap.xml, robots.txt, 404.html and _headers, and removes Expo's internal pages.
 // Run: npm run build:web
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SITE = 'https://va-disability-rating.com';
@@ -19,6 +19,18 @@ for (const f of ['_sitemap.html', 'learn/[slug].html']) rmSync(join(dist, f), { 
 if (existsSync(join(dist, 'learn/index.html'))) renameSync(join(dist, 'learn/index.html'), join(dist, 'learn.html'));
 // Static hosts serve 404.html for unknown addresses.
 if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found.html'), join(dist, '404.html'));
+
+// Page speed: Expo preloads all 8 font files (~800 KB) on every page, which delays the first paint.
+// Keep the preload only for the headline and body fonts, and let text show at once while fonts load.
+const KEEP_PRELOAD = /Archivo_800ExtraBold|PublicSans_400Regular/;
+const htmlFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? htmlFiles(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
+for (const f of htmlFiles(dist)) {
+  const html = readFileSync(f, 'utf8')
+    .replace(/<link rel="preload" href="([^"]+\.ttf)" as="font" crossorigin="" \/>/g, (tag, href) => (KEEP_PRELOAD.test(href) ? tag : ''))
+    .replace(/font-display:auto/g, 'font-display:swap');
+  writeFileSync(f, html);
+}
 
 // sitemap.xml: every indexable page. Rates change each December, so lastmod follows rates.json.
 const { lastUpdated } = data('rates.json');

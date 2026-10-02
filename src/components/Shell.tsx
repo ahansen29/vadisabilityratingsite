@@ -105,7 +105,7 @@ export function Shell({ children, year, lastUpdatedLabel }: { children: ReactNod
               <CompactHeader top={insets.top} open={menuOpen} onMenu={() => { setSnapShut(false); setMenuOpen((o) => !o); }} />
             </View>
           ) : null}
-          {compact !== true ? <View {...only('wide')}><Header top={insets.top} /></View> : null}
+          {compact !== true ? <View {...only('wide')}><Header top={insets.top} /><ProudStrip /></View> : null}
           {compact !== true ? <View {...only('wide')}><NavTabs /></View> : null}
           <View ref={content} collapsable={false} style={{ flexGrow: 1 }}>
             <Animated.View style={[{ flexGrow: 1 }, pageStyle]}>{children}</Animated.View>
@@ -137,11 +137,26 @@ function Header({ top }: { top: number }) {
     <View style={[st.header, { paddingTop: 14 + top }]}>
       <Wrap style={st.headerRow}>
         <Logo />
-        <View style={st.headerRight}>
-          <Text style={st.tagline}>Free · No sign-up · Built by a veteran</Text>
-          <ThemeToggle />
-        </View>
+        <ThemeToggle />
       </Wrap>
+    </View>
+  );
+}
+
+// The promise, said once and proudly: a gold strip under the header on every page and every screen size.
+function ProudStrip({ compact }: { compact?: boolean }) {
+  const st = useStyles(makeStyles);
+  return (
+    <View style={st.proud} role="note" aria-label="Built by a veteran, for veterans. 100% free. No sign-up.">
+      <Text style={[st.proudText, compact && { fontSize: 14 }]} numberOfLines={1} aria-hidden>
+        <Text style={st.proudStar}>★ </Text>
+        <Text style={st.proudBold}>{compact ? 'Built by a veteran' : 'Built by a veteran, for veterans'}</Text>
+        <Text style={st.proudDot}>{'\u00A0\u00A0·\u00A0\u00A0'}</Text>
+        100% free
+        <Text style={st.proudDot}>{'\u00A0\u00A0·\u00A0\u00A0'}</Text>
+        No sign-up
+        {compact ? null : <Text style={st.proudStar}> ★</Text>}
+      </Text>
     </View>
   );
 }
@@ -150,6 +165,7 @@ function Header({ top }: { top: number }) {
 function CompactHeader({ top, open, onMenu }: { top: number; open: boolean; onMenu: () => void }) {
   const st = useStyles(makeStyles);
   return (
+    <View>
     <View style={[st.header, st.compact, { paddingTop: 10 + top }]}>
       <View style={{ flexShrink: 1 }}><Logo small /></View>
       <View style={st.compactRight}>
@@ -162,6 +178,8 @@ function CompactHeader({ top, open, onMenu }: { top: number; open: boolean; onMe
           </Svg>
         </Pressable>
       </View>
+    </View>
+    <ProudStrip compact />
     </View>
   );
 }
@@ -218,7 +236,6 @@ function Menu({ open, top, path, onClose, onGo, reduceMotion }: { open: boolean;
             </Pressable>
           ))}
         </View>
-        <Text style={st.menuTag}>Free · No sign-up · Built by a veteran</Text>
       </Animated.View>
     </View>
   );
@@ -293,10 +310,13 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   compactRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   logoText: { fontFamily: F.head, fontSize: 20, color: C.white, flexShrink: 1 },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 14, flexWrap: 'wrap' },
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.nightLine },
   iconBtnOn: { backgroundColor: C.nightCard },
-  tagline: { fontFamily: F.bodySemi, fontSize: 15, color: C.gold },
+  proud: { backgroundColor: C.gold, paddingVertical: 9, paddingHorizontal: 12, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: '#A8861A' },
+  proudText: { fontFamily: F.bodySemi, fontSize: 16, color: C.onGold, letterSpacing: 0.2, textAlign: 'center' },
+  proudBold: { fontFamily: F.headBold, color: C.onGold },
+  proudStar: { color: C.onGold, fontSize: 17 },
+  proudDot: { color: C.onGold, opacity: 0.6 },
   navWrap: { backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.border },
   tabs: { gap: 8, paddingVertical: 10, paddingHorizontal: 20, flexGrow: 1, justifyContent: 'center' },
   tab: { paddingVertical: 9, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
@@ -314,7 +334,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   moreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.nightLine },
   more: { paddingVertical: 10, paddingHorizontal: 12 },
   moreText: { fontFamily: F.bodySemi, fontSize: 15, color: C.sky },
-  menuTag: { fontFamily: F.body, fontSize: 13, color: C.nightMuted, paddingHorizontal: 12, marginTop: 6 },
   footer: { backgroundColor: C.navy, paddingTop: 32, marginTop: 24 },
   footNav: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, marginBottom: 14 },
   footLink: { color: C.sky, fontFamily: F.bodySemi },

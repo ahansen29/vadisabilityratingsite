@@ -51,3 +51,18 @@ export function useSummary(): Summary {
   const { ratings, family } = useInputs();
   return useMemo(() => engine.summary(ratings, family), [ratings, family]);
 }
+
+// Structured data for a free tool page (schema.org WebApplication).
+export const toolLd = (name: string, path: string, description: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name,
+  url: SITE_URL + path,
+  description,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  inLanguage: 'en-US',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' },
+});

@@ -415,7 +415,7 @@
     {
       "slug": "contact",
       "title": "Contact",
-      "description": "Contact VA Disability Rating Tools.",
+      "description": "Contact VA Disability Rating Tools: report a calculation problem, suggest a tool, or share feedback with the veteran who built the site.",
       "blocks": [
         {
           "type": "p",
