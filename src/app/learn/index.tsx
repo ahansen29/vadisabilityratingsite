@@ -11,7 +11,7 @@ export default function Learn() {
   const data = guides;
   return (
     <View>
-      <PageHead crumbs={[['Guides', '/learn']]} title="VA Disability Guides in Plain English" description="Short, plain-English guides on VA combined ratings, the bilateral factor, dependents, rates and living abroad." />
+      <PageHead crumbs={[['Guides', '/learn']]} title="VA Disability Guides in Plain English" description="Short, plain-English guides on VA combined ratings, the bilateral factor, secondary claims, decision reviews, dependents, rates and living abroad." />
       <Hero eyebrow="Guides in plain English" title="How it all works" lead="Short guides with no jargon. Each one links to the matching tool." />
       <View style={{ backgroundColor: C.band, paddingVertical: 32 }}>
         <Wrap>

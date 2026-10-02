@@ -195,6 +195,198 @@
       ]
     },
     {
+      "slug": "secondary-service-connection",
+      "title": "Secondary Service Connection: Claiming a Condition Caused by Another",
+      "short": "Secondary conditions",
+      "blurb": "When a rated condition causes or worsens another, and how to prove it.",
+      "description": "How VA secondary service connection works under 38 CFR § 3.310: caused by vs. made worse by, what a nexus opinion needs, commonly claimed pairs, and how to file.",
+      "cta": {
+        "href": "/increase-rating",
+        "label": "See what a new rating would add"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If a condition you’re already rated for causes a new one, the new condition can be service-connected too, even though it didn’t start in service. This is called **secondary service connection**, and it’s set out in [38 CFR § 3.310](https://www.ecfr.gov/current/title-38/section-3.310)."
+        },
+        {
+          "type": "h2",
+          "text": "Two ways a condition can be secondary"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Caused by.** The new condition is “proximately due to or the result of” a service-connected one. Example: nerve pain down your leg (radiculopathy) from a rated back condition.",
+            "**Made worse by (aggravation).** You already had the condition, and a service-connected one made it worse. Only the worsening counts. The VA needs medical records from **before** it got worse to set a baseline, then rates just the increase above that baseline and above normal progression."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "What you need to prove"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**A current diagnosis** of the new condition.",
+            "**A service-connected condition** it’s linked to.",
+            "**A link between the two** (often called a nexus). The VA says it usually needs medical records or a medical opinion for this. In some cases it can also accept lay evidence, like a buddy statement."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "The medical opinion is usually what wins or loses a secondary claim. A strong one names both conditions, says the new one is “at least as likely as not” (50% or more) caused or made worse by the rated one, and explains **why**, citing your records or medical literature. A one-line opinion with no reasoning carries little weight."
+        },
+        {
+          "type": "h2",
+          "text": "Commonly claimed pairs"
+        },
+        {
+          "type": "p",
+          "text": "These come up often. Each still needs its own diagnosis and medical link: nothing here is automatic."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Back or neck condition → radiculopathy** (nerve pain, numbness or weakness in an arm or leg). Each affected limb is rated separately.",
+            "**Ankle, foot or knee condition → the opposite knee, a hip or the back,** from years of favoring one side and walking differently.",
+            "**Chronic pain or a serious physical condition → depression or anxiety.** All mental health conditions share one rating, so this adds a rating only if you don’t already have one, or raises it if symptoms are worse.",
+            "**Type 2 diabetes → peripheral neuropathy,** and sometimes kidney or eye problems.",
+            "**Erectile dysfunction from a rated condition or its medication.** It may also qualify for [Special Monthly Compensation](https://www.va.gov/disability/compensation-rates/special-monthly-compensation-rates/) (SMC-K) on top of your rating."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The VA has one built-in exception: after a leg amputation at or above the knee (or both legs at or above the ankles), a later heart or circulation condition may be linked without other evidence."
+        },
+        {
+          "type": "h2",
+          "text": "How to file"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**File an [Intent to File](https://www.va.gov/resources/your-intent-to-file-a-va-claim/)** first. It holds your start date for up to a year while you get the medical opinion.",
+            "**Get the evidence together:** the diagnosis, treatment records, and the medical opinion linking the two conditions.",
+            "**File a new claim** online or on [VA Form 21-526EZ](https://www.va.gov/disability/file-disability-claim-form-21-526ez/). List the new condition and say which service-connected condition caused or worsened it.",
+            "**Go to the VA exam** (C&P exam). The examiner will give an opinion on the link, so describe how the conditions affect each other."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How it changes your rating"
+        },
+        {
+          "type": "p",
+          "text": "A secondary condition gets its own rating, which is combined with your others using [VA math](/learn/how-va-math-works), not added. The VA won’t rate the same symptoms twice, so a secondary condition has to cause something your current rating doesn’t already cover. The [increase rating page](/increase-rating) shows what a new rating would do to your combined number."
+        },
+        {
+          "type": "callout",
+          "text": "An accredited Veterans Service Officer (VSO) can help with secondary claims for free, including what to ask your doctor for. [Find accredited help](https://www.va.gov/get-help-from-accredited-representative/)."
+        }
+      ]
+    },
+    {
+      "slug": "supplemental-claim-vs-higher-level-review",
+      "title": "Supplemental Claim vs. Higher-Level Review vs. Board Appeal",
+      "short": "Supplemental Claim vs. HLR",
+      "blurb": "Three ways to challenge a VA decision, and how to pick one.",
+      "description": "Disagree with a VA decision? Compare the Supplemental Claim, Higher-Level Review and Board Appeal: forms, deadlines, evidence rules, wait times, and how to protect your effective date.",
+      "cta": {
+        "href": "/back-pay",
+        "label": "Estimate the back pay a win could bring"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If you disagree with a VA decision, you have three options, called **decision reviews**. You choose one per issue, and while it’s pending you can’t start another review on the same issue. Picking the right one depends mostly on one question: **do you have new evidence?**"
+        },
+        {
+          "type": "h2",
+          "text": "Quick comparison"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Supplemental Claim** ([VA Form 20-0995](https://www.va.gov/decision-reviews/supplemental-claim/)): for when you have **new and relevant evidence**. The VA can help gather records. Goal: about 125 days.",
+            "**Higher-Level Review** ([VA Form 20-0996](https://www.va.gov/decision-reviews/higher-level-review/)): a more senior reviewer looks at the **same evidence** for errors. No new evidence allowed. Goal: about 125 days.",
+            "**Board Appeal** ([VA Form 10182](https://www.va.gov/decision-reviews/board-appeal/)): a Veterans Law Judge decides. Slowest, with options to add evidence or have a hearing."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Supplemental Claim: when you have new evidence"
+        },
+        {
+          "type": "p",
+          "text": "Use this when you can add something the VA didn’t have before that bears on the reason you were denied. **New** means the VA hasn’t considered it before. **Relevant** means it proves or disproves something in your claim."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Good examples: a medical opinion linking your condition to service, records the VA never got, or a buddy statement about an event in service.",
+            "Read your decision letter first. It says why you were denied, such as no diagnosis or no link to service. Aim the new evidence at that reason.",
+            "If your rated condition simply **got worse**, don’t use a Supplemental Claim. File a claim for an increase instead."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Higher-Level Review: when the VA got it wrong on the evidence it had"
+        },
+        {
+          "type": "p",
+          "text": "Use this when the evidence was already there and the VA misread it, missed it, or applied the rules wrong. You can ask for one **informal conference**, a phone call where you or your representative point the reviewer to the error."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "If the reviewer finds the VA failed to help gather evidence it should have (a “duty to assist” error), the VA fixes it and decides again.",
+            "You can’t request a Higher-Level Review after a previous Higher-Level Review or Board Appeal on the same issue."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Board Appeal: when you want a judge"
+        },
+        {
+          "type": "p",
+          "text": "You choose one of three paths. VA’s goals for each:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Direct Review:** the judge decides on the evidence already in your file. No new evidence, no hearing. About 1 year.",
+            "**Evidence Submission:** you can add new evidence within 90 days of the VA receiving your appeal. About 1.5 years.",
+            "**Hearing:** you talk with a judge, and can add evidence at the hearing or within 90 days after it. About 2 years."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If the Board denies you, you can still file a Supplemental Claim with new evidence, or appeal to the U.S. Court of Appeals for Veterans Claims."
+        },
+        {
+          "type": "h2",
+          "text": "Deadlines and your effective date"
+        },
+        {
+          "type": "p",
+          "text": "This is where back pay is won or lost."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Higher-Level Review and Board Appeal** must be filed within **1 year** of the decision.",
+            "**A Supplemental Claim** can be filed at any time. But if you file it within 1 year of the decision, the VA treats the claim as continuous and keeps your **original effective date**.",
+            "File it later than a year, and the effective date usually moves up to the date of the new filing, which can cost months or years of back pay.",
+            "The same rule carries through: each time you get a decision, file the next review within a year to keep the original date."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Not sure which to pick? An accredited VSO, attorney or claims agent can read your decision letter with you. [Find accredited help](https://www.va.gov/get-help-from-accredited-representative/)."
+        }
+      ]
+    },
+    {
       "slug": "adding-a-dependent-to-your-va-file",
       "title": "Adding a Dependent to Your VA Disability Claim",
       "short": "Adding a dependent",

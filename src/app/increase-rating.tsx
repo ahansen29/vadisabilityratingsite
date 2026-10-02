@@ -12,7 +12,7 @@ import { F, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
 import { engine, meta, useInputs } from '@/lib/site';
 
-type Way = { title: string; when: string; body: string; href: string; link: string };
+type Way = { title: string; when: string; body: string; href: string; link: string; guide?: { href: string; label: string } };
 
 const WAYS: Way[] = [
   {
@@ -24,6 +24,7 @@ const WAYS: Way[] = [
     title: 'Claim a secondary condition', when: 'A rated condition caused another one',
     body: 'A condition caused or made worse by one you’re already rated for can be service-connected too, under 38 CFR § 3.310. A medical opinion linking the two usually matters most.',
     href: 'https://www.va.gov/disability/eligibility/', link: 'Eligibility on VA.gov',
+    guide: { href: '/learn/secondary-service-connection', label: 'Our guide to secondary claims' },
   },
   {
     title: 'Claim a condition you haven’t filed', when: 'Something from service was never claimed',
@@ -34,6 +35,7 @@ const WAYS: Way[] = [
     title: 'Disagree with a decision', when: 'You think the VA got it wrong',
     body: 'You generally have 1 year from the decision letter. Choose a Higher-Level Review (no new evidence), a Supplemental Claim (new evidence), or an appeal to the Board.',
     href: 'https://www.va.gov/decision-reviews/', link: 'Decision reviews on VA.gov',
+    guide: { href: '/learn/supplemental-claim-vs-higher-level-review', label: 'Which review to pick' },
   },
   {
     title: 'Individual Unemployability (TDIU)', when: 'You can’t keep a steady job because of service-connected conditions',
@@ -136,6 +138,7 @@ export default function IncreaseRating() {
               <Text style={st.wayTitle}>{w.title}</Text>
               <Text style={st.wayWhen}>{w.when}</Text>
               <Text style={st.wayBody}>{w.body}</Text>
+              {w.guide ? <TextLink href={w.guide.href} style={st.wayLink}>{w.guide.label} →</TextLink> : null}
               <TextLink href={w.href} style={st.wayLink}>{w.link} ↗</TextLink>
             </View>
           ))}
