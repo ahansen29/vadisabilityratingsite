@@ -254,11 +254,25 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
           <View style={st.combBar} role="img" aria-label={`Ratings combine like this: ${data.sorted.map((v) => v + '%').join(', ')}`}>
             {data.segments.map((sg, i) => (
               <View key={i} style={[st.seg, { width: `${sg.width}%`, backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]}>
-                {sg.width >= 8 ? <Text style={st.segText}>{sg.rating}%</Text> : null}
+                {sg.width >= 9 ? <Text style={st.segText} numberOfLines={1}>{sg.rating}%</Text> : null}
               </View>
             ))}
           </View>
-          <Fine night>Each rating only counts against what’s left. Highest first.</Fine>
+          {/* Key: every rating stays readable even when its slice of the bar is thin. */}
+          <View style={st.key}>
+            {data.segments.map((sg, i) => (
+              <View key={i} style={st.keyItem}>
+                <View style={[st.swatch, { backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]} />
+                <Text style={st.keyText}>{sg.rating}%</Text>
+                <Text style={st.keyAdds}>+{sg.width}</Text>
+              </View>
+            ))}
+            <View style={st.keyItem}>
+              <View style={[st.swatch, st.swatchLeft]} />
+              <Text style={st.keyAdds}>{100 - data.segments.reduce((t, sg) => t + sg.width, 0)} left</Text>
+            </View>
+          </View>
+          <Fine night>Each rating only counts against what’s left, highest first. The number is how many points it adds.</Fine>
         </View>
       ) : null}
 
@@ -429,9 +443,15 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   big: { fontFamily: F.head, fontSize: 84, lineHeight: 90, color: C.gold, marginTop: 4 },
   exact: { fontFamily: F.mono, fontSize: 14, lineHeight: 20, color: C.nightText },
   resSub: { fontFamily: F.bodySemi, fontSize: 14, color: C.nightText2, marginBottom: 8 },
-  combBar: { flexDirection: 'row', height: 30, borderRadius: 6, backgroundColor: C.nightTrack, overflow: 'hidden' },
-  seg: { height: '100%', alignItems: 'center', justifyContent: 'center', borderRightWidth: 1, borderRightColor: C.navy },
-  segText: { fontFamily: F.monoSemi, fontSize: 12, color: C.onGold },
+  combBar: { flexDirection: 'row', height: 36, borderRadius: 6, backgroundColor: C.nightTrack, overflow: 'hidden' },
+  seg: { height: '100%', alignItems: 'center', justifyContent: 'center', borderRightWidth: 2, borderRightColor: C.navy },
+  segText: { fontFamily: F.monoSemi, fontSize: 12, color: '#1B2A41' },
+  key: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.nightCard, borderRadius: 999, paddingVertical: 4, paddingLeft: 6, paddingRight: 10 },
+  swatch: { width: 14, height: 14, borderRadius: 4 },
+  swatchLeft: { backgroundColor: C.nightTrack, borderWidth: 1, borderColor: C.nightLine },
+  keyText: { fontFamily: F.monoSemi, fontSize: 13, color: C.white },
+  keyAdds: { fontFamily: F.mono, fontSize: 12, color: C.nightText },
   payRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', marginTop: 20, paddingTop: 18, borderTopWidth: 1, borderTopColor: C.nightLine },
   payL: { fontFamily: F.body, fontSize: 13, color: C.nightMuted },
   month: { fontFamily: F.monoSemi, fontSize: 30, color: C.white },

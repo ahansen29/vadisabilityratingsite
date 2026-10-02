@@ -114,4 +114,5 @@ export function shade(C: Palette, t: number) {
   return `rgb(${C.shadeFrom.map((x, i) => Math.round(x + (C.shadeTo[i] - x) * t)).join(',')})`;
 }
 
-export const BAR_PALETTE = ['#C9A227', '#D4B445', '#DEC465', '#E8D386', '#F0E1A6'];
+// "How your ratings combine" bar: one clearly different color per rating, each readable with navy text.
+export const BAR_PALETTE = ['#C9A227', '#8FB3D6', '#6FBF8E', '#E8897A', '#B39DDB', '#5FC2C0', '#E6A15A', '#E89AC7'];
