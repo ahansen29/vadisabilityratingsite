@@ -311,10 +311,6 @@
         {
           "type": "p",
           "text": "Use the [abroad tool](/abroad) to compare your payment with ballpark modest and comfortable budgets."
-        },
-        {
-          "type": "todo",
-          "text": "Your Cebu story goes here. What it’s really like day to day, what you’d do differently, what surprised you."
         }
       ]
     }
@@ -428,10 +424,6 @@
         {
           "type": "p",
           "text": "**hello@va-disability-rating.com**"
-        },
-        {
-          "type": "todo",
-          "text": "Placeholder address. Set up a real inbox (for example free email forwarding in Cloudflare Email Routing) before launch."
         }
       ]
     }
