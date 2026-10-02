@@ -4,8 +4,10 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
+import { RatingChecker } from '@/components/RatingChecker';
 import { Btn, Fine, Hero, PageHead, Panel, PanelTitle, TextLink, Wrap, useUi } from '@/components/ui';
 import { DBQ_URL, VERIFIED_LABEL, cfrUrl } from '@/data/common-ratings';
+import { CHECKLISTS, EVIDENCE } from '@/data/rating-checks';
 import { CONDITIONS, findCondition, levelOf, type Condition } from '@/data/rating-criteria';
 import { delta, money } from '@/lib/format';
 import { F, R, type Palette } from '@/lib/theme';
@@ -116,22 +118,43 @@ function ConditionPage({ c }: { c: Condition }) {
           <Fact label={`Max pay, ${year}`} value={max > 0 ? `${money(alone(max))}/mo` : '—'} sub="if it were your only rating" />
         </View>
 
-        <Panel>
-          <PanelTitle sub={`From the VA rating schedule, 38 CFR § ${c.cfr}. Pay is ${year}, veteran alone, if it were your only rating.`}>What each rating requires</PanelTitle>
-          {c.criteria.map(([label, text]) => {
-            const v = levelOf(label);
-            return (
-              <View key={label} style={st.row}>
-                <View style={st.rowHead}>
-                  <Text style={[st.level, v === max && st.levelMax]}>{label}</Text>
-                  {v != null ? <Text style={st.pay}>{v > 0 ? `${money(alone(v))}/mo` : '$0, but service-connected'}</Text> : null}
+        {CHECKLISTS[c.slug] ? (
+          <RatingChecker list={CHECKLISTS[c.slug]} criteria={c.criteria} cfr={c.cfr} cfrHref={cfrUrl(c.cfr)} />
+        ) : (
+          <Panel>
+            <PanelTitle sub={`From the VA rating schedule, 38 CFR § ${c.cfr}. Pay is ${year}, veteran alone, if it were your only rating.`}>What each rating requires</PanelTitle>
+            {c.criteria.map(([label, text]) => {
+              const v = levelOf(label);
+              return (
+                <View key={label} style={st.row}>
+                  <View style={st.rowHead}>
+                    <Text style={[st.level, v === max && st.levelMax]}>{label}</Text>
+                    {v != null ? <Text style={st.pay}>{v > 0 ? `${money(alone(v))}/mo` : '$0, but service-connected'}</Text> : null}
+                  </View>
+                  <Text style={st.text}>{text}</Text>
                 </View>
-                <Text style={st.text}>{text}</Text>
-              </View>
-            );
-          })}
-          <TextLink href={cfrUrl(c.cfr)} style={{ marginTop: 12, fontSize: 15 }}>Read the full criteria: 38 CFR § {c.cfr} ↗</TextLink>
-        </Panel>
+              );
+            })}
+            <TextLink href={cfrUrl(c.cfr)} style={{ marginTop: 12, fontSize: 15 }}>Read the full criteria: 38 CFR § {c.cfr} ↗</TextLink>
+          </Panel>
+        )}
+
+        {EVIDENCE[c.slug] ? (
+          <Panel>
+            <PanelTitle sub="The rating is based on what your records and exam show. These are what usually make the case.">How to show the VA where you are</PanelTitle>
+            <View style={{ gap: 10 }}>
+              {EVIDENCE[c.slug].map((m) => (
+                <View key={m} style={st.li}>
+                  <Text style={[st.bullet, { color: C.green }]}>✓</Text>
+                  <Text style={[ui.body, { flex: 1, fontSize: 16 }]}>{m}</Text>
+                </View>
+              ))}
+            </View>
+            <Text style={[ui.body, { fontSize: 15, marginTop: 12 }]}>
+              Examiners fill out a <TextLink href={DBQ_URL}>Disability Benefits Questionnaire (DBQ) ↗</TextLink> for each condition. Reading yours ahead of time shows exactly what they’ll measure. A free <TextLink href="https://www.va.gov/get-help-from-accredited-representative/">accredited VSO ↗</TextLink> can help you gather records.
+            </Text>
+          </Panel>
+        ) : null}
 
         {c.more?.length ? (
           <Panel>
