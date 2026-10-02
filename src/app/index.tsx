@@ -13,7 +13,7 @@ import { BAR_PALETTE, F, R, WIDE, type Palette } from '@/lib/theme';
 import { useViewportWidth } from '@/lib/device';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
-const SHARE_ORIGIN = 'https://vadisabilityrating.com';
+const SHARE_ORIGIN = 'https://va-disability-rating.com';
 
 const example = (s: Profile): Profile => ({
   ...s,

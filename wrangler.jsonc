@@ -1,0 +1,12 @@
+// Cloudflare config. The site is plain static files: `npm run build:web` writes them to dist/.
+// Cloudflare build settings: build command `npm run build:web`, output/assets directory `dist`.
+{
+  "name": "vadisabilityrating",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    // /about serves about.html; unknown addresses get 404.html with a real 404 status.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

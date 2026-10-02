@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SITE = 'https://vadisabilityrating.com';
+const SITE = 'https://va-disability-rating.com';
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
 const data = (f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'));

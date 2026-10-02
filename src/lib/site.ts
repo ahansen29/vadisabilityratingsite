@@ -7,7 +7,7 @@ import ratesJson from '@/data/rates.json';
 import { cleanRatings, createEngine, type Country, type RatesData, type Summary } from '@/engine/engine';
 import { useProfile } from './profile';
 
-export const SITE_URL = 'https://vadisabilityrating.com';
+export const SITE_URL = 'https://va-disability-rating.com';
 export const SITE_NAME = 'VADisabilityRating.com';
 
 const rates = ratesJson as RatesData;
