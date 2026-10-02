@@ -124,9 +124,9 @@ function Logo({ small }: { small?: boolean }) {
   const st = useStyles(makeStyles);
   return (
     <Link href="/" asChild>
-      <Pressable style={st.logo} role="link" aria-label="VADisabilityRating.com home">
+      <Pressable style={st.logo} role="link" aria-label="VA Disability Rating Tools home">
         <Flag width={small ? 36 : 44} />
-        <Text style={[st.logoText, small && { fontSize: 17 }]} numberOfLines={1}>VADisabilityRating.com</Text>
+        <Text style={[st.logoText, small && { fontSize: 17 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
       </Pressable>
     </Link>
   );
