@@ -245,6 +245,10 @@
           "text": "These come up often. Each still needs its own diagnosis and medical link: nothing here is automatic."
         },
         {
+          "type": "p",
+          "text": "See every pair, and which ones are written into VA rules, on the [secondary conditions map](/secondary-conditions)."
+        },
+        {
           "type": "ul",
           "items": [
             "**Back or neck condition → radiculopathy** (nerve pain, numbness or weakness in an arm or leg). Each affected limb is rated separately.",

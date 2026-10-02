@@ -9,6 +9,7 @@ import { Btn, Fine, Hero, PageHead, Panel, PanelTitle, TextLink, Wrap, useUi } f
 import { DBQ_URL, VERIFIED_LABEL, cfrUrl } from '@/data/common-ratings';
 import { CHECKLISTS, EVIDENCE } from '@/data/rating-checks';
 import { CONDITIONS, findCondition, levelOf, type Condition } from '@/data/rating-criteria';
+import { causesOf, effectsOf, findNode, nodeForPage } from '@/data/secondary-links';
 import { delta, money } from '@/lib/format';
 import { F, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
@@ -170,6 +171,8 @@ function ConditionPage({ c }: { c: Condition }) {
           </Panel>
         ) : null}
 
+        <SecondaryPanel slug={c.slug} />
+
         {impact.length ? (
           <View style={st.night}>
             <Text style={st.nightH} role="heading" aria-level={2}>What it would do to your rating</Text>
@@ -261,3 +264,23 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chipLink: { fontSize: 15, paddingVertical: 6 },
 });
+
+// Secondary conditions linked to this one, from the secondary conditions map.
+function SecondaryPanel({ slug }: { slug: string }) {
+  const ui = useUi();
+  const node = nodeForPage(slug);
+  if (!node) return null;
+  const names = (ids: string[]) => ids.map((id) => findNode(id)?.name.toLowerCase() ?? id).join(', ');
+  const leads = effectsOf(node.id).map((l) => l.to);
+  const causes = causesOf(node.id).map((l) => l.from);
+  return (
+    <Panel>
+      <PanelTitle>Secondary conditions</PanelTitle>
+      <View style={{ gap: 8 }}>
+        {leads.length ? <Text style={[ui.body, { fontSize: 16 }]}>Commonly claimed as secondary to {node.name.toLowerCase()}: {names(leads)}.</Text> : null}
+        {causes.length ? <Text style={[ui.body, { fontSize: 16 }]}>{node.name} can be claimed as secondary to: {names(causes)}.</Text> : null}
+        <TextLink href={`/secondary-conditions?c=${node.id}`} style={{ fontSize: 15 }}>See it on the secondary conditions map →</TextLink>
+      </View>
+    </Panel>
+  );
+}

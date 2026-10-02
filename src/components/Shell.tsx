@@ -14,6 +14,7 @@ const NAV: [string, string][] = [
   ['/', 'Calculator'],
   ['/increase-rating', 'Increase rating'],
   ['/conditions', 'Conditions'],
+  ['/secondary-conditions', 'Secondary'],
   ['/back-pay', 'Back pay'],
   ['/abroad', 'Abroad'],
   ['/pay-rates', 'Pay chart'],
