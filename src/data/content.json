@@ -331,10 +331,6 @@
       },
       "blocks": [
         {
-          "type": "todo",
-          "text": "Add your photo and a short story here: your service, why you built this, and why Cebu. Edit frontend/src/data/content.json (the \"about\" page)."
-        },
-        {
           "type": "h2",
           "text": "Why this exists"
         },
