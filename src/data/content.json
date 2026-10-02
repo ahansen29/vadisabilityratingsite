@@ -323,7 +323,7 @@
     {
       "slug": "about",
       "title": "About This Site",
-      "description": "Who built VADisabilityRating.com, what happens with your data, and where the numbers come from.",
+      "description": "Who built VA Disability Rating Tools, what happens with your data, and where the numbers come from.",
       "hero": {
         "eyebrow": "About this site",
         "title": "Built by a veteran, for veterans",
@@ -363,7 +363,7 @@
     {
       "slug": "privacy",
       "title": "Privacy policy",
-      "description": "How VADisabilityRating.com handles your data. Your ratings never leave your device.",
+      "description": "How VA Disability Rating Tools handles your data. Your ratings never leave your device.",
       "blocks": [
         {
           "type": "h2",
@@ -396,7 +396,7 @@
     {
       "slug": "disclaimer",
       "title": "Disclaimer",
-      "description": "VADisabilityRating.com gives free estimates and is not affiliated with the U.S. Department of Veterans Affairs.",
+      "description": "VA Disability Rating Tools gives free estimates and is not affiliated with the U.S. Department of Veterans Affairs.",
       "blocks": [
         {
           "type": "p",
@@ -423,7 +423,7 @@
     {
       "slug": "contact",
       "title": "Contact",
-      "description": "Contact VADisabilityRating.com.",
+      "description": "Contact VA Disability Rating Tools.",
       "blocks": [
         {
           "type": "p",

@@ -281,7 +281,7 @@ function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdated
           {' · '}<TextLink href="https://www.ecfr.gov/current/title-38/section-4.25" style={st.footLink}>38 CFR § 4.25</TextLink>
           {' · '}<TextLink href="https://www.ecfr.gov/current/title-38/section-4.26" style={st.footLink}>§ 4.26</TextLink>
         </Text>
-        <Text style={st.footText}>© {year ?? new Date().getFullYear()} VADisabilityRating.com{lastUpdatedLabel ? ` · Rates last updated ${lastUpdatedLabel}` : ''}</Text>
+        <Text style={st.footText}>© {year ?? new Date().getFullYear()} VA Disability Rating Tools{lastUpdatedLabel ? ` · Rates last updated ${lastUpdatedLabel}` : ''}</Text>
       </Wrap>
     </View>
   );

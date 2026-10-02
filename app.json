@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "VA Disability Rating",
+    "name": "VA Disability Rating Tools",
     "slug": "vadisabilityrating",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -22,7 +22,7 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
       "output": "static",
-      "name": "VADisabilityRating.com",
+      "name": "VA Disability Rating Tools",
       "themeColor": "#1B2A41",
       "backgroundColor": "#F7F8FA"
     },

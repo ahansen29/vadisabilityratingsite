@@ -29,7 +29,7 @@ export function PageHead({ title, description, home, noindex, type = 'website', 
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="VADisabilityRating.com: free VA disability calculator" />
+      <meta property="og:image:alt" content="VA Disability Rating Tools: free VA disability calculator" />
       <meta name="twitter:card" content="summary_large_image" />
       {jsonLd ? <script type="application/ld+json">{JSON.stringify(jsonLd)}</script> : null}
     </Head>

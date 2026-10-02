@@ -8,7 +8,7 @@ import { cleanRatings, createEngine, type Country, type RatesData, type Summary 
 import { useProfile } from './profile';
 
 export const SITE_URL = 'https://va-disability-rating.com';
-export const SITE_NAME = 'VADisabilityRating.com';
+export const SITE_NAME = 'VA Disability Rating Tools';
 
 const rates = ratesJson as RatesData;
 export const engine = createEngine(rates, abroadJson.countries as Country[]);
