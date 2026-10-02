@@ -42,3 +42,4 @@ yarn-error.*
 
 # Wrangler local dev cache
 .wrangler/
+.env
