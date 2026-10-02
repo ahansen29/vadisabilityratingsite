@@ -74,8 +74,8 @@ export function Shell({ children, year, lastUpdatedLabel }: { children: ReactNod
 
   const scrollToView = useCallback((ref: RefObject<View | null>) => {
     if (!ref.current || !content.current) return;
-    ref.current.measureLayout(content.current, (_x, y) => scroll.current?.scrollTo({ y: Math.max(0, y - (compact ? headerH + 10 : 70)), animated: true }));
-  }, [compact, headerH]);
+    ref.current.measureLayout(content.current, (_x, y) => scroll.current?.scrollTo({ y: Math.max(0, y - headerH - 10), animated: true }));
+  }, [headerH]);
   const ctx = useMemo(() => ({ scrollToView, setBottomBar: setBar }), [scrollToView]);
 
   // Page change: start at the top, and ease the new page in.
@@ -100,14 +100,16 @@ export function Shell({ children, year, lastUpdatedLabel }: { children: ReactNod
   return (
     <ShellContext.Provider value={ctx}>
       <View style={{ flex: 1, backgroundColor: C.bg }}>
-        <ScrollView ref={scroll} stickyHeaderIndices={compact == null ? [0, 2] : compact ? [0] : [1]} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
-          {compact !== false ? (
-            <View {...only('compact')} onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}>
-              <CompactHeader top={insets.top} open={menuOpen} onMenu={() => { setSnapShut(false); setMenuOpen((o) => !o); }} />
-            </View>
-          ) : null}
-          {compact !== true ? <View {...only('wide')}><Header top={insets.top} /><ProudStrip /></View> : null}
-          {compact !== true ? <View {...only('wide')}><NavTabs /></View> : null}
+        {/* One pinned block holds both headers (CSS hides the wrong one), so the sticky index never shifts. */}
+        <ScrollView ref={scroll} stickyHeaderIndices={[0]} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
+          <View onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}>
+            {compact !== false ? (
+              <View {...only('compact')}>
+                <CompactHeader top={insets.top} open={menuOpen} onMenu={() => { setSnapShut(false); setMenuOpen((o) => !o); }} />
+              </View>
+            ) : null}
+            {compact !== true ? <View {...only('wide')}><Header top={insets.top} /><ProudStrip /><NavTabs /></View> : null}
+          </View>
           <View ref={content} collapsable={false} style={{ flexGrow: 1 }}>
             <Animated.View style={[{ flexGrow: 1 }, pageStyle]}>{children}</Animated.View>
           </View>
