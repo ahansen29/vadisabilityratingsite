@@ -13,7 +13,6 @@ import { TextLink, Wrap } from './ui';
 const NAV: [string, string][] = [
   ['/', 'Calculator'],
   ['/increase-rating', 'Increase rating'],
-  ['/what-if', 'What-if'],
   ['/back-pay', 'Back pay'],
   ['/abroad', 'Abroad'],
   ['/pay-rates', 'Pay chart'],

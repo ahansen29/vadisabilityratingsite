@@ -201,8 +201,8 @@
       "blurb": "Spouse, kids and parents, and when they add to your pay.",
       "description": "How adding a spouse, child or dependent parent changes your VA disability pay, and how to add them to your file.",
       "cta": {
-        "href": "/what-if",
-        "label": "See what a dependent would add"
+        "href": "/",
+        "label": "Add a dependent in the calculator"
       },
       "blocks": [
         {

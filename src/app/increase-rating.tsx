@@ -97,7 +97,7 @@ export default function IncreaseRating() {
             <Text style={st.sub}>{data.sub}</Text>
             <Track wide pct={data.progress} />
             {best ? <Text style={st.nightText}>At {best.rating}%, your household would get {money(best.monthly)}/month ({delta(best.increase)}).</Text> : null}
-            <Btn kind="ghost" small href="/what-if" label="Try your own changes in the What-if calculator →" style={{ alignSelf: 'flex-start', marginTop: 16 }} />
+            <Btn kind="ghost" small href="/" label="Try your own changes in the calculator →" style={{ alignSelf: 'flex-start', marginTop: 16 }} />
           </Night>
         ) : (
           <Panel>
