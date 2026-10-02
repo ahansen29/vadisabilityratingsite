@@ -1,0 +1,443 @@
+{
+  "_readme": "All guide and page copy. Blocks: p, h2, ol, ul, callout, todo. Inline: **bold** and [text](/path). Placeholders {year}, {effectiveLabel}, {colaLabel}, {lastUpdatedLabel} are filled from rates.json.",
+  "guides": [
+    {
+      "slug": "how-va-math-works",
+      "title": "How VA Disability Math Works (Combined Ratings Explained)",
+      "short": "How VA math works",
+      "blurb": "Why ratings don’t just add up, in plain English.",
+      "description": "VA ratings are not added together. Learn how the VA combines disability ratings, with worked examples and the rounding rule.",
+      "cta": {
+        "href": "/",
+        "label": "Try the calculator with your ratings"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The VA does not add your ratings together. It combines them, using a method from 38 CFR § 4.25. The idea is simple: each rating only applies to the part of you that is still “healthy” after the earlier ratings."
+        },
+        {
+          "type": "h2",
+          "text": "The steps"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Put your ratings in order, highest first.",
+            "Start with the highest. That is how disabled you are so far.",
+            "Apply the next rating to the remaining healthy percentage, add it to the total, and round to a whole number.",
+            "Repeat for every rating.",
+            "At the very end, round to the nearest 10. Numbers ending in 5 round up."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Example: 60% and 30%"
+        },
+        {
+          "type": "p",
+          "text": "60% disabled leaves 40% healthy. 30% of 40 is 12. 60 + 12 = 72. Rounded to the nearest 10, that is **70%**."
+        },
+        {
+          "type": "h2",
+          "text": "Example: 50%, 30% and 10%"
+        },
+        {
+          "type": "p",
+          "text": "50 leaves 50. 30% of 50 is 15, so 65. That leaves 35. 10% of 35 is 3.5, which rounds to 4, so 69. Final rounding gives **70%**."
+        },
+        {
+          "type": "h2",
+          "text": "Why the rounding matters"
+        },
+        {
+          "type": "p",
+          "text": "Only the final number is rounded to 10, and it is the rounded rating that sets your pay. A 75 becomes 80, but a 74 becomes 70. That is why one small extra rating can sometimes bump you up a whole level."
+        },
+        {
+          "type": "callout",
+          "text": "Some conditions on both arms or both legs get an extra boost. See [the bilateral factor guide](/learn/bilateral-factor-explained)."
+        }
+      ]
+    },
+    {
+      "slug": "bilateral-factor-explained",
+      "title": "The VA Bilateral Factor Explained (With Examples)",
+      "short": "The bilateral factor",
+      "blurb": "Both arms or both legs rated? You may get a 10% boost.",
+      "description": "How the VA bilateral factor works under 38 CFR § 4.26, how it is calculated, and when it can raise your combined rating.",
+      "cta": {
+        "href": "/",
+        "label": "Mark arms and legs in the calculator"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If you have service-connected disabilities in both arms, both legs, or paired skeletal muscles, the VA treats those ratings in a special way called the bilateral factor (38 CFR § 4.26)."
+        },
+        {
+          "type": "h2",
+          "text": "How it works"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Combine the ratings for both sides first, using normal VA math.",
+            "Add 10% of that combined value.",
+            "Treat the result as one single rating when you combine with your other ratings."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Example"
+        },
+        {
+          "type": "p",
+          "text": "Left knee 20% and right knee 10%. They combine to 28. Add 10% of 28 (2.8) to get about 31. That counts as one 31% rating, which is then combined with your other conditions."
+        },
+        {
+          "type": "h2",
+          "text": "Arms and legs together"
+        },
+        {
+          "type": "p",
+          "text": "Arms and legs are one group when the VA applies the factor, so for example both arms and one leg together can form a single group."
+        },
+        {
+          "type": "h2",
+          "text": "When skipping it pays more"
+        },
+        {
+          "type": "p",
+          "text": "Since 2023, § 4.26(d) says the VA can leave a rating out of the bilateral group when doing so gives a higher final combined rating. Our calculator checks this automatically and tells you when it applied."
+        },
+        {
+          "type": "callout",
+          "text": "Tip: in the calculator, choose the arm or leg for each rating. We handle the rest."
+        }
+      ]
+    },
+    {
+      "slug": "why-50-plus-50-isnt-100",
+      "title": "Why 50% + 50% Isn’t 100% in VA Disability",
+      "short": "Why 50% + 50% isn’t 100%",
+      "blurb": "The most common VA math surprise, explained.",
+      "description": "Two 50% VA ratings combine to 75%, which rounds to 80%. Here is why, step by step.",
+      "cta": {
+        "href": "/",
+        "label": "Combine your own ratings"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It feels like 50% plus 50% should be 100%. The VA’s method says otherwise."
+        },
+        {
+          "type": "h2",
+          "text": "The logic"
+        },
+        {
+          "type": "p",
+          "text": "After your first 50% rating, you are considered 50% disabled and 50% healthy. The second 50% rating applies only to the healthy half. Half of 50 is 25. 50 + 25 = **75**."
+        },
+        {
+          "type": "p",
+          "text": "75 rounds up to **80%**."
+        },
+        {
+          "type": "h2",
+          "text": "What it would take to reach 100%"
+        },
+        {
+          "type": "p",
+          "text": "Because every new rating applies to a smaller remaining number, the total climbs slower and slower. See [how to get from 90 to 100](/learn/how-to-get-from-90-to-100)."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-get-from-90-to-100",
+      "title": "How to Get From 90% to 100% VA Disability",
+      "short": "From 90% to 100%",
+      "blurb": "Why the last step is the hardest, and the options.",
+      "description": "Why going from 90% to 100% VA disability is hard under combined ratings math, and what routes exist, including TDIU and schedular 100%.",
+      "cta": {
+        "href": "/next-rating",
+        "label": "Use the next rating finder"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At 90%, only 10% “healthy” is left. A new rating can only take a slice of that, so you need a combined value of at least 95 before rounding."
+        },
+        {
+          "type": "h2",
+          "text": "By the numbers"
+        },
+        {
+          "type": "p",
+          "text": "A 90% combined rating could be as high as 94 before rounding. To reach 95 you need enough new disability to cover the gap. The [next rating finder](/next-rating) shows exactly which new rating would do it for your numbers."
+        },
+        {
+          "type": "h2",
+          "text": "Other routes"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**One condition rated 100%** on its own.",
+            "**TDIU** (Total Disability based on Individual Unemployability) pays at the 100% rate if you can’t hold substantially gainful work because of service-connected conditions. It is a separate claim, not part of the math."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "A Veterans Service Officer (VSO) can help you file for either route for free."
+        }
+      ]
+    },
+    {
+      "slug": "adding-a-dependent-to-your-va-file",
+      "title": "Adding a Dependent to Your VA Disability Claim",
+      "short": "Adding a dependent",
+      "blurb": "Spouse, kids and parents, and when they add to your pay.",
+      "description": "How adding a spouse, child or dependent parent changes your VA disability pay, and how to add them to your file.",
+      "cta": {
+        "href": "/what-if",
+        "label": "See what a dependent would add"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Once your combined rating is **30% or higher**, the VA adds extra money for dependents: a spouse, children, and dependent parents."
+        },
+        {
+          "type": "h2",
+          "text": "What counts"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Spouse**, with an extra amount if they need Aid & Attendance.",
+            "**Children under 18**, including stepchildren and adopted children.",
+            "**Children 18 to 23** who are full-time students in an approved program.",
+            "**Dependent parents**, up to two."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How to add one"
+        },
+        {
+          "type": "p",
+          "text": "You tell the VA about a new dependent online or with the VA’s dependent form. Adding promptly matters because the effective date can depend on when you report it."
+        },
+        {
+          "type": "p",
+          "text": "See the current amounts in the [{year} pay chart](/pay-rates)."
+        }
+      ]
+    },
+    {
+      "slug": "when-va-rates-change",
+      "title": "When Do VA Disability Rates Change? Yearly COLA Explained",
+      "short": "When VA rates change",
+      "blurb": "Cost-of-living increases, December 1, and what to expect.",
+      "description": "VA disability rates change every December 1 with the cost-of-living adjustment (COLA). Here is how it works.",
+      "cta": {
+        "href": "/pay-rates",
+        "label": "See the {year} pay chart"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "VA disability pay is adjusted once a year, effective **December 1**, by the same cost-of-living adjustment (COLA) that applies to Social Security."
+        },
+        {
+          "type": "h2",
+          "text": "Current rates"
+        },
+        {
+          "type": "p",
+          "text": "The current rates took effect {effectiveLabel} ({colaLabel}). Payments arrive the first of the following month, so the increase shows up in your January payment."
+        },
+        {
+          "type": "h2",
+          "text": "What to know"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The COLA applies to every rating and dependent amount.",
+            "It is announced in the fall, after the Social Security COLA.",
+            "Our [back pay tool](/back-pay) uses each year’s rates for each month."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "living-in-the-philippines-on-va-disability",
+      "title": "Living in the Philippines on VA Disability: What to Know",
+      "short": "Living in the Philippines",
+      "blurb": "Cebu, costs, healthcare and a veteran’s view.",
+      "description": "A veteran’s guide to living in the Philippines on VA disability: payments, healthcare through the Foreign Medical Program, taxes and cost of living in Cebu.",
+      "cta": {
+        "href": "/abroad",
+        "label": "See what your payment covers abroad"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Philippines is one of the most popular places for retired and disabled veterans to live abroad. English is widely spoken, there is a long U.S. military relationship, and monthly costs can be low."
+        },
+        {
+          "type": "h2",
+          "text": "Payments"
+        },
+        {
+          "type": "p",
+          "text": "VA compensation can be deposited to a bank account. Keep your address and bank details up to date with the VA."
+        },
+        {
+          "type": "h2",
+          "text": "Healthcare"
+        },
+        {
+          "type": "p",
+          "text": "The Foreign Medical Program (FMP) can reimburse care for service-connected conditions. Everything else is paid out of pocket or through local insurance."
+        },
+        {
+          "type": "h2",
+          "text": "Cost of living"
+        },
+        {
+          "type": "p",
+          "text": "Use the [abroad tool](/abroad) to compare your payment with ballpark modest and comfortable budgets."
+        },
+        {
+          "type": "todo",
+          "text": "Your Cebu story goes here. What it’s really like day to day, what you’d do differently, what surprised you."
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about",
+      "title": "About This Site",
+      "description": "Who built VADisabilityRating.com, what happens with your data, and where the numbers come from.",
+      "hero": {
+        "eyebrow": "About this site",
+        "title": "Built by a veteran, for veterans",
+        "lead": "Who made it, what we do with your data, and where the numbers come from."
+      },
+      "blocks": [
+        {
+          "type": "todo",
+          "text": "Add your photo and a short story here: your service, why you built this, and why Cebu. Edit frontend/src/data/content.json (the \"about\" page)."
+        },
+        {
+          "type": "h2",
+          "text": "Why this exists"
+        },
+        {
+          "type": "p",
+          "text": "VA combined ratings math confuses almost everyone. This site makes it simple, free, and fast, with no sign-up."
+        },
+        {
+          "type": "h2",
+          "text": "Where the numbers come from"
+        },
+        {
+          "type": "p",
+          "text": "Monthly amounts follow the published VA compensation rate tables ({year} rates, effective {effectiveLabel}). Rating math follows 38 CFR §§ 4.25 and 4.26. Rates were last checked {lastUpdatedLabel}."
+        },
+        {
+          "type": "h2",
+          "text": "Your data"
+        },
+        {
+          "type": "p",
+          "text": "Your ratings and family details never leave your device: every calculation runs right in your browser. See the [privacy policy](/privacy)."
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy policy",
+      "description": "How VADisabilityRating.com handles your data. Your ratings never leave your device.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "The short version"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The ratings and family details you enter never leave your device. All the math runs in your browser (or the app), so we never receive or store them.",
+            "Between pages, your numbers are kept in this browser tab (or in the app’s memory) so each tool can use them. Closing the tab clears them.",
+            "The “Copy link” button puts your numbers after a # in the web address. Anything after the # is never sent to us, so only the people you share the link with can see it.",
+            "We use analytics to count visits and see which pages help. Provider: **[Name your analytics provider here.]**",
+            "We show ads through Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other sites. You can manage this at [Google Ad Settings](https://adssettings.google.com)."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Contact"
+        },
+        {
+          "type": "p",
+          "text": "Questions? See the [contact page](/contact)."
+        },
+        {
+          "type": "fine",
+          "text": "Last updated {lastUpdatedLabel}."
+        }
+      ]
+    },
+    {
+      "slug": "disclaimer",
+      "title": "Disclaimer",
+      "description": "VADisabilityRating.com gives free estimates and is not affiliated with the U.S. Department of Veterans Affairs.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Free estimate. Not affiliated with the U.S. Department of Veterans Affairs. Your official VA decision is what counts."
+        },
+        {
+          "type": "p",
+          "text": "This site is for general information and is not legal, medical or financial advice. Results depend on your VA decision, your effective date, and rules that can change. For help with a claim, contact an accredited Veterans Service Officer (VSO), attorney or claims agent. Help from a VSO is free."
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "[VA.gov: Veteran disability compensation rates](https://www.va.gov/disability/compensation-rates/veteran-rates/)",
+            "[38 CFR § 4.25 Combined ratings table](https://www.ecfr.gov/current/title-38/section-4.25)",
+            "[38 CFR § 4.26 Bilateral factor](https://www.ecfr.gov/current/title-38/section-4.26)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "description": "Contact VADisabilityRating.com.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Found a mistake in a rate or a rule? Please tell us."
+        },
+        {
+          "type": "p",
+          "text": "**hello@vadisabilityrating.com**"
+        },
+        {
+          "type": "todo",
+          "text": "Placeholder address. Set up a real inbox (for example free email forwarding in Cloudflare Email Routing) before launch."
+        }
+      ]
+    }
+  ]
+}

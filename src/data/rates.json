@@ -1,0 +1,27 @@
+{
+  "_readme": "Single source of truth for every dollar amount on the site. Update this file each December when the VA publishes new rates. See README.md > Yearly update.",
+  "year": 2026,
+  "effectiveDate": "2025-12-01",
+  "effectiveLabel": "December 1, 2025",
+  "colaLabel": "2.8% cost-of-living increase",
+  "lastUpdated": "2026-10-01",
+  "lastUpdatedLabel": "October 1, 2026",
+  "source": "https://www.va.gov/disability/compensation-rates/veteran-rates/",
+  "rates": {
+    "10":  { "base": 180.42 },
+    "20":  { "base": 356.66 },
+    "30":  { "base": 552.47,  "spouse": 65,     "child": 44,     "childWithSpouse": 49,     "parent": 52,     "additionalChild": 32,     "schoolChild": 105,    "spouseAA": 61 },
+    "40":  { "base": 795.84,  "spouse": 87,     "child": 58,     "childWithSpouse": 65,     "parent": 70,     "additionalChild": 43,     "schoolChild": 140,    "spouseAA": 81 },
+    "50":  { "base": 1132.90, "spouse": 109,    "child": 73,     "childWithSpouse": 81,     "parent": 88,     "additionalChild": 54,     "schoolChild": 176,    "spouseAA": 101 },
+    "60":  { "base": 1435.02, "spouse": 131,    "child": 88,     "childWithSpouse": 97,     "parent": 105,    "additionalChild": 65,     "schoolChild": 211,    "spouseAA": 121 },
+    "70":  { "base": 1808.45, "spouse": 153,    "child": 102,    "childWithSpouse": 113,    "parent": 123,    "additionalChild": 76,     "schoolChild": 246,    "spouseAA": 141 },
+    "80":  { "base": 2102.15, "spouse": 175,    "child": 117,    "childWithSpouse": 129,    "parent": 140,    "additionalChild": 87,     "schoolChild": 281,    "spouseAA": 161 },
+    "90":  { "base": 2362.30, "spouse": 197,    "child": 132,    "childWithSpouse": 145,    "parent": 158,    "additionalChild": 98,     "schoolChild": 317,    "spouseAA": 181 },
+    "100": { "base": 3938.58, "spouse": 219.59, "child": 146.85, "childWithSpouse": 160.82, "parent": 176.24, "additionalChild": 109.11, "schoolChild": 352.45, "spouseAA": 201.41 }
+  },
+  "history": {
+    "_note": "Base (veteran alone) rates for earlier years. Used only by the back pay estimator. Add the new year here when you add a new year to the top-level 'rates'.",
+    "2024": { "10": 171.23, "20": 338.49, "30": 524.31, "40": 755.28, "50": 1075.16, "60": 1361.88, "70": 1716.28, "80": 1995.01, "90": 2241.91, "100": 3737.85 },
+    "2025": { "10": 175.51, "20": 346.95, "30": 537.42, "40": 774.16, "50": 1102.04, "60": 1395.93, "70": 1759.19, "80": 2044.89, "90": 2297.96, "100": 3831.30 }
+  }
+}

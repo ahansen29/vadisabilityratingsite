@@ -1,0 +1,343 @@
+{
+  "_readme": "Ballpark monthly budgets for ONE person (rent, food, utilities, transport, local health costs), in USD. ALL figures are rough PLACEHOLDER estimates (the first six came with the original design; the rest were estimated when the list grew to 50). Replace them with numbers you trust before launch. 'popular' countries show as buttons on the Abroad page; every country is searchable by name or any 'aliases'.",
+  "countries": [
+    {
+      "key": "ph",
+      "name": "Philippines",
+      "modest": 900,
+      "comfortable": 1800,
+      "popular": true
+    },
+    {
+      "key": "th",
+      "name": "Thailand",
+      "modest": 1100,
+      "comfortable": 2200,
+      "popular": true
+    },
+    {
+      "key": "mx",
+      "name": "Mexico",
+      "modest": 1200,
+      "comfortable": 2400,
+      "popular": true
+    },
+    {
+      "key": "cr",
+      "name": "Costa Rica",
+      "modest": 1500,
+      "comfortable": 2800,
+      "popular": true
+    },
+    {
+      "key": "vn",
+      "name": "Vietnam",
+      "modest": 900,
+      "comfortable": 1800,
+      "popular": true
+    },
+    {
+      "key": "pt",
+      "name": "Portugal",
+      "modest": 1500,
+      "comfortable": 2700,
+      "popular": true
+    },
+    {
+      "key": "al",
+      "name": "Albania",
+      "modest": 1000,
+      "comfortable": 1900
+    },
+    {
+      "key": "ar",
+      "name": "Argentina",
+      "modest": 1000,
+      "comfortable": 2000
+    },
+    {
+      "key": "au",
+      "name": "Australia",
+      "modest": 2700,
+      "comfortable": 4300
+    },
+    {
+      "key": "bz",
+      "name": "Belize",
+      "modest": 1400,
+      "comfortable": 2600
+    },
+    {
+      "key": "br",
+      "name": "Brazil",
+      "modest": 1200,
+      "comfortable": 2300
+    },
+    {
+      "key": "bg",
+      "name": "Bulgaria",
+      "modest": 1000,
+      "comfortable": 1900
+    },
+    {
+      "key": "kh",
+      "name": "Cambodia",
+      "modest": 900,
+      "comfortable": 1700
+    },
+    {
+      "key": "ca",
+      "name": "Canada",
+      "modest": 2500,
+      "comfortable": 4000
+    },
+    {
+      "key": "cl",
+      "name": "Chile",
+      "modest": 1400,
+      "comfortable": 2600
+    },
+    {
+      "key": "co",
+      "name": "Colombia",
+      "modest": 1000,
+      "comfortable": 2000,
+      "aliases": [
+        "Medellin"
+      ]
+    },
+    {
+      "key": "hr",
+      "name": "Croatia",
+      "modest": 1500,
+      "comfortable": 2700
+    },
+    {
+      "key": "cy",
+      "name": "Cyprus",
+      "modest": 1800,
+      "comfortable": 3100
+    },
+    {
+      "key": "cz",
+      "name": "Czech Republic",
+      "modest": 1600,
+      "comfortable": 2800,
+      "aliases": [
+        "Czechia"
+      ]
+    },
+    {
+      "key": "do",
+      "name": "Dominican Republic",
+      "modest": 1200,
+      "comfortable": 2300,
+      "aliases": [
+        "DR"
+      ]
+    },
+    {
+      "key": "ec",
+      "name": "Ecuador",
+      "modest": 1000,
+      "comfortable": 2000
+    },
+    {
+      "key": "fr",
+      "name": "France",
+      "modest": 2200,
+      "comfortable": 3800
+    },
+    {
+      "key": "ge",
+      "name": "Georgia",
+      "modest": 900,
+      "comfortable": 1800,
+      "aliases": [
+        "Tbilisi"
+      ]
+    },
+    {
+      "key": "de",
+      "name": "Germany",
+      "modest": 2300,
+      "comfortable": 3800
+    },
+    {
+      "key": "gr",
+      "name": "Greece",
+      "modest": 1500,
+      "comfortable": 2700
+    },
+    {
+      "key": "gt",
+      "name": "Guatemala",
+      "modest": 1000,
+      "comfortable": 1900
+    },
+    {
+      "key": "hn",
+      "name": "Honduras",
+      "modest": 1000,
+      "comfortable": 1900,
+      "aliases": [
+        "Roatan"
+      ]
+    },
+    {
+      "key": "hu",
+      "name": "Hungary",
+      "modest": 1300,
+      "comfortable": 2400
+    },
+    {
+      "key": "id",
+      "name": "Indonesia",
+      "modest": 1000,
+      "comfortable": 2000,
+      "aliases": [
+        "Bali"
+      ]
+    },
+    {
+      "key": "ie",
+      "name": "Ireland",
+      "modest": 2700,
+      "comfortable": 4300
+    },
+    {
+      "key": "it",
+      "name": "Italy",
+      "modest": 1800,
+      "comfortable": 3200
+    },
+    {
+      "key": "jp",
+      "name": "Japan",
+      "modest": 1800,
+      "comfortable": 3200
+    },
+    {
+      "key": "my",
+      "name": "Malaysia",
+      "modest": 1100,
+      "comfortable": 2100
+    },
+    {
+      "key": "mt",
+      "name": "Malta",
+      "modest": 1900,
+      "comfortable": 3300
+    },
+    {
+      "key": "me",
+      "name": "Montenegro",
+      "modest": 1200,
+      "comfortable": 2200
+    },
+    {
+      "key": "ma",
+      "name": "Morocco",
+      "modest": 1000,
+      "comfortable": 1900
+    },
+    {
+      "key": "nz",
+      "name": "New Zealand",
+      "modest": 2600,
+      "comfortable": 4200
+    },
+    {
+      "key": "ni",
+      "name": "Nicaragua",
+      "modest": 900,
+      "comfortable": 1800
+    },
+    {
+      "key": "pa",
+      "name": "Panama",
+      "modest": 1300,
+      "comfortable": 2500
+    },
+    {
+      "key": "py",
+      "name": "Paraguay",
+      "modest": 900,
+      "comfortable": 1700
+    },
+    {
+      "key": "pe",
+      "name": "Peru",
+      "modest": 1000,
+      "comfortable": 2000
+    },
+    {
+      "key": "pl",
+      "name": "Poland",
+      "modest": 1300,
+      "comfortable": 2400
+    },
+    {
+      "key": "ro",
+      "name": "Romania",
+      "modest": 1100,
+      "comfortable": 2000
+    },
+    {
+      "key": "kr",
+      "name": "South Korea",
+      "modest": 1700,
+      "comfortable": 3000,
+      "aliases": [
+        "Korea"
+      ]
+    },
+    {
+      "key": "es",
+      "name": "Spain",
+      "modest": 1700,
+      "comfortable": 3000
+    },
+    {
+      "key": "lk",
+      "name": "Sri Lanka",
+      "modest": 800,
+      "comfortable": 1600
+    },
+    {
+      "key": "tw",
+      "name": "Taiwan",
+      "modest": 1500,
+      "comfortable": 2700
+    },
+    {
+      "key": "tr",
+      "name": "Turkey",
+      "modest": 1000,
+      "comfortable": 2000,
+      "aliases": [
+        "Türkiye",
+        "Turkiye"
+      ]
+    },
+    {
+      "key": "gb",
+      "name": "United Kingdom",
+      "modest": 2600,
+      "comfortable": 4200,
+      "aliases": [
+        "UK",
+        "England",
+        "Britain",
+        "Scotland",
+        "Wales"
+      ]
+    },
+    {
+      "key": "uy",
+      "name": "Uruguay",
+      "modest": 1600,
+      "comfortable": 3000
+    }
+  ]
+}

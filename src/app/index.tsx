@@ -1,0 +1,426 @@
+// Calculator: tap ratings, set family, see combined rating and pay. The math runs on the .NET API.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { CardLinks, type CardLink } from '@/components/CardLinks';
+import { Blocks } from '@/components/Rich';
+import { useShell } from '@/components/Shell';
+import { Btn, Fine, Hero, MonoLabel, Pad, PadGrid, PageHead, Panel, Seg, StepHead, Stepper, Track, Wrap, useUi } from '@/components/ui';
+import type { CalculateResult } from '@/engine/engine';
+import { money } from '@/lib/format';
+import { engine, SITE_NAME, SITE_URL, useInputs, useMeta } from '@/lib/site';
+import { LIMBS, MAX_RATINGS, TENS, toHash, useProfile, type Limb, type Profile } from '@/lib/profile';
+import { BAR_PALETTE, F, R, WIDE, type Palette } from '@/lib/theme';
+import { useViewportWidth } from '@/lib/device';
+import { useStyles, useTheme } from '@/lib/themeContext';
+
+const SHARE_ORIGIN = 'https://vadisabilityrating.com';
+
+const example = (s: Profile): Profile => ({
+  ...s,
+  ratings: [
+    { id: s.nid, v: 50, limb: '' },
+    { id: s.nid + 1, v: 30, limb: 'll' },
+    { id: s.nid + 2, v: 20, limb: 'rl' },
+    { id: s.nid + 3, v: 10, limb: '' },
+  ],
+  nid: s.nid + 4,
+  married: true,
+  kids: 1,
+});
+
+export default function Calculator() {
+  const { C } = useTheme();
+  const st = useStyles(makeStyles);
+  const ui = useUi();
+  const meta = useMeta();
+  const year = meta?.year ?? new Date().getFullYear();
+  const { profile, update } = useProfile();
+  const width = useViewportWidth();
+  const wide = width != null && width >= WIDE;
+  const calcIn = useInputs();
+  const data = useMemo(() => engine.calculate(calcIn.ratings, calcIn.family), [calcIn]);
+  const resultsRef = useRef<View>(null);
+  const { scrollToView, setBottomBar } = useShell();
+  const has = profile.ratings.length > 0;
+
+  // Phone summary bar: rating + pay pinned to the bottom, tap to jump to the results.
+  useEffect(() => {
+    if (wide || !has || !data) { setBottomBar(null); return; }
+    setBottomBar(
+      <View style={st.barRow}>
+        <Text style={st.barText}>
+          <Text style={{ fontFamily: F.head, fontSize: 22, color: C.gold }}>{data.combined}% </Text>
+          <Text style={{ fontFamily: F.mono, color: C.nightText2 }}>{money(data.pay.monthly)}/mo</Text>
+        </Text>
+        <Btn small label="See results" onPress={() => scrollToView(resultsRef)} />
+      </View>,
+    );
+  }, [wide, has, data, setBottomBar, scrollToView, st, C]);
+  useEffect(() => () => setBottomBar(null), [setBottomBar]);
+
+  const addRating = (v: number) => update((s) => (s.ratings.length >= MAX_RATINGS ? s : { ...s, ratings: [...s.ratings, { id: s.nid, v, limb: '' }], nid: s.nid + 1 }));
+  const removeRating = (id: number) => update((s) => ({ ...s, ratings: s.ratings.filter((r) => r.id !== id) }));
+  const setLimb = (id: number, limb: Limb) => update((s) => ({ ...s, ratings: s.ratings.map((r) => (r.id === id ? { ...r, limb } : r)) }));
+
+  const inputs = (
+    <View style={{ gap: 20, flex: wide ? 1 : undefined }}>
+      <Panel>
+        <StepHead step={1} title="Add each rating" desc="Tap a percentage once for every condition on your decision letter." />
+        <PadGrid cols={5}>
+          {TENS.map((v) => <Pad key={v} label={`${v}%`} a11y={`Add a ${v}% rating`} onPress={() => addRating(v)} />)}
+        </PadGrid>
+        <View style={{ marginTop: 18 }}>
+          {!has ? (
+            <View style={st.empty}>
+              <Text style={ui.body}>No ratings yet.</Text>
+              <Btn kind="link" label="Try an example" onPress={() => update(example)} />
+            </View>
+          ) : (
+            <>
+              {profile.ratings.map((r, i) => (
+                <RatingRow
+                  key={r.id}
+                  index={i}
+                  v={r.v}
+                  limb={r.limb}
+                  bilateral={!!data?.bilateral?.ratingIndexes.includes(i)}
+                  onLimb={(l) => setLimb(r.id, l)}
+                  onRemove={() => removeRating(r.id)}
+                />
+              ))}
+              <View style={st.rowsFoot}>
+                <Fine style={{ flex: 1, marginTop: 0 }}>Marking arms and legs lets us apply the bilateral factor when both sides are rated.</Fine>
+                <Btn kind="link" label="Clear all" onPress={() => update((s) => ({ ...s, ratings: [] }))} />
+              </View>
+            </>
+          )}
+        </View>
+      </Panel>
+
+      <Panel>
+        <StepHead step={2} title="Your family" desc="Family adds to your pay once your combined rating is 30% or higher." />
+        <FamRow label="Married?">
+          <Seg label="Married" options={[[false, 'No'], [true, 'Yes']]} value={profile.married} onChange={(m) => update((s) => ({ ...s, married: m, aa: m ? s.aa : false }))} />
+        </FamRow>
+        {profile.married ? (
+          <FamRow label="Spouse needs Aid & Attendance?" hint="Spouse needs help with daily activities.">
+            <Seg label="Spouse Aid and Attendance" options={[[false, 'No'], [true, 'Yes']]} value={profile.aa} onChange={(aa) => update((s) => ({ ...s, aa }))} />
+          </FamRow>
+        ) : null}
+        <FamRow label="Children under 18" hint="Include stepchildren and adopted children.">
+          <Stepper label="Children under 18" value={profile.kids} onChange={(kids) => update((s) => ({ ...s, kids }))} />
+        </FamRow>
+        <FamRow label="Children 18–23 in school" hint="Full-time in an approved school program.">
+          <Stepper label="Children 18 to 23 in school" value={profile.school} onChange={(school) => update((s) => ({ ...s, school }))} />
+        </FamRow>
+        <FamRow label="Dependent parents" hint="Parents who rely on you financially." last>
+          <Seg label="Dependent parents" options={[[0, '0'], [1, '1'], [2, '2']]} value={profile.parents} onChange={(parents) => update((s) => ({ ...s, parents }))} />
+        </FamRow>
+      </Panel>
+    </View>
+  );
+
+  return (
+    <View>
+      <PageHead
+        home
+        title={`VA Disability Calculator ${year}: Combined Rating & Monthly Pay`}
+        description={`Free VA disability calculator. Tap your ratings to see your combined rating and ${year} monthly pay, including family, bilateral factor and next-rating tips.`}
+        jsonLd={[
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: 'VA Disability Calculator',
+            url: SITE_URL + '/',
+            applicationCategory: 'FinanceApplication',
+            operatingSystem: 'Any',
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            description: `Combined VA disability rating and ${year} monthly pay, with the bilateral factor, dependents, next-rating and back pay tools.`,
+          },
+        ]}
+      />
+      <Hero eyebrow={`Built by a veteran · ${year} VA rates`} title="VA disability calculator" lead={`Tap your ratings. Your combined rating and ${year} monthly pay update instantly.`} />
+      <Wrap style={[{ paddingVertical: 28, gap: 24 }, wide && { flexDirection: 'row', alignItems: 'flex-start' }]}>
+        {inputs}
+        <View ref={resultsRef} collapsable={false} style={wide ? { width: 380 } : undefined}>
+          <Results data={data} profile={profile} />
+        </View>
+      </Wrap>
+      <NextQuestions />
+      <Explain />
+    </View>
+  );
+}
+
+function RatingRow({ index, v, limb, bilateral, onLimb, onRemove }: { index: number; v: number; limb: Limb; bilateral: boolean; onLimb: (l: Limb) => void; onRemove: () => void }) {
+  const { C } = useTheme();
+  const st = useStyles(makeStyles);
+  const choices: [Limb, string][] = [['', 'No / not sure'], ...(Object.entries(LIMBS) as [Limb, string][])];
+  return (
+    <View style={st.row}>
+      <View style={st.rowTop}>
+        <Text style={st.rrNum}>{String(index + 1).padStart(2, '0')}</Text>
+        <Text style={st.rrVal}>{v}%</Text>
+        {bilateral ? <Text style={st.badge}>BILATERAL</Text> : null}
+        <View style={{ flex: 1 }} />
+        <Pressable onPress={onRemove} style={st.rrX} role="button" aria-label={`Remove ${v}% rating`}>
+          <Text style={{ fontSize: 22, color: C.muted2, lineHeight: 24 }}>×</Text>
+        </Pressable>
+      </View>
+      <Text style={st.limbLabel}>Affects an arm or leg?</Text>
+      <View style={st.limbs} role="radiogroup" aria-label={`Affects an arm or leg? Rating ${index + 1}, ${v}%`}>
+        {choices.map(([k, label]) => {
+          const on = limb === k;
+          return (
+            <Pressable key={k || 'none'} onPress={() => onLimb(k)} role="radio" aria-checked={on} style={[st.chip, on && st.chipOn]}>
+              <Text style={[st.chipText, on && { color: C.white }]}>{label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+function FamRow({ label, hint, children, last }: { label: string; hint?: string; children: React.ReactNode; last?: boolean }) {
+  const st = useStyles(makeStyles);
+  return (
+    <View style={[st.famRow, last && { borderBottomWidth: 0 }]}>
+      <View style={{ flex: 1, minWidth: 180 }}>
+        <Text style={st.famLabel}>{label}</Text>
+        {hint ? <Text style={st.famHint}>{hint}</Text> : null}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+function Results({ data, profile }: { data: CalculateResult | null; profile: Profile }) {
+  const st = useStyles(makeStyles);
+  const [how, setHow] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const has = !!data?.hasRatings;
+
+  async function share() {
+    const hash = toHash(profile);
+    if (Platform.OS === 'web') {
+      const url = `${window.location.origin}/${hash}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2200);
+      } catch {
+        window.prompt('Copy this link:', url);
+      }
+    } else {
+      await Share.share({ message: `My VA disability estimate: ${SHARE_ORIGIN}/${hash}` });
+    }
+  }
+
+  const exactText = !data || !has
+    ? 'Tap a rating to begin.'
+    : (data.exact === data.combined ? `Exact VA math: ${data.exact}. No rounding needed.` : `Exact VA math: ${data.exact} → rounds to ${data.combined}%`) +
+      (data.bilateral ? ' Includes the bilateral factor.' : '') +
+      (data.excludedIndexes.length ? ' We left a rating out of the bilateral group because that pays more (38 CFR § 4.26(d)).' : '');
+
+  const next = data?.next;
+  return (
+    <View style={st.res} aria-label="Your results">
+      <View aria-live="polite">
+        <MonoLabel night>YOUR COMBINED VA RATING</MonoLabel>
+        <Text style={st.big}>{data?.combined ?? 0}%</Text>
+        <Text style={st.exact}>{exactText}</Text>
+      </View>
+
+      {has && data ? (
+        <View style={{ marginTop: 18 }}>
+          <Text style={st.resSub}>How your ratings combine</Text>
+          <View style={st.combBar} role="img" aria-label={`Ratings combine like this: ${data.sorted.map((v) => v + '%').join(', ')}`}>
+            {data.segments.map((sg, i) => (
+              <View key={i} style={[st.seg, { width: `${sg.width}%`, backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]}>
+                {sg.width >= 8 ? <Text style={st.segText}>{sg.rating}%</Text> : null}
+              </View>
+            ))}
+          </View>
+          <Fine night>Each rating only counts against what’s left. Highest first.</Fine>
+        </View>
+      ) : null}
+
+      <View style={st.payRow} aria-live="polite">
+        <View>
+          <Text style={st.payL}>Monthly, tax-free</Text>
+          <Text style={st.month}>{money(data?.pay.monthly ?? 0)}</Text>
+        </View>
+        <View>
+          <Text style={st.payL}>Per year</Text>
+          <Text style={st.year}>{money(data?.pay.yearly ?? 0)}</Text>
+        </View>
+      </View>
+
+      {data?.familyBelow30 ? <Text style={st.goldNote}>Family amounts start at 30%. They’ll be added once you reach it.</Text> : null}
+
+      {has && data && next ? (
+        <View style={st.nextBox}>
+          {data.combined >= 100 ? (
+            <Text style={st.nextH}>You’re at 100%, the highest combined rating.</Text>
+          ) : (
+            <>
+              <Text style={st.nextH}>You’re {next.pointsAway} {next.pointsAway === 1 ? 'point' : 'points'} from {next.target}%.</Text>
+              <Track pct={next.progress} />
+              <View style={st.tier}>
+                <Text style={st.tierText}>{next.lowEdge}</Text>
+                <Text style={st.tierText}>{next.highEdge} = {next.target}%</Text>
+              </View>
+              <Text style={st.resText}>
+                {next.needOneRating ? `One more condition rated ${next.needOneRating}% or higher would get you to ${next.target}%.` : `Reaching ${next.target}% would take more than one new condition.`}
+              </Text>
+              <Text style={st.resText}>{next.target}% pays {money(next.targetMonthly)}/month for your household, {money(next.increase)} more.</Text>
+              <Btn kind="link" href="/next-rating" label="See all the ways to get there →" style={{ alignSelf: 'flex-start' }} />
+            </>
+          )}
+        </View>
+      ) : null}
+
+      {has && data ? (
+        <View style={st.how}>
+          <Pressable onPress={() => setHow((h) => !h)} style={st.howHead} role="button" aria-expanded={how}>
+            <Text style={st.howText}>Show how this was calculated</Text>
+            <Text style={[st.howText, { fontSize: 20 }]}>{how ? '−' : '+'}</Text>
+          </Pressable>
+          {how ? (
+            <View style={{ paddingTop: 6 }}>
+              <MonoLabel night>YOUR MONTHLY PAY</MonoLabel>
+              <View style={{ marginVertical: 8 }}>
+                {data.pay.lines.map((l, i) => (
+                  <View key={i} style={st.line}>
+                    <Text style={st.lineL}>{l.label}</Text>
+                    <Text style={st.lineR}>{(l.isAddOn ? '+' : '') + money(l.amount)}</Text>
+                  </View>
+                ))}
+              </View>
+              <MonoLabel night>YOUR RATING, STEP BY STEP</MonoLabel>
+              <View style={{ marginTop: 8, gap: 8 }}>
+                {data.steps.map((t, i) => (
+                  <View key={i} style={{ flexDirection: 'row', gap: 10 }}>
+                    <Text style={st.stepN}>{i + 1}</Text>
+                    <Text style={[st.resText, { flex: 1, marginTop: 0 }]}>{t}</Text>
+                  </View>
+                ))}
+              </View>
+              <Fine night>Per 38 CFR § 4.25 (combined ratings) and § 4.26 (bilateral factor).</Fine>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+
+      <View style={st.actions}>
+        <Btn label={copied ? 'Link copied' : Platform.OS === 'web' ? 'Copy link to my results' : 'Share my results'} onPress={share} style={{ flexGrow: 1 }} />
+        {Platform.OS === 'web' ? <Btn kind="ghost" label="Print" onPress={() => window.print()} /> : null}
+      </View>
+      <Fine night>The link holds your numbers so you can send it to a spouse or VSO. Nothing is stored on our side.</Fine>
+    </View>
+  );
+}
+
+const CARDS: CardLink[] = [
+  { href: '/next-rating', title: 'What do I need for the next rating?', sub: 'See the smallest new rating that gets you to 70, 80, 90 or 100%.', cta: 'Next rating finder →' },
+  { href: '/what-if', title: 'How much more would I get?', sub: 'A new dependent, a new condition, or a rating change.', cta: 'What-if calculator →' },
+  { href: '/back-pay', title: 'What’s my back pay?', sub: 'Month by month from your effective date.', cta: 'Back pay estimator →' },
+  { href: '/abroad', title: 'Can I live abroad on this?', sub: 'What your payment covers in popular countries.', cta: 'Abroad tool →' },
+];
+
+function NextQuestions() {
+  const { C } = useTheme();
+  const st = useStyles(makeStyles);
+  const ui = useUi();
+  return (
+    <View style={{ backgroundColor: C.band, paddingVertical: 40 }}>
+      <Wrap>
+        <Text style={st.bandH} role="heading" aria-level={2}>Your next questions, answered</Text>
+        <Text style={[ui.body, { marginBottom: 20 }]}>Your ratings carry over to every tool.</Text>
+        <CardLinks cards={CARDS} />
+      </Wrap>
+    </View>
+  );
+}
+
+function Explain() {
+  const { C } = useTheme();
+  const st = useStyles(makeStyles);
+  const ui = useUi();
+  return (
+    <Wrap style={{ paddingVertical: 40 }}>
+      <Text style={st.bandH} role="heading" aria-level={2}>Why 50% + 50% isn’t 100%</Text>
+      <View style={st.cards}>
+        {[
+          ['Highest rating first', 'The VA starts with your biggest rating. 50% disabled means 50% “healthy” is left.'],
+          ['The next one applies to what’s left', 'A second 50% takes half of the remaining 50%, which is 25. Together that’s 75%, not 100%.'],
+          ['Then round to the nearest 10', '75 rounds up to 80. That’s why 50% + 50% pays as 80%.'],
+        ].map(([t, b], i) => (
+          <View key={i} style={[st.card, { borderColor: C.line }]}>
+            <Text style={st.explainN}>{i + 1}</Text>
+            <Text style={st.cardTitle}>{t}</Text>
+            <Text style={[ui.body, { fontSize: 16 }]}>{b}</Text>
+          </View>
+        ))}
+      </View>
+      <View style={{ marginTop: 16 }}>
+        <Blocks blocks={[{ type: 'p', text: '[Read the full guide to VA math →](/learn/how-va-math-works)' }]} />
+      </View>
+    </Wrap>
+  );
+}
+
+const makeStyles = (C: Palette) => StyleSheet.create({
+  empty: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: 10 },
+  row: { backgroundColor: C.row, borderRadius: 10, padding: 12, marginBottom: 10 },
+  rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  rrNum: { fontFamily: F.mono, fontSize: 13, color: C.muted2 },
+  rrVal: { fontFamily: F.head, fontSize: 22, color: C.ink },
+  badge: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 0.8, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 7, borderRadius: 5, overflow: 'hidden' },
+  rrX: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  limbLabel: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: 6, marginBottom: 6 },
+  limbs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  chip: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  chipOn: { backgroundColor: C.sel, borderColor: C.sel },
+  chipText: { fontFamily: F.bodySemi, fontSize: 13, color: C.text },
+  rowsFoot: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 4 },
+  famRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
+  famLabel: { fontFamily: F.bodySemi, fontSize: 17, color: C.text },
+  famHint: { fontFamily: F.body, fontSize: 14, color: C.muted2 },
+  res: { backgroundColor: C.navy, borderRadius: R, padding: 24 },
+  big: { fontFamily: F.head, fontSize: 84, lineHeight: 90, color: C.gold, marginTop: 4 },
+  exact: { fontFamily: F.mono, fontSize: 14, lineHeight: 20, color: C.nightText },
+  resSub: { fontFamily: F.bodySemi, fontSize: 14, color: C.nightText2, marginBottom: 8 },
+  combBar: { flexDirection: 'row', height: 30, borderRadius: 6, backgroundColor: C.nightTrack, overflow: 'hidden' },
+  seg: { height: '100%', alignItems: 'center', justifyContent: 'center', borderRightWidth: 1, borderRightColor: C.navy },
+  segText: { fontFamily: F.monoSemi, fontSize: 12, color: C.onGold },
+  payRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', marginTop: 20, paddingTop: 18, borderTopWidth: 1, borderTopColor: C.nightLine },
+  payL: { fontFamily: F.body, fontSize: 13, color: C.nightMuted },
+  month: { fontFamily: F.monoSemi, fontSize: 30, color: C.white },
+  year: { fontFamily: F.monoSemi, fontSize: 20, color: C.nightText2, marginTop: 8 },
+  goldNote: { fontFamily: F.body, fontSize: 14, color: C.gold, marginTop: 12 },
+  nextBox: { backgroundColor: C.nightCard, borderRadius: 10, padding: 16, marginTop: 18, gap: 8 },
+  nextH: { fontFamily: F.headBold, fontSize: 19, color: C.white },
+  tier: { flexDirection: 'row', justifyContent: 'space-between' },
+  tierText: { fontFamily: F.mono, fontSize: 12, color: C.nightMuted },
+  resText: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginTop: 2 },
+  how: { marginTop: 16, borderTopWidth: 1, borderTopColor: C.nightLine },
+  howHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 14 },
+  howText: { fontFamily: F.bodySemi, fontSize: 15, color: C.sky },
+  line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 5, borderBottomWidth: 1, borderBottomColor: C.nightLine },
+  lineL: { fontFamily: F.body, fontSize: 14, color: C.nightText2, flexShrink: 1 },
+  lineR: { fontFamily: F.mono, fontSize: 14, color: C.white },
+  stepN: { fontFamily: F.monoSemi, fontSize: 12, color: C.onGold, backgroundColor: C.gold, width: 22, height: 22, borderRadius: 11, textAlign: 'center', lineHeight: 22, overflow: 'hidden' },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
+  barRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  barText: { flexShrink: 1 },
+  bandH: { fontFamily: F.head, fontSize: 28, color: C.ink, marginBottom: 6 },
+  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 10 },
+  card: { flexGrow: 1, flexBasis: 240, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 20, gap: 6 },
+  cardTitle: { fontFamily: F.headBold, fontSize: 18, color: C.ink },
+  cardCta: { fontFamily: F.bodySemi, fontSize: 15, color: C.steel, marginTop: 8 },
+  explainN: { fontFamily: F.head, fontSize: 28, color: C.gold },
+});
