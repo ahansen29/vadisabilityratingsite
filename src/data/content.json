@@ -161,8 +161,8 @@
       "blurb": "Why the last step is the hardest, and the options.",
       "description": "Why going from 90% to 100% VA disability is hard under combined ratings math, and what routes exist, including TDIU and schedular 100%.",
       "cta": {
-        "href": "/next-rating",
-        "label": "Use the next rating finder"
+        "href": "/increase-rating",
+        "label": "See what it takes to reach your next rating"
       },
       "blocks": [
         {
@@ -175,7 +175,7 @@
         },
         {
           "type": "p",
-          "text": "A 90% combined rating could be as high as 94 before rounding. To reach 95 you need enough new disability to cover the gap. The [next rating finder](/next-rating) shows exactly which new rating would do it for your numbers."
+          "text": "A 90% combined rating could be as high as 94 before rounding. To reach 95 you need enough new disability to cover the gap. The [increase my rating page](/increase-rating) shows exactly which new rating would do it for your numbers."
         },
         {
           "type": "h2",

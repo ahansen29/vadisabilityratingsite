@@ -28,6 +28,8 @@ export type Palette = {
   nightMuted: string;
   nightText: string;
   nightText2: string;
+  nightGreen: string; // gains on navy
+  nightRed: string;   // losses on navy
   shadeFrom: [number, number, number]; // pay chart: lowest pay
   shadeTo: [number, number, number];   // pay chart: highest pay
 };
@@ -44,6 +46,8 @@ const shared = {
   nightMuted: '#9AA4B6',
   nightText: '#C9CFDA',
   nightText2: '#DCE1EA',
+  nightGreen: '#7FD4A0',
+  nightRed: '#F29AA5',
 };
 
 export const LIGHT: Palette = {

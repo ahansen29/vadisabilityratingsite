@@ -22,7 +22,7 @@ if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found
 
 // sitemap.xml: every indexable page. Rates change each December, so lastmod follows rates.json.
 const { lastUpdated } = data('rates.json');
-const pages = ['/', '/next-rating', '/what-if', '/back-pay', '/abroad', '/pay-rates', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
+const pages = ['/', '/increase-rating', '/what-if', '/back-pay', '/abroad', '/pay-rates', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
   ...data('content.json').guides.map((g) => `/learn/${g.slug}`)];
 const missing = pages.filter((p) => !existsSync(join(dist, p === '/' ? 'index.html' : `${p.slice(1)}.html`)) && !existsSync(join(dist, p.slice(1), 'index.html')));
 if (missing.length) throw new Error(`Sitemap lists pages that weren't built: ${missing.join(', ')}`);

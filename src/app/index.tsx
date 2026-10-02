@@ -126,7 +126,7 @@ export default function Calculator() {
       <PageHead
         home
         title={`VA Disability Calculator ${year}: Combined Rating & Monthly Pay`}
-        description={`Free VA disability calculator. Tap your ratings to see your combined rating and ${year} monthly pay, including family, bilateral factor and next-rating tips.`}
+        description={`Free VA disability calculator. Tap your ratings to see your combined rating and ${year} monthly pay, including family, bilateral factor and tips to increase your rating.`}
         jsonLd={[
           { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' },
           {
@@ -138,7 +138,7 @@ export default function Calculator() {
             operatingSystem: 'Any',
             isAccessibleForFree: true,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            description: `Combined VA disability rating and ${year} monthly pay, with the bilateral factor, dependents, next-rating and back pay tools.`,
+            description: `Combined VA disability rating and ${year} monthly pay, with the bilateral factor, dependents, what-if, increase-rating and back pay tools.`,
           },
         ]}
       />
@@ -290,7 +290,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
                 {next.needOneRating ? `One more condition rated ${next.needOneRating}% or higher would get you to ${next.target}%.` : `Reaching ${next.target}% would take more than one new condition.`}
               </Text>
               <Text style={st.resText}>{next.target}% pays {money(next.targetMonthly)}/month for your household, {money(next.increase)} more.</Text>
-              <Btn kind="link" href="/next-rating" label="See all the ways to get there →" style={{ alignSelf: 'flex-start' }} />
+              <Btn kind="link" href="/increase-rating" label="How to increase your rating →" style={{ alignSelf: 'flex-start' }} />
             </>
           )}
         </View>
@@ -338,8 +338,8 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
 }
 
 const CARDS: CardLink[] = [
-  { href: '/next-rating', title: 'What do I need for the next rating?', sub: 'See the smallest new rating that gets you to 70, 80, 90 or 100%.', cta: 'Next rating finder →' },
-  { href: '/what-if', title: 'How much more would I get?', sub: 'A new dependent, a new condition, or a rating change.', cta: 'What-if calculator →' },
+  { href: '/increase-rating', title: 'How do I increase my rating?', sub: 'What it takes to reach your next rating, the official ways to raise it, and common VA ratings explained.', cta: 'Increase my rating →' },
+  { href: '/what-if', title: 'What if something changes?', sub: 'Raise a rating, add a condition or a child, and see your pay before and after.', cta: 'What-if calculator →' },
   { href: '/back-pay', title: 'What’s my back pay?', sub: 'Month by month from your effective date.', cta: 'Back pay estimator →' },
   { href: '/abroad', title: 'Can I live abroad on this?', sub: 'What your payment covers in popular countries.', cta: 'Abroad tool →' },
 ];
