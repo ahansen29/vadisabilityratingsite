@@ -5,7 +5,7 @@ import { CardLinks, type CardLink } from '@/components/CardLinks';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { Blocks } from '@/components/Rich';
 import { useShell } from '@/components/Shell';
-import { Btn, Fine, Hero, MonoLabel, Pad, PadGrid, PageHead, Panel, Seg, StepHead, Stepper, Track, Wrap, useUi } from '@/components/ui';
+import { Btn, Fine, Hero, MonoLabel, Pad, PadGrid, PageHead, Panel, Seg, StepHead, Stepper, TextLink, Track, Wrap, useUi } from '@/components/ui';
 import type { CalculateResult } from '@/engine/engine';
 import { money } from '@/lib/format';
 import { engine, meta as siteMeta, SITE_NAME, SITE_URL, toolLd, useInputs, useMeta } from '@/lib/site';
@@ -212,6 +212,7 @@ function FamRow({ label, hint, children, last }: { label: string; hint?: string;
 }
 
 function Results({ data, profile }: { data: CalculateResult | null; profile: Profile }) {
+  const { C } = useTheme();
   const st = useStyles(makeStyles);
   const [how, setHow] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -337,7 +338,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
                   </View>
                 ))}
               </View>
-              <Fine night>Per 38 CFR § 4.25 (combined ratings) and § 4.26 (bilateral factor).</Fine>
+              <Fine night>Per 38 CFR § 4.25 (combined ratings) and § 4.26 (bilateral factor). <TextLink href="/combined-ratings-table" style={{ color: C.gold }}>See the full combined ratings table</TextLink>.</Fine>
             </View>
           ) : null}
         </View>

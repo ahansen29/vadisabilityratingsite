@@ -122,6 +122,24 @@ export function combine(values: number[], steps?: string[]) {
   return c;
 }
 
+// 38 CFR 4.25 Table I, cell for cell: rows are the combined value so far (19 to 94), columns the next rating (10 to 90).
+export const TABLE_ROWS = Array.from({ length: 76 }, (_, i) => 19 + i);
+export const TABLE_COLS = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+export const tableCell = (row: number, col: number) => Math.round(row + (col * (100 - row)) / 100);
+
+// The Table I cells a list of ratings passes through, in order. Empty for a single rating or 10 + 10 (the table's headnote).
+export function tablePath(values: number[]) {
+  const sorted = [...values].sort((a, b) => b - a);
+  const path: { row: number; col: number; value: number }[] = [];
+  let c = sorted[0] ?? 0;
+  for (const v of sorted.slice(1)) {
+    const value = tableCell(c, v);
+    if (TABLE_ROWS.includes(c) && TABLE_COLS.includes(v)) path.push({ row: c, col: v, value });
+    c = value;
+  }
+  return path;
+}
+
 type Bilateral = { G: number; F: number; gv: number; ids: Set<number> };
 type Calc = { exact: number; combined: number; bil: Bilateral | null; sorted: number[]; excluded: number[] };
 

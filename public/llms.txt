@@ -8,6 +8,7 @@
 - [VA ratings by condition](https://va-disability-rating.com/conditions): plain-English criteria for every rating level of 23 common conditions (tinnitus, PTSD, back, sleep apnea, migraines and more), from 38 CFR Part 4
 - [Secondary conditions map](https://va-disability-rating.com/secondary-conditions): which conditions are commonly claimed as secondary to others (38 CFR § 3.310), with how strong each link is
 - [VA disability pay chart](https://va-disability-rating.com/pay-rates): current monthly rates for every rating and family combination
+- [VA combined ratings table](https://va-disability-rating.com/combined-ratings-table): 38 CFR 4.25 Table I as a lookup grid (e.g. 10 + 10 = 19, 50 + 50 = 75)
 - [VA back pay calculator](https://va-disability-rating.com/back-pay): month-by-month retroactive pay using each year's rates
 - [VA disability abroad](https://va-disability-rating.com/abroad): what the monthly payment covers in 50 countries
 

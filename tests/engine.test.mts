@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { cleanFamily, cleanRatings, combine, createEngine, type Family, type Limb, type Rating } from '../src/engine/engine.ts';
+import { cleanFamily, cleanRatings, combine, createEngine, TABLE_COLS, TABLE_ROWS, tableCell, tablePath, type Family, type Limb, type Rating } from '../src/engine/engine.ts';
 
 const data = (f: string) => JSON.parse(readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8'));
 const E = createEngine(data('rates.json'), data('abroad.json').countries);
@@ -117,5 +117,39 @@ describe('tool results', () => {
     assert.equal(E.countries.length, 50);
     assert.equal(E.countries.filter((c) => c.popular).length, 6);
     assert.equal(E.abroad(R(80), F(), 'es')?.country.name, 'Spain');
+  });
+});
+
+describe('combined ratings table (38 CFR 4.25 Table I)', () => {
+  // Rows copied from the official table on eCFR (2026). Columns: +10 ... +90.
+  const official: Record<number, number[]> = {
+    19: [27, 35, 43, 51, 60, 68, 76, 84, 92],
+    20: [28, 36, 44, 52, 60, 68, 76, 84, 92],
+    50: [55, 60, 65, 70, 75, 80, 85, 90, 95],
+    70: [73, 76, 79, 82, 85, 88, 91, 94, 97],
+    85: [87, 88, 90, 91, 93, 94, 96, 97, 99],
+    90: [91, 92, 93, 94, 95, 96, 97, 98, 99],
+    91: [92, 93, 94, 95, 96, 96, 97, 98, 99],
+    92: [93, 94, 94, 95, 96, 97, 98, 98, 99],
+    93: [94, 94, 95, 96, 97, 97, 98, 99, 99],
+    94: [95, 95, 96, 96, 97, 98, 98, 99, 99],
+  };
+  it('has rows 19 to 94 and columns 10 to 90, like the official table', () => {
+    assert.deepEqual([TABLE_ROWS[0], TABLE_ROWS.at(-1), TABLE_ROWS.length], [19, 94, 76]);
+    assert.deepEqual(TABLE_COLS, [10, 20, 30, 40, 50, 60, 70, 80, 90]);
+  });
+  for (const [row, vals] of Object.entries(official))
+    it(`row ${row} matches`, () => assert.deepEqual(TABLE_COLS.map((c) => tableCell(+row, c)), vals));
+  it('agrees with combine() for every two-rating pair', () => {
+    for (const r of TABLE_ROWS) for (const c of TABLE_COLS) if (c <= r) assert.equal(tableCell(r, c), combine([r, c]));
+  });
+  it('70, 50, 30 and five 10s walk the table to 95 (rounds to 100%)', () => {
+    const path = tablePath([70, 50, 10, 10, 10, 10, 30, 10]);
+    assert.deepEqual(path.map((p) => [p.row, p.col, p.value]), [[70, 50, 85], [85, 30, 90], [90, 10, 91], [91, 10, 92], [92, 10, 93], [93, 10, 94], [94, 10, 95]]);
+    assert.deepEqual(C(R(70, 50, 10, 10, 10, 10, 30, 10)), [95, 100]);
+  });
+  it('10 + 10 is the headnote (19), not a table cell', () => {
+    assert.deepEqual(tablePath([10, 10]), []);
+    assert.deepEqual(tablePath([10, 10, 10]).map((p) => [p.row, p.col, p.value]), [[19, 10, 27]]);
   });
 });
