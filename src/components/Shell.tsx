@@ -110,7 +110,7 @@ export function Shell({ children, year, lastUpdatedLabel }: { children: ReactNod
                 <CompactHeader top={insets.top} open={menuOpen} onMenu={() => { setSnapShut(false); setMenuOpen((o) => !o); }} />
               </View>
             ) : null}
-            {compact !== true ? <View {...only('wide')}><Header top={insets.top} /><ProudStrip /><NavTabs /></View> : null}
+            {compact !== true ? <View {...only('wide')}><Header top={insets.top} /><NavTabs /></View> : null}
           </View>
           <View ref={content} collapsable={false} style={{ flexGrow: 1 }}>
             <Animated.View style={[{ flexGrow: 1 }, pageStyle]}>{children}</Animated.View>
@@ -130,7 +130,7 @@ function Logo({ small }: { small?: boolean }) {
     <Link href="/" asChild>
       <Pressable style={st.logo} role="link" aria-label="VA Disability Rating Tools home">
         <Flag width={small ? 32 : 44} />
-        <Text style={[st.logoText, small && { fontSize: 16 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
+        <Text style={[st.logoText, small && { fontSize: 21 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
       </Pressable>
     </Link>
   );
@@ -139,30 +139,27 @@ function Logo({ small }: { small?: boolean }) {
 function Header({ top }: { top: number }) {
   const st = useStyles(makeStyles);
   return (
-    <View style={[st.header, { paddingTop: 14 + top }]}>
+    <View style={[st.header, { paddingTop: 12 + top }]}>
       <Wrap style={st.headerRow}>
         <Logo />
-        <ThemeToggle />
+        <View style={st.headerRight}>
+          <Pledge />
+          <ThemeToggle />
+        </View>
       </Wrap>
     </View>
   );
 }
 
-// The promise, said once and proudly: a gold strip under the header on every page and every screen size.
-function ProudStrip({ compact }: { compact?: boolean }) {
+// The promise, said once on every page: in the header row on desktop, under the logo on phones.
+function Pledge({ compact }: { compact?: boolean }) {
   const st = useStyles(makeStyles);
   return (
-    <View style={st.proud} role="note" aria-label="Built by a veteran, for veterans. 100% free. No sign-up.">
-      <Text style={[st.proudText, compact && { fontSize: 14 }]} numberOfLines={1} aria-hidden>
-        <Text style={st.proudStar}>★ </Text>
-        <Text style={st.proudBold}>{compact ? 'Built by a veteran' : 'Built by a veteran, for veterans'}</Text>
-        <Text style={st.proudDot}>{'\u00A0\u00A0·\u00A0\u00A0'}</Text>
-        100% free
-        <Text style={st.proudDot}>{'\u00A0\u00A0·\u00A0\u00A0'}</Text>
-        No sign-up
-        {compact ? null : <Text style={st.proudStar}> ★</Text>}
-      </Text>
-    </View>
+    <Text style={[st.promise, compact && st.promiseCompact]} role="note" numberOfLines={1}>
+      <Text style={st.promiseStar} aria-hidden>★ </Text>
+      <Text style={st.promiseBold}>{compact ? 'Built by a veteran.' : 'Built by a veteran, for veterans.'}</Text>
+      {' Free, no sign-up.'}
+    </Text>
   );
 }
 
@@ -170,8 +167,8 @@ function ProudStrip({ compact }: { compact?: boolean }) {
 function CompactHeader({ top, open, onMenu }: { top: number; open: boolean; onMenu: () => void }) {
   const st = useStyles(makeStyles);
   return (
-    <View>
-    <View style={[st.header, st.compact, { paddingTop: 10 + top }]}>
+    <View style={[st.header, st.compactWrap, { paddingTop: 10 + top }]}>
+    <View style={st.compact}>
       <View style={{ flexShrink: 1 }}><Logo small /></View>
       <View style={st.compactRight}>
         <ThemeToggle />
@@ -184,7 +181,7 @@ function CompactHeader({ top, open, onMenu }: { top: number; open: boolean; onMe
         </Pressable>
       </View>
     </View>
-    <ProudStrip compact />
+    <Pledge compact />
     </View>
   );
 }
@@ -265,7 +262,6 @@ function ThemeToggle() {
 }
 
 function NavTabs() {
-  const { C } = useTheme();
   const st = useStyles(makeStyles);
   const path = usePathname();
   return (
@@ -276,7 +272,7 @@ function NavTabs() {
           return (
             <Link key={href} href={href as Href} asChild>
               <Pressable style={on ? st.tabActive : st.tab} role="link" aria-current={on ? 'page' : undefined}>
-                <Text style={[st.tabText, on && { color: C.white }]}>{label}</Text>
+                <Text style={[st.tabText, on && st.tabTextOn]}>{label}</Text>
               </Pressable>
             </Link>
           );
@@ -309,39 +305,41 @@ function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdated
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  header: { backgroundColor: C.navy, paddingBottom: 14 },
-  headerRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  compact: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: C.nightLine },
+  header: { backgroundColor: C.navy, paddingBottom: 12 },
+  headerRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 16, flexShrink: 1 },
+  compactWrap: { paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: 4, borderBottomColor: C.gold },
+  compact: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   compactRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logoText: { fontFamily: F.head, fontSize: 20, color: C.white, flexShrink: 1 },
-  iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.nightLine },
+  logoText: { fontFamily: F.head, fontSize: 24, color: C.white, flexShrink: 1 },
+  iconBtn: { width: 44, height: 44, borderRadius: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.nightLine },
   iconBtnOn: { backgroundColor: C.nightCard },
-  proud: { backgroundColor: C.gold, paddingVertical: 9, paddingHorizontal: 12, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: '#A8861A' },
-  proudText: { fontFamily: F.bodySemi, fontSize: 16, color: C.onGold, letterSpacing: 0.2, textAlign: 'center' },
-  proudBold: { fontFamily: F.headBold, color: C.onGold },
-  proudStar: { color: C.onGold, fontSize: 17 },
-  proudDot: { color: C.onGold, opacity: 0.6 },
-  navWrap: { backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.border },
-  tabs: { gap: 8, paddingVertical: 10, paddingHorizontal: 20, flexGrow: 1, justifyContent: 'center' },
-  tab: { paddingVertical: 9, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
-  tabActive: { paddingVertical: 9, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, backgroundColor: C.sel, borderColor: C.sel },
-  tabText: { fontFamily: F.headSemi, fontSize: 15, color: C.text },
-  backdrop: { backgroundColor: 'rgba(8, 13, 22, 0.55)' },
-  menu: { backgroundColor: C.navy, paddingTop: 6, paddingBottom: 18, paddingHorizontal: 12, borderBottomLeftRadius: 16, borderBottomRightRadius: 16, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
-  item: { flexDirection: 'row', alignItems: 'center', minHeight: 50, borderRadius: 10, paddingRight: 12 },
+  promise: { fontFamily: F.body, fontSize: 15, color: C.nightText, flexShrink: 1 },
+  promiseCompact: { fontSize: 14, marginTop: 6 },
+  promiseBold: { fontFamily: F.bodySemi, color: C.white },
+  promiseStar: { color: C.gold },
+  navWrap: { backgroundColor: C.navy, borderTopWidth: 1, borderTopColor: C.nightLine, borderBottomWidth: 4, borderBottomColor: C.gold },
+  tabs: { gap: 4, paddingHorizontal: 12, flexGrow: 1, justifyContent: 'center' },
+  tab: { paddingTop: 12, paddingBottom: 9, paddingHorizontal: 10, borderBottomWidth: 3, borderBottomColor: 'transparent' },
+  tabActive: { paddingTop: 12, paddingBottom: 9, paddingHorizontal: 10, borderBottomWidth: 3, borderBottomColor: C.gold },
+  tabText: { fontFamily: F.bodySemi, fontSize: 16, color: C.nightText },
+  tabTextOn: { color: C.white },
+  backdrop: { backgroundColor: 'rgba(5, 10, 20, 0.6)' },
+  menu: { backgroundColor: C.navy, paddingTop: 6, paddingBottom: 18, paddingHorizontal: 12, borderBottomLeftRadius: 14, borderBottomRightRadius: 14, borderBottomWidth: 4, borderBottomColor: C.gold },
+  item: { flexDirection: 'row', alignItems: 'center', minHeight: 52, borderRadius: 8, paddingRight: 12 },
   itemOn: { backgroundColor: C.nightCard },
   itemPressed: { backgroundColor: C.nightCard },
   itemBar: { width: 4, alignSelf: 'stretch', marginVertical: 10, borderRadius: 2, marginRight: 14, backgroundColor: 'transparent' },
-  itemText: { flex: 1, fontFamily: F.headSemi, fontSize: 18, color: C.nightText2 },
-  itemTextOn: { fontFamily: F.headBold, color: C.white },
+  itemText: { flex: 1, fontFamily: F.head, fontSize: 24, color: C.nightText2 },
+  itemTextOn: { color: C.white },
   itemArrow: { fontSize: 24, color: C.nightMuted },
   moreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.nightLine },
   more: { paddingVertical: 10, paddingHorizontal: 12 },
-  moreText: { fontFamily: F.bodySemi, fontSize: 15, color: C.sky },
-  footer: { backgroundColor: C.navy, paddingTop: 32, marginTop: 24 },
+  moreText: { fontFamily: F.bodySemi, fontSize: 16, color: C.sky },
+  footer: { backgroundColor: C.navy, paddingTop: 32, marginTop: 24, borderTopWidth: 4, borderTopColor: C.gold },
   footNav: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, marginBottom: 14 },
   footLink: { color: C.sky, fontFamily: F.bodySemi },
-  footText: { fontFamily: F.body, fontSize: 14, lineHeight: 21, color: C.nightText, marginBottom: 8 },
-  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.navy, paddingTop: 12, paddingHorizontal: 20, borderTopWidth: 1, borderTopColor: C.nightLine },
+  footText: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginBottom: 8 },
+  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.navy, paddingTop: 10, paddingHorizontal: 16, borderTopWidth: 3, borderTopColor: C.gold },
 });

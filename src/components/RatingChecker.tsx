@@ -93,7 +93,7 @@ export function RatingChecker({ list, criteria, cfr, cfrHref }: Props) {
               <View style={st.groupHead}>
                 <Text style={[st.level, met && st.levelMet]}>{g.pct}%</Text>
                 <Text style={st.pay}>{g.pct > 0 ? `${money(engine.pay(g.pct, NO_FAMILY).total)}/mo alone` : '$0, but service-connected'}</Text>
-                {met ? <Text style={st.matchTag}>YOUR MATCH</Text> : null}
+                {met ? <Text style={st.matchTag}>Your match</Text> : null}
               </View>
               {textFor(g.pct) ? <Text style={st.req}>{textFor(g.pct)}</Text> : null}
               {g.ids.map((id) => <Check key={id} text={byId.get(id)!.text} on={on.has(id)} onPress={() => toggle(id)} />)}
@@ -120,7 +120,7 @@ export function RatingChecker({ list, criteria, cfr, cfrHref }: Props) {
           <Text style={st.resText}>What you’ve checked doesn’t match a full level yet. Some levels need more than one thing to be true.</Text>
         ) : (
           <>
-            <Text style={st.resLabel}>{list.examples ? 'CLOSEST DESCRIPTION' : 'MATCHES THE CRITERIA FOR'}</Text>
+            <Text style={st.resLabel}>{list.examples ? 'Closest description' : 'Matches the criteria for'}</Text>
             <Text style={st.big}>{result.level}%</Text>
             {result.bonus ? <Text style={st.resText}>{result.base}% {list.bonus!.text}.</Text> : null}
             {list.examples ? <Text style={st.resText}>Your checked symptoms appear in the {result.base}% description. The VA weighs how much all your symptoms affect work and relationships, so the decision can differ.</Text> : null}
@@ -144,7 +144,7 @@ export function RatingChecker({ list, criteria, cfr, cfrHref }: Props) {
         {on.size > 0 && result.level != null && !result.next ? <Text style={[st.resText, { marginTop: 10 }]}>That’s the highest level for this condition.</Text> : null}
         {on.size > 0 ? (
           <View style={st.actions}>
-            <Btn small href="/increase-rating" label="How to file for an increase →" />
+            <Btn small href="/increase-rating" label="How to file for an increase" />
             <Btn small kind="ghost" label="Clear" onPress={() => setOn(new Set())} />
           </View>
         ) : null}
@@ -170,11 +170,11 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   group: { borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14, marginTop: 14, gap: 8, borderRadius: 10 },
   groupMet: { backgroundColor: C.goldSoft, borderTopColor: 'transparent', paddingHorizontal: 12, paddingBottom: 12 },
   groupHead: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
-  aboutH: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 1, color: C.muted2 },
+  aboutH: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
   level: { fontFamily: F.head, fontSize: 20, color: C.white, backgroundColor: C.sel, borderRadius: 8, paddingVertical: 3, paddingHorizontal: 10, overflow: 'hidden' },
   levelMet: { backgroundColor: C.gold, color: C.onGold },
   pay: { fontFamily: F.mono, fontSize: 14, color: C.muted },
-  matchTag: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 1, color: C.goldInk },
+  matchTag: { fontFamily: F.monoSemi, fontSize: 11, color: C.goldInk },
   req: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted },
   check: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, minHeight: 48 },
   checkOn: { borderColor: C.steel, backgroundColor: C.row },
@@ -186,7 +186,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   crisisH: { fontFamily: F.headBold, fontSize: 18, color: C.white },
   crisisT: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.white },
   res: { backgroundColor: C.navy, borderRadius: R, padding: 22 },
-  resLabel: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 1, color: C.nightMuted },
+  resLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.nightMuted },
   big: { fontFamily: F.head, fontSize: 64, lineHeight: 70, color: C.gold },
   resText: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.nightText2, marginTop: 4 },
   next: { backgroundColor: C.nightCard, borderRadius: 10, padding: 16, marginTop: 16, gap: 6 },

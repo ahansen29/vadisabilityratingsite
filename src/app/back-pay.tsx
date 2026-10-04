@@ -104,7 +104,7 @@ export default function BackPay() {
         </Panel>
 
         <View style={[st.res, wide && { width: 380 }]} aria-label="Your estimate">
-          <MonoLabel night>ESTIMATED BACK PAY</MonoLabel>
+          <MonoLabel night>Estimated back pay</MonoLabel>
           {(
             <>
               <Text style={st.total} aria-live="polite">{money(data?.total ?? 0)}</Text>

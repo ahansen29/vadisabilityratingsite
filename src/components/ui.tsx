@@ -3,7 +3,7 @@ import Head from 'expo-router/head';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
-import { F, MAX_W, R, type Palette } from '@/lib/theme';
+import { F, MAX_W, R, R_SM, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
 
@@ -61,14 +61,17 @@ export function Wrap({ children, style }: { children: ReactNode; style?: StylePr
   return <View style={[s.wrap, style]}>{children}</View>;
 }
 
-export function Hero({ eyebrow, title, lead, note, badges }: { eyebrow: string; title: string; lead: string; note?: string; badges?: string[] }) {
+const hero = (part: string) => (Platform.OS === 'web' ? ({ dataSet: { hero: part } } as object) : {});
+
+export function Hero({ eyebrow, title, lead, note, badges }: { eyebrow?: string; title: string; lead: string; note?: string; badges?: string[] }) {
   const s = useUi();
+  // Phones get a tighter hero so the page's tool starts sooner (CSS in +html.tsx, so pre-rendered pages don't shift).
   return (
-    <View style={s.hero}>
+    <View style={s.hero} {...hero('band')}>
       <Wrap>
-        <Text style={s.eyebrow}>{eyebrow.toUpperCase()}</Text>
-        <Text style={s.heroTitle} role="heading" aria-level={1}>{title}</Text>
-        <Text style={s.heroLead}>{lead}</Text>
+        {eyebrow ? <Text style={s.eyebrow}>{eyebrow}</Text> : null}
+        <Text style={s.heroTitle} role="heading" aria-level={1} {...hero('title')}>{title}</Text>
+        <Text style={s.heroLead} {...hero('lead')}>{lead}</Text>
         {badges?.length ? (
           <View style={s.badges} role="list">
             {badges.map((b) => (
@@ -105,7 +108,7 @@ export function StepHead({ step, title, desc }: { step: number; title: string; d
   return (
     <View style={{ marginBottom: 14 }}>
       <View style={s.stepHead}>
-        <Text style={s.stepTag}>STEP {step}</Text>
+        <Text style={s.stepTag} aria-label={`Step ${step}:`}>{step}</Text>
         <Text style={s.panelH} role="heading" aria-level={2}>{title}</Text>
       </View>
       <Text style={s.body}>{desc}</Text>
@@ -144,7 +147,7 @@ export function Pad({ label, on, onPress, small, a11y }: { label: string; on?: b
         return [s.pad, small && s.padSm, (hovered || pressed) && !on && s.padHover, on && s.padOn, pressed && { transform: [{ scale: 0.97 }] }];
       }}
     >
-      <Text style={[s.padText, small && { fontSize: 17 }, on && { color: C.white }]}>{label}</Text>
+      <Text style={[s.padText, small && { fontSize: 21 }, on && { color: C.white }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -197,7 +200,7 @@ export function Btn({ label, onPress, kind = 'primary', href, style, small }: { 
   const { C } = useTheme();
   const s = useUi();
   const box = [s.btn, small && s.btnSm, kind === 'primary' && s.btnPrimary, kind === 'outline' && s.btnOutline, kind === 'ghost' && s.btnGhost, kind === 'link' && s.btnLink, style];
-  const text = [s.btnText, small && { fontSize: 15 }, kind === 'primary' && { color: C.onGold }, kind === 'outline' && { color: C.steel }, kind === 'ghost' && { color: C.white }, kind === 'link' && s.linkText];
+  const text = [s.btnText, small && { fontSize: 17 }, kind === 'primary' && { color: C.onGold }, kind === 'outline' && { color: C.steel }, kind === 'ghost' && { color: C.white }, kind === 'link' && [s.linkText, { fontSize: 17 }]];
   if (href) {
     return (
       <Link href={href as Href} asChild>
@@ -254,44 +257,46 @@ export const useUi = () => useStyles(makeUi);
 
 const makeUi = (C: Palette) => StyleSheet.create({
   wrap: { width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 20 },
-  hero: { backgroundColor: C.navy, paddingTop: 32, paddingBottom: 36 },
-  eyebrow: { fontFamily: F.monoSemi, fontSize: 13, letterSpacing: 1, color: C.gold, marginBottom: 8 },
-  heroTitle: { fontFamily: F.head, fontSize: 38, lineHeight: 42, color: C.white, marginBottom: 10, letterSpacing: -0.4 },
-  heroLead: { fontFamily: F.body, fontSize: 19, lineHeight: 28, color: C.nightText2, maxWidth: 640 },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: C.nightCard, borderWidth: 1, borderColor: C.gold },
-  badgeCheck: { fontFamily: F.bodySemi, fontSize: 16, lineHeight: 18, color: C.gold },
+  // Hero: navy, compact, so the page's real work starts above the fold. A brass rule closes it.
+  hero: { backgroundColor: C.navy, paddingTop: 26, paddingBottom: 28, borderBottomWidth: 4, borderBottomColor: C.gold },
+  eyebrow: { fontFamily: F.bodySemi, fontSize: 15, color: C.gold, marginBottom: 4 },
+  heroTitle: { fontFamily: F.head, fontSize: 46, lineHeight: 48, color: C.white, marginBottom: 8, maxWidth: 820 },
+  heroLead: { fontFamily: F.body, fontSize: 19, lineHeight: 28, color: C.nightText2, maxWidth: 620 },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 7, paddingHorizontal: 12, borderRadius: R_SM, backgroundColor: C.nightCard },
+  badgeCheck: { fontFamily: F.bodyBold, fontSize: 16, lineHeight: 18, color: C.gold },
   badgeText: { fontFamily: F.bodySemi, fontSize: 16, color: C.white },
-  heroNote: { fontFamily: F.body, fontSize: 14, color: C.nightMuted, marginTop: 14 },
-  panel: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 22 },
-  panelH: { fontFamily: F.headBold, fontSize: 22, lineHeight: 26, color: C.ink, flexShrink: 1 },
+  heroNote: { fontFamily: F.body, fontSize: 15, color: C.nightMuted, marginTop: 12 },
+  panel: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: R_SM, padding: 22 },
+  panelH: { fontFamily: F.head, fontSize: 26, lineHeight: 28, color: C.ink, flexShrink: 1 },
   body: { fontFamily: F.body, fontSize: 17, lineHeight: 26, color: C.muted },
-  stepHead: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6 },
-  stepTag: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 1, color: C.white, backgroundColor: C.sel, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 6, overflow: 'hidden' },
+  stepHead: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginBottom: 4 },
+  stepTag: { fontFamily: F.head, fontSize: 26, lineHeight: 28, color: C.scheme === 'dark' ? C.gold : C.goldInk, fontVariant: ['tabular-nums'] },
   night: { backgroundColor: C.navy, borderRadius: R, padding: 24 },
-  track: { height: 10, borderRadius: 99, backgroundColor: C.nightTrack, overflow: 'hidden' },
-  trackFill: { height: '100%', backgroundColor: C.gold, borderRadius: 99 },
-  pad: { minHeight: 56, borderRadius: 10, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: 10 },
-  padSm: { minHeight: 46 },
+  track: { height: 10, borderRadius: 2, backgroundColor: C.nightTrack, overflow: 'hidden' },
+  trackFill: { height: '100%', backgroundColor: C.gold },
+  // Keypad: square-shouldered keys, the number set large in the condensed face.
+  pad: { minHeight: 58, borderRadius: R_SM, borderWidth: 1, borderColor: C.border, borderBottomWidth: 3, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: 8 },
+  padSm: { minHeight: 46, borderBottomWidth: 2 },
   padHover: { backgroundColor: C.row, borderColor: C.steel },
-  padOn: { backgroundColor: C.sel, borderColor: C.sel },
-  padText: { fontFamily: F.headBold, fontSize: 20, color: C.ink },
-  seg: { flexDirection: 'row', borderWidth: 1, borderColor: C.border, borderRadius: 10, overflow: 'hidden', backgroundColor: C.surface },
-  segBtn: { minWidth: 56, paddingVertical: 10, paddingHorizontal: 14, alignItems: 'center' },
+  padOn: { backgroundColor: C.sel, borderColor: C.sel, borderBottomColor: C.gold },
+  padText: { fontFamily: F.head, fontSize: 26, color: C.ink, fontVariant: ['tabular-nums'] },
+  seg: { flexDirection: 'row', borderWidth: 1, borderColor: C.border, borderRadius: R_SM, overflow: 'hidden', backgroundColor: C.surface },
+  segBtn: { minWidth: 56, minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: C.sel },
   segText: { fontFamily: F.bodySemi, fontSize: 16, color: C.text },
-  stepper: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: C.border, borderRadius: 10, backgroundColor: C.surface },
-  stepBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  stepper: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: C.border, borderRadius: R_SM, backgroundColor: C.surface },
+  stepBtn: { width: 46, height: 46, alignItems: 'center', justifyContent: 'center' },
   stepSign: { fontFamily: F.bodyBold, fontSize: 22, color: C.steel },
-  stepVal: { minWidth: 32, textAlign: 'center', fontFamily: F.monoSemi, fontSize: 18, color: C.ink },
-  btn: { borderRadius: 10, paddingVertical: 14, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
-  btnSm: { paddingVertical: 9, paddingHorizontal: 14 },
+  stepVal: { minWidth: 32, textAlign: 'center', fontFamily: F.head, fontSize: 22, color: C.ink, fontVariant: ['tabular-nums'] },
+  btn: { borderRadius: R_SM, paddingVertical: 13, paddingHorizontal: 18, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  btnSm: { paddingVertical: 8, paddingHorizontal: 14, minHeight: 40 },
   btnPrimary: { backgroundColor: C.gold },
   btnOutline: { borderWidth: 1.5, borderColor: C.steel, backgroundColor: C.surface },
   btnGhost: { borderWidth: 1, borderColor: C.nightLine },
-  btnLink: { paddingHorizontal: 2, paddingVertical: 6 },
-  btnText: { fontFamily: F.headBold, fontSize: 17 },
+  btnLink: { paddingHorizontal: 2, paddingVertical: 6, minHeight: 0 },
+  btnText: { fontFamily: F.head, fontSize: 19 },
   linkText: { color: C.steel, textDecorationLine: 'underline', fontFamily: F.bodySemi },
   fine: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted2, marginTop: 12 },
-  monoLabel: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 1, color: C.muted2 },
+  monoLabel: { fontFamily: F.bodySemi, fontSize: 14, color: C.muted2 },
 });

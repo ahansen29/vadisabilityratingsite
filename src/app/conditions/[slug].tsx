@@ -189,7 +189,7 @@ function ConditionPage({ c }: { c: Condition }) {
                 {has ? <Text style={[st.impactD, { color: r.change > 0 ? C.gold : C.nightMuted }]}>{r.change > 0 ? delta(r.change) : 'no change'}</Text> : null}
               </View>
             ))}
-            <Btn small href="/" label={has ? 'Change my ratings →' : 'Add my ratings →'} style={{ alignSelf: 'flex-start', marginTop: 14 }} />
+            <Btn small href="/" label={has ? 'Change my ratings' : 'Add my ratings'} style={{ alignSelf: 'flex-start', marginTop: 14 }} />
           </View>
         ) : null}
 
@@ -241,7 +241,7 @@ function Fact({ label, value, sub }: { label: string; value: string; sub?: strin
 const makeStyles = (C: Palette) => StyleSheet.create({
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   fact: { flexGrow: 1, flexBasis: 180, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 16, gap: 2 },
-  factL: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 0.8, color: C.muted2, textTransform: 'uppercase' },
+  factL: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
   factV: { fontFamily: F.head, fontSize: 26, color: C.ink },
   factS: { fontFamily: F.body, fontSize: 13, color: C.muted2 },
   row: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line, gap: 6 },
@@ -279,7 +279,7 @@ function SecondaryPanel({ slug }: { slug: string }) {
       <View style={{ gap: 8 }}>
         {leads.length ? <Text style={[ui.body, { fontSize: 16 }]}>Commonly claimed as secondary to {node.name.toLowerCase()}: {names(leads)}.</Text> : null}
         {causes.length ? <Text style={[ui.body, { fontSize: 16 }]}>{node.name} can be claimed as secondary to: {names(causes)}.</Text> : null}
-        <TextLink href={`/secondary-conditions?c=${node.id}`} style={{ fontSize: 15 }}>See it on the secondary conditions map →</TextLink>
+        <TextLink href={`/secondary-conditions?c=${node.id}`} style={{ fontSize: 15 }}>See it on the secondary conditions map</TextLink>
       </View>
     </Panel>
   );

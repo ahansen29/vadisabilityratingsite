@@ -18,9 +18,9 @@ export default function Learn() {
           {(
             <CardLinks
               cards={[
-                ...data.map((g) => ({ href: `/learn/${g.slug}`, title: g.short, sub: g.blurb, cta: 'Read guide →' })),
-                { href: '/combined-ratings-table', title: 'Combined ratings table', sub: 'The VA table for combining any two ratings.', cta: 'Open the table →' },
-                { href: '/pay-rates', title: `${year} pay chart`, sub: 'Every rating and family combination.', cta: 'Open the chart →' },
+                ...data.map((g) => ({ href: `/learn/${g.slug}`, title: g.short, sub: g.blurb, cta: 'Read guide' })),
+                { href: '/combined-ratings-table', title: 'Combined ratings table', sub: 'The VA table for combining any two ratings.', cta: 'Open the table' },
+                { href: '/pay-rates', title: `${year} pay chart`, sub: 'Every rating and family combination.', cta: 'Open the chart' },
               ]}
             />
           )}

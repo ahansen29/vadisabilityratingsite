@@ -63,7 +63,7 @@ export function MonthPicker({ label, value, onChange, min, max, placeholder = 'S
               );
             })}
           </View>
-          <Text style={[st.panelLabel, { marginTop: 14 }]}>MONTH</Text>
+          <Text style={[st.panelLabel, { marginTop: 14 }]}>Month</Text>
           <View style={st.grid} role="radiogroup" aria-label={`${label}: month in ${year}`}>
             {MONTHS.map((name, m) => {
               const ok = allowed(year, m);
@@ -107,7 +107,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   value: { flex: 1, fontFamily: F.bodySemi, fontSize: 17, color: C.text },
   caret: { fontSize: 14, color: C.steel },
   panel: { marginTop: 6, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 10, padding: 14, maxWidth: 360, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
-  panelLabel: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 1, color: C.muted2, marginBottom: 8 },
+  panelLabel: { fontFamily: F.monoSemi, fontSize: 11, color: C.muted2, marginBottom: 8 },
   years: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   yr: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: C.border },
   yrText: { fontFamily: F.headBold, fontSize: 15, color: C.ink },

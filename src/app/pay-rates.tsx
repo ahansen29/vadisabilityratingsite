@@ -59,7 +59,7 @@ export default function PayRates() {
               <ScrollView horizontal>
                 <View role="table" aria-label={`${data.year} VA disability monthly pay by rating and family`}>
                   <View style={st.tr} role="row">
-                    <Text style={[st.th, st.first]} role="columnheader">RATING</Text>
+                    <Text style={[st.th, st.first]} role="columnheader">Rating</Text>
                     {data.columns.map((c) => <Text key={c} style={st.th} role="columnheader">{c}</Text>)}
                   </View>
                   {data.rows.map((r) => (

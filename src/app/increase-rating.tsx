@@ -114,7 +114,7 @@ export default function IncreaseRating() {
             <Text style={st.sub}>{data.sub}</Text>
             <Track wide pct={data.progress} />
             {best ? <Text style={st.nightText}>At {best.rating}%, your household would get {money(best.monthly)}/month ({delta(best.increase)}).</Text> : null}
-            <Btn kind="ghost" small href="/" label="Try your own changes in the calculator →" style={{ alignSelf: 'flex-start', marginTop: 16 }} />
+            <Btn kind="ghost" small href="/" label="Try your own changes in the calculator" style={{ alignSelf: 'flex-start', marginTop: 16 }} />
           </Night>
         ) : (
           <Panel>
@@ -138,7 +138,7 @@ export default function IncreaseRating() {
               <Text style={st.wayTitle}>{w.title}</Text>
               <Text style={st.wayWhen}>{w.when}</Text>
               <Text style={st.wayBody}>{w.body}</Text>
-              {w.guides?.map((g) => <TextLink key={g.href} href={g.href} style={st.wayLink}>{g.label} →</TextLink>)}
+              {w.guides?.map((g) => <TextLink key={g.href} href={g.href} style={st.wayLink}>{g.label}</TextLink>)}
               <TextLink href={w.href} style={st.wayLink}>{w.link} ↗</TextLink>
             </View>
           ))}
@@ -240,7 +240,7 @@ function Dictionary() {
               <Text style={st.what}>{c.what}</Text>
               {c.note ? <Text style={st.note}>{c.note}</Text> : null}
               <View style={st.links}>
-                <TextLink href={`/conditions/${c.slug}`} style={st.small}>Every level explained, with pay →</TextLink>
+                <TextLink href={`/conditions/${c.slug}`} style={st.small}>Every level explained, with pay</TextLink>
                 <TextLink href={cfrUrl(c.cfr)} style={st.small}>Full criteria: 38 CFR § {c.cfr} ↗</TextLink>
                 {c.va ? <TextLink href={c.va.href} style={st.small}>{c.va.label} ↗</TextLink> : null}
               </View>
@@ -276,7 +276,7 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
 
 const makeStyles = (C: Palette) => StyleSheet.create({
   targetRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 16 },
-  nightLabel: { fontFamily: F.monoSemi, fontSize: 13, letterSpacing: 1, color: C.nightMuted },
+  nightLabel: { fontFamily: F.monoSemi, fontSize: 13, color: C.nightMuted },
   answer: { fontFamily: F.head, fontSize: 26, lineHeight: 32, color: C.white },
   sub: { fontFamily: F.mono, fontSize: 14, color: C.nightText, marginTop: 8, marginBottom: 4 },
   nightText: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.nightText2, marginTop: 12 },
@@ -294,7 +294,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   warnText: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.text },
   search: { fontFamily: F.body, fontSize: 17, color: C.text, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 10, paddingVertical: 14, paddingHorizontal: 16 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
-  chipLabel: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 1, color: C.muted2, width: 44, textTransform: 'uppercase' },
+  chipLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, width: 44 },
   targets: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   target: { minWidth: 72, minHeight: 44, borderRadius: 10, borderWidth: 1, borderColor: C.nightLine, backgroundColor: C.nightCard, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   targetOn: { backgroundColor: C.gold, borderColor: C.gold },

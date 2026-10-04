@@ -21,9 +21,9 @@ for (const dir of ['learn', 'conditions'])
 // Static hosts serve 404.html for unknown addresses.
 if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found.html'), join(dist, '404.html'));
 
-// Page speed: Expo preloads all 8 font files (~800 KB) on every page, which delays the first paint.
+// Page speed: Expo preloads all 6 font files on every page, which delays the first paint.
 // Keep the preload only for the headline and body fonts, and let text show at once while fonts load.
-const KEEP_PRELOAD = /Archivo_800ExtraBold|PublicSans_400Regular/;
+const KEEP_PRELOAD = /BarlowCondensed_700Bold|Barlow_400Regular/;
 const htmlFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? htmlFiles(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
 for (const f of htmlFiles(dist)) {

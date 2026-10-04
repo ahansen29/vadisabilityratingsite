@@ -1,6 +1,5 @@
-import { Archivo_600SemiBold, Archivo_700Bold, Archivo_800ExtraBold } from '@expo-google-fonts/archivo';
-import { IBMPlexMono_500Medium, IBMPlexMono_600SemiBold } from '@expo-google-fonts/ibm-plex-mono';
-import { PublicSans_400Regular, PublicSans_600SemiBold, PublicSans_700Bold } from '@expo-google-fonts/public-sans';
+import { Barlow_400Regular, Barlow_500Medium, Barlow_600SemiBold, Barlow_700Bold } from '@expo-google-fonts/barlow';
+import { BarlowCondensed_600SemiBold, BarlowCondensed_700Bold } from '@expo-google-fonts/barlow-condensed';
 import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -22,9 +21,8 @@ export default function RootLayout() {
 function Root() {
   const { C } = useTheme();
   const [loaded, error] = useFonts({
-    Archivo_600SemiBold, Archivo_700Bold, Archivo_800ExtraBold,
-    PublicSans_400Regular, PublicSans_600SemiBold, PublicSans_700Bold,
-    IBMPlexMono_500Medium, IBMPlexMono_600SemiBold,
+    Barlow_400Regular, Barlow_500Medium, Barlow_600SemiBold, Barlow_700Bold,
+    BarlowCondensed_600SemiBold, BarlowCondensed_700Bold,
   });
   // Native shows a navy screen until fonts are ready. Web never waits: the pre-rendered page shows at once
   // with fallback fonts, which swap in when loaded.

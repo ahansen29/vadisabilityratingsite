@@ -52,7 +52,7 @@ export default function Abroad() {
             </View>
           ))}
         </View>
-        <Btn kind="outline" href="/learn/living-in-the-philippines-on-va-disability" label="Read: Living in the Philippines on VA disability →" style={{ alignSelf: 'flex-start' }} />
+        <Btn kind="outline" href="/learn/living-in-the-philippines-on-va-disability" label="Read: Living in the Philippines on VA disability" style={{ alignSelf: 'flex-start' }} />
       </Wrap>
     </View>
   );
@@ -185,7 +185,7 @@ function CostScale({ pay, country }: { pay: number | null; country: Country }) {
             {pay != null ? (
               <>
                 <View style={[st.bubble, { left: bubbleLeft, width: BUBBLE }]}>
-                  <Text style={st.bubbleLabel}>YOU GET</Text>
+                  <Text style={st.bubbleLabel}>You get</Text>
                   <Text style={st.bubbleValue}>{money(pay)}<Text style={st.bubbleUnit}>/mo</Text></Text>
                 </View>
                 <View style={[st.pointer, { left: pinX - 7 }]} />
@@ -239,7 +239,7 @@ function CostScale({ pay, country }: { pay: number | null; country: Country }) {
 const makeStyles = (C: Palette) => StyleSheet.create({
   verdict: { fontFamily: F.head, fontSize: 24, lineHeight: 31, color: C.white },
   bubble: { position: 'absolute', top: 0, height: 52, borderRadius: 10, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  bubbleLabel: { fontFamily: F.monoSemi, fontSize: 10, letterSpacing: 1, color: '#4A5568' },
+  bubbleLabel: { fontFamily: F.monoSemi, fontSize: 10, color: '#4A5568' },
   bubbleValue: { fontFamily: F.monoSemi, fontSize: 20, color: '#1B2A41' },
   bubbleUnit: { fontFamily: F.body, fontSize: 12, color: '#4A5568' },
   pointer: { position: 'absolute', top: 50, width: 0, height: 0, borderLeftWidth: 7, borderRightWidth: 7, borderTopWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: C.white },
@@ -257,7 +257,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   legendText: { fontFamily: F.body, fontSize: 13, color: C.nightMuted },
   legendOn: { fontFamily: F.bodyBold, color: C.white },
   pickRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 },
-  pickLabel: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 0.8, color: C.muted2 },
+  pickLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
   searchBox: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, borderWidth: 1, borderColor: C.border, borderRadius: 10, paddingHorizontal: 12, backgroundColor: C.surface },
   searchInput: { flex: 1, paddingVertical: 12, fontFamily: F.body, fontSize: 16, color: C.text, outlineStyle: 'none' } as object,
   clear: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },

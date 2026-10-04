@@ -183,7 +183,7 @@ function Center({ id }: { id: string }) {
   const st = useStyles(makeStyles);
   return (
     <View style={st.center}>
-      <Text style={st.centerEyebrow}>CONDITION</Text>
+      <Text style={st.centerEyebrow}>Condition</Text>
       <Text style={st.centerName} numberOfLines={2}>{nameOf(id)}</Text>
     </View>
   );
@@ -218,8 +218,8 @@ function WideMap({ width, id, causes, effects, picked, onPick }: MapProps & { wi
   return (
     <View>
       <View style={[st.colHeads, { width }]}>
-        <Text style={[st.colHead, { width: colW }]}>CAN BE CAUSED BY</Text>
-        <Text style={[st.colHead, { width: colW, textAlign: 'right' }]}>CAN LEAD TO</Text>
+        <Text style={[st.colHead, { width: colW }]}>Can be caused by</Text>
+        <Text style={[st.colHead, { width: colW, textAlign: 'right' }]}>Can lead to</Text>
       </View>
       <View style={{ width, height: H }}>
         <Svg width={width} height={H} style={StyleSheet.absoluteFill} aria-hidden>
@@ -258,14 +258,14 @@ function StackMap({ id, causes, effects, picked, onPick }: MapProps) {
   const isOn = (l: SecondaryLink) => picked != null && keyOf(l) === keyOf(picked);
   return (
     <View style={{ gap: 10 }}>
-      <Text style={st.colHead}>CAN BE CAUSED BY</Text>
+      <Text style={st.colHead}>Can be caused by</Text>
       {causes.length
         ? causes.map((l) => <Chip key={keyOf(l)} link={l} dir="cause" on={isOn(l)} onPress={() => onPick(l)} />)
         : <Empty text={`Nothing in this map leads to ${nameOf(id).toLowerCase()} yet.`} />}
       <Text style={st.down} aria-hidden>↓</Text>
       <Center id={id} />
       <Text style={st.down} aria-hidden>↓</Text>
-      <Text style={st.colHead}>CAN LEAD TO</Text>
+      <Text style={st.colHead}>Can lead to</Text>
       {effects.length
         ? effects.map((l) => <Chip key={keyOf(l)} link={l} dir="effect" on={isOn(l)} onPress={() => onPick(l)} />)
         : <Empty text="No common secondaries in this map yet." />}
@@ -291,7 +291,7 @@ function Detail({ link, current, onExplore }: { link: SecondaryLink; current: st
       <Text style={[ui.body, { marginTop: 12 }]}>{link.how}</Text>
       <Text style={[ui.body, { marginTop: 8 }]}>{s.about}</Text>
       <View style={st.actions}>
-        <Btn label={`Explore ${nameOf(other).toLowerCase()} →`} onPress={() => onExplore(other)} small />
+        <Btn label={`Explore ${nameOf(other).toLowerCase()}`} onPress={() => onExplore(other)} small />
         {page ? <TextLink href={`/conditions/${page}`} style={{ fontSize: 15 }}>How the VA rates {nameOf(other).toLowerCase()}</TextLink> : null}
       </View>
     </Panel>
@@ -312,14 +312,14 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   legendText: { fontFamily: F.body, fontSize: 14, color: C.muted },
   colHeads: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
-  colHead: { fontFamily: F.monoSemi, fontSize: 12, letterSpacing: 1, color: C.muted2 },
+  colHead: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
   chip: { height: CHIP_H, justifyContent: 'center', gap: 4, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   chipOn: { borderColor: C.steel, borderWidth: 2, backgroundColor: C.row },
   chipName: { fontFamily: F.headSemi, fontSize: 15, lineHeight: 19, color: C.ink },
   chipTagRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipTag: { fontFamily: F.mono, fontSize: 12, color: C.muted },
   center: { flex: 1, minHeight: CHIP_H + 16, justifyContent: 'center', paddingHorizontal: 16, borderRadius: R, backgroundColor: C.navy, borderWidth: 2, borderColor: C.gold },
-  centerEyebrow: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 1, color: C.gold },
+  centerEyebrow: { fontFamily: F.monoSemi, fontSize: 11, color: C.gold },
   centerName: { fontFamily: F.headBold, fontSize: 18, lineHeight: 23, color: C.white, marginTop: 2 },
   empty: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted2, fontStyle: 'italic' },
   emptyBox: { position: 'absolute' },

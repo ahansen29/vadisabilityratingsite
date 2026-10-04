@@ -7,7 +7,13 @@ import type { PropsWithChildren } from 'react';
 const RESPONSIVE = `
 @media (min-width: 760px) { [data-only="compact"] { display: none !important; } }
 @media (max-width: 759.98px) { [data-only="wide"] { display: none !important; } }
-body { background-color: #F7F8FA; }
+body { background-color: #F2F4F7; }
+@media (max-width: 599.98px) {
+  [data-hero="band"] { padding-top: 18px !important; padding-bottom: 20px !important; }
+  [data-hero="title"] { font-size: 38px !important; line-height: 40px !important; }
+  [data-hero="lead"] { font-size: 17px !important; line-height: 25px !important; }
+}
+:focus-visible { outline: 3px solid #D4A23A; outline-offset: 2px; }
 `;
 
 export default function Root({ children }: PropsWithChildren) {
@@ -17,7 +23,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#1B2A41" />
+        <meta name="theme-color" content="#14213D" />
         {/* White flag, transparent background. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />

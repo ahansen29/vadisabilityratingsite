@@ -10,7 +10,7 @@ import type { CalculateResult } from '@/engine/engine';
 import { money } from '@/lib/format';
 import { engine, meta as siteMeta, SITE_NAME, SITE_URL, toolLd, useInputs, useMeta } from '@/lib/site';
 import { LIMBS, MAX_RATINGS, TENS, toHash, useProfile, type Limb, type Profile } from '@/lib/profile';
-import { BAR_PALETTE, F, R, WIDE, type Palette } from '@/lib/theme';
+import { BAR_PALETTE, barInk, F, R, R_SM, WIDE, type Palette } from '@/lib/theme';
 import { useViewportWidth } from '@/lib/device';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
@@ -48,12 +48,15 @@ export default function Calculator() {
   useEffect(() => {
     if (wide || !has || !data) { setBottomBar(null); return; }
     setBottomBar(
-      <View style={st.barRow}>
-        <Text style={st.barText}>
-          <Text style={{ fontFamily: F.head, fontSize: 22, color: C.gold }}>{data.combined}% </Text>
-          <Text style={{ fontFamily: F.mono, color: C.nightText2 }}>{money(data.pay.monthly)}/mo</Text>
-        </Text>
-        <Btn small label="See results" onPress={() => scrollToView(resultsRef)} />
+      <View style={{ gap: 8 }}>
+        <WholeBar data={data} mini />
+        <View style={st.barRow}>
+          <Text style={st.barText}>
+            <Text style={st.barRating}>{data.combined}%</Text>
+            <Text style={st.barPay}>{'  '}{money(data.pay.monthly)} a month</Text>
+          </Text>
+          <Btn small label="See details" onPress={() => scrollToView(resultsRef)} />
+        </View>
       </View>,
     );
   }, [wide, has, data, setBottomBar, scrollToView, st, C]);
@@ -66,14 +69,14 @@ export default function Calculator() {
   const inputs = (
     <View style={{ gap: 20, flex: wide ? 1 : undefined }}>
       <Panel>
-        <StepHead step={1} title="Add each rating" desc="Tap a percentage once for every condition on your decision letter." />
+        <StepHead step={1} title="Add each rating" desc="Tap once for every condition. Tap 30% twice if you have two 30% ratings." />
         <PadGrid cols={5}>
           {TENS.map((v) => <Pad key={v} label={`${v}%`} a11y={`Add a ${v}% rating`} onPress={() => addRating(v)} />)}
         </PadGrid>
         <View style={{ marginTop: 18 }}>
           {!has ? (
             <View style={st.empty}>
-              <Text style={ui.body}>No ratings yet.</Text>
+              <Text style={ui.body}>Your ratings will appear here.</Text>
               <Btn kind="link" label="Try an example" onPress={() => update(example)} />
             </View>
           ) : (
@@ -143,10 +146,9 @@ export default function Calculator() {
         ]}
       />
       <Hero
-        eyebrow={`${year} VA rates`}
         title="VA disability calculator"
-        lead={`Tap your ratings. Your combined rating and ${year} monthly pay update instantly.`}
-        note="Private: your numbers stay on your device. Nothing is saved or sent anywhere."
+        lead={`Tap each rating on your decision letter. Your combined rating and ${year} monthly pay update as you go.`}
+        note="Your numbers stay on this device. Nothing is saved or sent."
       />
       <Wrap style={[{ paddingVertical: 28, gap: 24 }, wide && { flexDirection: 'row', alignItems: 'flex-start' }]}>
         {inputs}
@@ -174,9 +176,8 @@ function RatingRow({ index, v, limb, bilateral, onLimb, onRemove }: { index: num
   return (
     <View style={st.row}>
       <View style={st.rowTop}>
-        <Text style={st.rrNum}>{String(index + 1).padStart(2, '0')}</Text>
         <Text style={st.rrVal}>{v}%</Text>
-        {bilateral ? <Text style={st.badge}>BILATERAL</Text> : null}
+        {bilateral ? <Text style={st.badge}>Bilateral</Text> : null}
         <View style={{ flex: 1 }} />
         <Pressable onPress={onRemove} style={st.rrX} role="button" aria-label={`Remove ${v}% rating`}>
           <MinusIcon />
@@ -193,6 +194,51 @@ function RatingRow({ index, v, limb, bilateral, onLimb, onRemove }: { index: num
             </Pressable>
           );
         })}
+      </View>
+    </View>
+  );
+}
+
+// The whole person, 100 points wide. Each rating takes its share of what's left, highest first, and the
+// remainder stays "healthy". The brass tick marks where the VA rounds the total.
+function WholeBar({ data, mini }: { data: CalculateResult; mini?: boolean }) {
+  const st = useStyles(makeStyles);
+  const used = data.segments.reduce((t, sg) => t + sg.width, 0);
+  const left = 100 - used;
+  if (mini) {
+    return (
+      <View style={st.miniBar} aria-hidden>
+        {data.segments.map((sg, i) => <View key={i} style={{ width: `${sg.width}%`, backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }} />)}
+        <View style={[st.miniTick, { left: `${data.combined}%` }]} />
+      </View>
+    );
+  }
+  const labelLeft = data.combined <= 55;
+  return (
+    <View>
+      <View style={st.combBar} role="img" aria-label={`Ratings combine like this: ${data.segments.map((sg) => `${sg.rating}% adds ${sg.width}`).join(', ')}. ${left} left.`}>
+        {data.segments.map((sg, i) => (
+          <View key={i} style={[st.seg, { width: `${sg.width}%`, backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]}>
+            {sg.width >= 8 ? <Text style={[st.segText, { color: barInk(i) }]} numberOfLines={1}>{sg.rating}%</Text> : null}
+          </View>
+        ))}
+        {left >= 14 ? <View style={st.leftPart}><Text style={st.leftText} numberOfLines={1}>{left} left</Text></View> : null}
+      </View>
+      <View style={st.scale} aria-hidden>
+        <View style={[st.tick, { left: `${data.combined}%` }]} />
+        <Text style={[st.tickText, labelLeft ? { left: `${data.combined}%`, marginLeft: 8 } : { right: `${100 - data.combined}%`, marginRight: 8 }]} numberOfLines={1}>
+          VA rounds to {data.combined}
+        </Text>
+      </View>
+      {/* Key: every rating stays readable even when its slice of the bar is thin. */}
+      <View style={st.key}>
+        {data.segments.map((sg, i) => (
+          <View key={i} style={st.keyItem}>
+            <View style={[st.swatch, { backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]} />
+            <Text style={st.keyText}>{sg.rating}%</Text>
+            <Text style={st.keyAdds}>adds {sg.width}</Text>
+          </View>
+        ))}
       </View>
     </View>
   );
@@ -236,57 +282,33 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
 
   const exactText = !data || !has
     ? 'Tap a rating to begin.'
-    : (data.exact === data.combined ? `Exact VA math: ${data.exact}. No rounding needed.` : `Exact VA math: ${data.exact} → rounds to ${data.combined}%`) +
+    : (data.exact === data.combined ? `Exact VA math: ${data.exact}. No rounding needed.` : `Exact VA math: ${data.exact}, which rounds to ${data.combined}%.`) +
       (data.bilateral ? ' Includes the bilateral factor.' : '') +
       (data.excludedIndexes.length ? ' We left a rating out of the bilateral group because that pays more (38 CFR § 4.26(d)).' : '');
 
   const next = data?.next;
   return (
     <View style={st.res} aria-label="Your results">
-      <View aria-live="polite">
-        <MonoLabel night>YOUR COMBINED VA RATING</MonoLabel>
-        <Text style={st.big}>{data?.combined ?? 0}%</Text>
-        <Text style={st.exact}>{exactText}</Text>
+      <View aria-live="polite" style={st.resTop}>
+        <View>
+          <Text style={st.resLabel}>Combined VA rating</Text>
+          <Text style={st.big}>{data?.combined ?? 0}<Text style={st.bigPct}>%</Text></Text>
+        </View>
+        <View style={st.resPay}>
+          <Text style={st.resLabel}>Monthly, tax-free</Text>
+          <Text style={st.month}>{money(data?.pay.monthly ?? 0)}</Text>
+          <Text style={st.year}>{money(data?.pay.yearly ?? 0)} a year</Text>
+        </View>
       </View>
+      <Text style={st.exact}>{exactText}</Text>
 
       {has && data ? (
         <View style={{ marginTop: 18 }}>
           <Text style={st.resSub}>How your ratings combine</Text>
-          <View style={st.combBar} role="img" aria-label={`Ratings combine like this: ${data.sorted.map((v) => v + '%').join(', ')}`}>
-            {data.segments.map((sg, i) => (
-              <View key={i} style={[st.seg, { width: `${sg.width}%`, backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]}>
-                {sg.width >= 9 ? <Text style={st.segText} numberOfLines={1}>{sg.rating}%</Text> : null}
-              </View>
-            ))}
-          </View>
-          {/* Key: every rating stays readable even when its slice of the bar is thin. */}
-          <View style={st.key}>
-            {data.segments.map((sg, i) => (
-              <View key={i} style={st.keyItem}>
-                <View style={[st.swatch, { backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }]} />
-                <Text style={st.keyText}>{sg.rating}%</Text>
-                <Text style={st.keyAdds}>+{sg.width}</Text>
-              </View>
-            ))}
-            <View style={st.keyItem}>
-              <View style={[st.swatch, st.swatchLeft]} />
-              <Text style={st.keyAdds}>{100 - data.segments.reduce((t, sg) => t + sg.width, 0)} left</Text>
-            </View>
-          </View>
-          <Fine night>Each rating only counts against what’s left, highest first. The number is how many points it adds.</Fine>
+          <WholeBar data={data} />
+          <Fine night>The bar is you as a whole person. Each rating takes its share of what’s left, highest first.</Fine>
         </View>
       ) : null}
-
-      <View style={st.payRow} aria-live="polite">
-        <View>
-          <Text style={st.payL}>Monthly, tax-free</Text>
-          <Text style={st.month}>{money(data?.pay.monthly ?? 0)}</Text>
-        </View>
-        <View>
-          <Text style={st.payL}>Per year</Text>
-          <Text style={st.year}>{money(data?.pay.yearly ?? 0)}</Text>
-        </View>
-      </View>
 
       {data?.familyBelow30 ? <Text style={st.goldNote}>Family amounts start at 30%. They’ll be added once you reach it.</Text> : null}
 
@@ -306,7 +328,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
                 {next.needOneRating ? `One more condition rated ${next.needOneRating}% or higher would get you to ${next.target}%.` : `Reaching ${next.target}% would take more than one new condition.`}
               </Text>
               <Text style={st.resText}>{next.target}% pays {money(next.targetMonthly)}/month for your household, {money(next.increase)} more.</Text>
-              <Btn kind="link" href="/increase-rating" label="How to increase your rating →" style={{ alignSelf: 'flex-start' }} />
+              <Btn kind="link" href="/increase-rating" label="How to increase your rating" style={{ alignSelf: 'flex-start' }} />
             </>
           )}
         </View>
@@ -320,7 +342,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
           </Pressable>
           {how ? (
             <View style={{ paddingTop: 6 }}>
-              <MonoLabel night>YOUR MONTHLY PAY</MonoLabel>
+              <MonoLabel night>Your monthly pay</MonoLabel>
               <View style={{ marginVertical: 8 }}>
                 {data.pay.lines.map((l, i) => (
                   <View key={i} style={st.line}>
@@ -329,7 +351,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
                   </View>
                 ))}
               </View>
-              <MonoLabel night>YOUR RATING, STEP BY STEP</MonoLabel>
+              <MonoLabel night>Your rating, step by step</MonoLabel>
               <View style={{ marginTop: 8, gap: 8 }}>
                 {data.steps.map((t, i) => (
                   <View key={i} style={{ flexDirection: 'row', gap: 10 }}>
@@ -372,10 +394,10 @@ const HOME_FAQ: FaqItem[] = [
 ];
 
 const CARDS: CardLink[] = [
-  { href: '/increase-rating', title: 'How do I increase my rating?', sub: 'What it takes to reach your next rating, the official ways to raise it, and common VA ratings explained.', cta: 'Increase my rating →' },
-  { href: '/conditions', title: 'How is my condition rated?', sub: 'Tinnitus, PTSD, back, sleep apnea and more: what each rating requires and pays.', cta: 'VA ratings by condition →' },
-  { href: '/back-pay', title: 'What’s my back pay?', sub: 'Month by month from your effective date.', cta: 'Back pay estimator →' },
-  { href: '/abroad', title: 'Can I live abroad on this?', sub: 'What your payment covers in popular countries.', cta: 'Abroad tool →' },
+  { href: '/increase-rating', title: 'How do I increase my rating?', sub: 'What it takes to reach your next rating, the official ways to raise it, and common VA ratings explained.', cta: 'Increase my rating' },
+  { href: '/conditions', title: 'How is my condition rated?', sub: 'Tinnitus, PTSD, back, sleep apnea and more: what each rating requires and pays.', cta: 'VA ratings by condition' },
+  { href: '/back-pay', title: 'What’s my back pay?', sub: 'Month by month from your effective date.', cta: 'Back pay estimator' },
+  { href: '/abroad', title: 'Can I live abroad on this?', sub: 'What your payment covers in popular countries.', cta: 'Abroad tool' },
 ];
 
 function NextQuestions() {
@@ -394,7 +416,6 @@ function NextQuestions() {
 }
 
 function Explain() {
-  const { C } = useTheme();
   const st = useStyles(makeStyles);
   const ui = useUi();
   return (
@@ -406,7 +427,7 @@ function Explain() {
           ['The next one applies to what’s left', 'A second 50% takes half of the remaining 50%, which is 25. Together that’s 75%, not 100%.'],
           ['Then round to the nearest 10', '75 rounds up to 80. That’s why 50% + 50% pays as 80%.'],
         ].map(([t, b], i) => (
-          <View key={i} style={[st.card, { borderColor: C.line }]}>
+          <View key={i} style={st.card}>
             <Text style={st.explainN}>{i + 1}</Text>
             <Text style={st.cardTitle}>{t}</Text>
             <Text style={[ui.body, { fontSize: 16 }]}>{b}</Text>
@@ -414,70 +435,79 @@ function Explain() {
         ))}
       </View>
       <View style={{ marginTop: 16 }}>
-        <Blocks blocks={[{ type: 'p', text: '[Read the full guide to VA math →](/learn/how-va-math-works)' }]} />
+        <Blocks blocks={[{ type: 'p', text: '[Read the full guide to VA math](/learn/how-va-math-works)' }]} />
       </View>
     </Wrap>
   );
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  empty: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: 10 },
-  row: { backgroundColor: C.row, borderRadius: 10, padding: 12, marginBottom: 10 },
+  empty: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingVertical: 12, paddingHorizontal: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: R_SM },
+  row: { borderTopWidth: 1, borderTopColor: C.line, paddingVertical: 12 },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  rrNum: { fontFamily: F.mono, fontSize: 13, color: C.muted2 },
-  rrVal: { fontFamily: F.head, fontSize: 22, color: C.ink },
-  badge: { fontFamily: F.monoSemi, fontSize: 11, letterSpacing: 0.8, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 7, borderRadius: 5, overflow: 'hidden', flexShrink: 0 },
-  rrX: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 2, borderRadius: 22 },
-  rrXText: { fontFamily: F.bodySemi, fontSize: 14, color: C.red },
-  minus: { width: 22, height: 22, borderRadius: 11, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' },
-  minusBar: { width: 10, height: 2.5, borderRadius: 1.25, backgroundColor: C.surface },
-  clearAll: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, marginTop: 2, borderWidth: 1, borderColor: C.red, borderRadius: 10 },
+  rrVal: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.ink, fontVariant: ['tabular-nums'] },
+  badge: { fontFamily: F.bodySemi, fontSize: 13, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 4, overflow: 'hidden', flexShrink: 0 },
+  rrX: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 4 },
+  rrXText: { fontFamily: F.bodySemi, fontSize: 15, color: C.red },
+  minus: { width: 20, height: 20, borderRadius: 10, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' },
+  minusBar: { width: 9, height: 2.5, borderRadius: 1.25, backgroundColor: C.surface },
+  clearAll: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, marginTop: 4, borderWidth: 1, borderColor: C.border, borderRadius: R_SM },
   clearAllText: { fontFamily: F.bodySemi, fontSize: 15, color: C.red },
-  limbLabel: { fontFamily: F.body, fontSize: 13, color: C.muted, marginTop: 6, marginBottom: 6 },
+  limbLabel: { fontFamily: F.body, fontSize: 14, color: C.muted, marginTop: 4, marginBottom: 6 },
   limbs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  chip: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 11, borderRadius: 6, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   chipOn: { backgroundColor: C.sel, borderColor: C.sel },
-  chipText: { fontFamily: F.bodySemi, fontSize: 13, color: C.text },
+  chipText: { fontFamily: F.bodySemi, fontSize: 14, color: C.text },
   famRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
   famLabel: { fontFamily: F.bodySemi, fontSize: 17, color: C.text },
   famHint: { fontFamily: F.body, fontSize: 14, color: C.muted2 },
-  res: { backgroundColor: C.navy, borderRadius: R, padding: 24 },
-  big: { fontFamily: F.head, fontSize: 84, lineHeight: 90, color: C.gold, marginTop: 4 },
-  exact: { fontFamily: F.mono, fontSize: 14, lineHeight: 20, color: C.nightText },
-  resSub: { fontFamily: F.bodySemi, fontSize: 14, color: C.nightText2, marginBottom: 8 },
-  combBar: { flexDirection: 'row', height: 36, borderRadius: 6, backgroundColor: C.nightTrack, overflow: 'hidden' },
+  // The result instrument: the one soft-cornered, filled surface on the page.
+  res: { backgroundColor: C.navy, borderRadius: R, padding: 24, borderTopWidth: 4, borderTopColor: C.gold },
+  resTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', columnGap: 20, rowGap: 8 },
+  resLabel: { fontFamily: F.bodySemi, fontSize: 14, color: C.nightMuted },
+  big: { fontFamily: F.head, fontSize: 112, lineHeight: 108, color: C.gold, fontVariant: ['tabular-nums'], marginTop: 2 },
+  bigPct: { fontSize: 56, color: C.gold },
+  resPay: { alignItems: 'flex-end', paddingBottom: 8 },
+  month: { fontFamily: F.head, fontSize: 40, lineHeight: 42, color: C.white, fontVariant: ['tabular-nums'] },
+  year: { fontFamily: F.body, fontSize: 15, color: C.nightText, fontVariant: ['tabular-nums'] },
+  exact: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginTop: 6 },
+  resSub: { fontFamily: F.bodySemi, fontSize: 15, color: C.nightText2, marginBottom: 8 },
+  combBar: { flexDirection: 'row', height: 48, borderRadius: 4, backgroundColor: C.nightTrack, overflow: 'hidden' },
   seg: { height: '100%', alignItems: 'center', justifyContent: 'center', borderRightWidth: 2, borderRightColor: C.navy },
-  segText: { fontFamily: F.monoSemi, fontSize: 12, color: '#1B2A41' },
-  key: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
-  keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.nightCard, borderRadius: 999, paddingVertical: 4, paddingLeft: 6, paddingRight: 10 },
-  swatch: { width: 14, height: 14, borderRadius: 4 },
-  swatchLeft: { backgroundColor: C.nightTrack, borderWidth: 1, borderColor: C.nightLine },
-  keyText: { fontFamily: F.monoSemi, fontSize: 13, color: C.white },
-  keyAdds: { fontFamily: F.mono, fontSize: 12, color: C.nightText },
-  payRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', marginTop: 20, paddingTop: 18, borderTopWidth: 1, borderTopColor: C.nightLine },
-  payL: { fontFamily: F.body, fontSize: 13, color: C.nightMuted },
-  month: { fontFamily: F.monoSemi, fontSize: 30, color: C.white },
-  year: { fontFamily: F.monoSemi, fontSize: 20, color: C.nightText2, marginTop: 8 },
-  goldNote: { fontFamily: F.body, fontSize: 14, color: C.gold, marginTop: 12 },
-  nextBox: { backgroundColor: C.nightCard, borderRadius: 10, padding: 16, marginTop: 18, gap: 8 },
-  nextH: { fontFamily: F.headBold, fontSize: 19, color: C.white },
+  segText: { fontFamily: F.head, fontSize: 17, fontVariant: ['tabular-nums'] },
+  leftPart: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  leftText: { fontFamily: F.body, fontSize: 14, color: C.nightMuted },
+  scale: { height: 24, position: 'relative' },
+  tick: { position: 'absolute', top: 0, width: 2, height: 14, marginLeft: -1, backgroundColor: C.gold },
+  tickText: { position: 'absolute', top: 2, fontFamily: F.bodySemi, fontSize: 13, color: C.gold },
+  key: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 6, marginTop: 4 },
+  keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  swatch: { width: 12, height: 12, borderRadius: 2 },
+  keyText: { fontFamily: F.bodySemi, fontSize: 14, color: C.white, fontVariant: ['tabular-nums'] },
+  keyAdds: { fontFamily: F.body, fontSize: 14, color: C.nightText, fontVariant: ['tabular-nums'] },
+  miniBar: { flexDirection: 'row', height: 6, borderRadius: 3, backgroundColor: C.nightTrack, overflow: 'hidden', position: 'relative' },
+  miniTick: { position: 'absolute', top: 0, bottom: 0, width: 2, marginLeft: -1, backgroundColor: C.white },
+  goldNote: { fontFamily: F.body, fontSize: 15, color: C.gold, marginTop: 12 },
+  nextBox: { backgroundColor: C.nightCard, borderRadius: R_SM, padding: 16, marginTop: 18, gap: 8 },
+  nextH: { fontFamily: F.head, fontSize: 24, lineHeight: 26, color: C.white },
   tier: { flexDirection: 'row', justifyContent: 'space-between' },
-  tierText: { fontFamily: F.mono, fontSize: 12, color: C.nightMuted },
-  resText: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginTop: 2 },
+  tierText: { fontFamily: F.body, fontSize: 13, color: C.nightMuted, fontVariant: ['tabular-nums'] },
+  resText: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.nightText, marginTop: 2 },
   how: { marginTop: 16, borderTopWidth: 1, borderTopColor: C.nightLine },
-  howHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 14 },
-  howText: { fontFamily: F.bodySemi, fontSize: 15, color: C.sky },
-  line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 5, borderBottomWidth: 1, borderBottomColor: C.nightLine },
-  lineL: { fontFamily: F.body, fontSize: 14, color: C.nightText2, flexShrink: 1 },
-  lineR: { fontFamily: F.mono, fontSize: 14, color: C.white },
-  stepN: { fontFamily: F.monoSemi, fontSize: 12, color: C.onGold, backgroundColor: C.gold, width: 22, height: 22, borderRadius: 11, textAlign: 'center', lineHeight: 22, overflow: 'hidden' },
+  howHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 48 },
+  howText: { fontFamily: F.bodySemi, fontSize: 16, color: C.sky },
+  line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: C.nightLine },
+  lineL: { fontFamily: F.body, fontSize: 15, color: C.nightText2, flexShrink: 1 },
+  lineR: { fontFamily: F.bodySemi, fontSize: 15, color: C.white, fontVariant: ['tabular-nums'] },
+  stepN: { fontFamily: F.head, fontSize: 18, lineHeight: 22, color: C.gold, width: 18, textAlign: 'right', fontVariant: ['tabular-nums'] },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
   barRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   barText: { flexShrink: 1 },
-  bandH: { fontFamily: F.head, fontSize: 28, color: C.ink, marginBottom: 6 },
-  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 10 },
-  card: { flexGrow: 1, flexBasis: 240, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 20, gap: 6 },
-  cardTitle: { fontFamily: F.headBold, fontSize: 18, color: C.ink },
-  cardCta: { fontFamily: F.bodySemi, fontSize: 15, color: C.steel, marginTop: 8 },
-  explainN: { fontFamily: F.head, fontSize: 28, color: C.gold },
+  barRating: { fontFamily: F.head, fontSize: 30, color: C.gold, fontVariant: ['tabular-nums'] },
+  barPay: { fontFamily: F.bodySemi, fontSize: 16, color: C.nightText2, fontVariant: ['tabular-nums'] },
+  bandH: { fontFamily: F.head, fontSize: 32, lineHeight: 34, color: C.ink, marginBottom: 6 },
+  cards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 32, rowGap: 20, marginTop: 14 },
+  card: { flexGrow: 1, flexBasis: 240, borderTopWidth: 2, borderTopColor: C.ink, paddingTop: 12, gap: 6 },
+  cardTitle: { fontFamily: F.head, fontSize: 24, lineHeight: 26, color: C.ink },
+  explainN: { fontFamily: F.head, fontSize: 40, lineHeight: 40, color: C.scheme === 'dark' ? C.gold : C.goldInk, fontVariant: ['tabular-nums'] },
 });

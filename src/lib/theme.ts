@@ -1,4 +1,4 @@
-// Design tokens. Light values come from the original site's styles.css; dark mode keeps the navy/gold identity.
+// Design tokens. "Dress blues": deep navy, brass, and cool steel; dark mode keeps the same identity.
 export type Palette = {
   scheme: 'light' | 'dark';
   bg: string;        // page background
@@ -33,78 +33,83 @@ export type Palette = {
 };
 
 const shared = {
-  navy: '#1B2A41',
+  navy: '#14213D',
   white: '#FFFFFF',
-  onGold: '#1B2A41',
-  gold: '#C9A227',
-  sky: '#8FB3D6',
-  nightLine: '#33445F',
-  nightCard: '#243653',
-  nightTrack: '#121C2D',
-  nightMuted: '#9AA4B6',
-  nightText: '#C9CFDA',
-  nightText2: '#DCE1EA',
+  onGold: '#14213D',
+  gold: '#D4A23A',
+  sky: '#A9C4E6',
+  nightLine: '#2B3A57',
+  nightCard: '#1D2B4A',
+  nightTrack: '#0C152A',
+  nightMuted: '#9AA6BC',
+  nightText: '#C8D0DE',
+  nightText2: '#E0E6EF',
 };
 
 export const LIGHT: Palette = {
   ...shared,
   scheme: 'light',
-  bg: '#F7F8FA',
+  bg: '#F2F4F7',
   surface: '#FFFFFF',
-  row: '#F1F4F8',
-  band: '#EFF2F6',
-  border: '#D9DEE5',
-  line: '#E6EAF0',
-  text: '#1F2933',
-  ink: '#1B2A41',
-  muted: '#4A5568',
-  muted2: '#6B7280',
-  steel: '#2F5D8A',
-  sel: '#1B2A41',
-  goldSoft: '#F6EDCB',
-  goldInk: '#6B5410',
+  row: '#EDF0F4',
+  band: '#E7EBF1',
+  border: '#CFD6E0',
+  line: '#E2E7EE',
+  text: '#1A2230',
+  ink: '#14213D',
+  muted: '#3F4B5E',
+  muted2: '#5D6878',
+  steel: '#22558C',
+  sel: '#14213D',
+  goldSoft: '#F5EAD0',
+  goldInk: '#6A4E10',
   green: '#2E7D4F',
   red: '#B23A48',
-  shadeFrom: [247, 248, 250],
-  shadeTo: [143, 179, 214],
+  shadeFrom: [242, 244, 247],
+  shadeTo: [132, 170, 214],
 };
 
 export const DARK: Palette = {
   ...shared,
   scheme: 'dark',
-  navy: '#16233A',
-  bg: '#0D1420',
-  surface: '#161F2E',
-  row: '#1D2838',
-  band: '#111A28',
-  border: '#2C3A50',
-  line: '#243147',
+  navy: '#111C34',
+  bg: '#0A1222',
+  surface: '#121C30',
+  row: '#18243B',
+  band: '#0E172A',
+  border: '#283753',
+  line: '#1F2C45',
   text: '#E3E8EF',
-  ink: '#F1F4F8',
-  muted: '#B4BDCA',
-  muted2: '#8E99AA',
-  steel: '#8FB3D6',
-  sel: '#3A6D9F',
-  goldSoft: '#3A3218',
-  goldInk: '#E8D386',
+  ink: '#F2F5F9',
+  muted: '#B5BFCD',
+  muted2: '#8D99AD',
+  steel: '#A9C4E6',
+  sel: '#2F5C93',
+  goldSoft: '#3A3016',
+  goldInk: '#EBCB80',
   green: '#6FCF97',
   red: '#F08A96',
-  shadeFrom: [22, 31, 46],
-  shadeTo: [58, 109, 159],
+  shadeFrom: [18, 28, 48],
+  shadeTo: [47, 92, 147],
 };
 
+// Barlow Condensed carries headings and every number (stencil-on-equipment); Barlow carries reading text.
 export const F = {
-  head: 'Archivo_800ExtraBold',
-  headBold: 'Archivo_700Bold',
-  headSemi: 'Archivo_600SemiBold',
-  body: 'PublicSans_400Regular',
-  bodySemi: 'PublicSans_600SemiBold',
-  bodyBold: 'PublicSans_700Bold',
-  mono: 'IBMPlexMono_500Medium',
-  monoSemi: 'IBMPlexMono_600SemiBold',
+  head: 'BarlowCondensed_700Bold',
+  headBold: 'BarlowCondensed_700Bold',
+  headSemi: 'Barlow_600SemiBold',
+  body: 'Barlow_400Regular',
+  bodySemi: 'Barlow_600SemiBold',
+  bodyBold: 'Barlow_700Bold',
+  // Small labels and figures. Same family as the body; figures should also set fontVariant: ['tabular-nums'].
+  mono: 'Barlow_500Medium',
+  monoSemi: 'Barlow_600SemiBold',
+  num: 'BarlowCondensed_600SemiBold',
 };
 
-export const R = 12;
+// Radius by rank: controls are tight, the result instrument is soft.
+export const R = 14;
+export const R_SM = 8;
 export const MAX_W = 1120;
 // Wider than this, the calculator puts results beside the inputs.
 export const WIDE = 900;
@@ -114,5 +119,7 @@ export function shade(C: Palette, t: number) {
   return `rgb(${C.shadeFrom.map((x, i) => Math.round(x + (C.shadeTo[i] - x) * t)).join(',')})`;
 }
 
-// "How your ratings combine" bar: one clearly different color per rating, each readable with navy text.
-export const BAR_PALETTE = ['#C9A227', '#8FB3D6', '#6FBF8E', '#E8897A', '#B39DDB', '#5FC2C0', '#E6A15A', '#E89AC7'];
+// "How your ratings combine" bar, on navy: brass for the first (largest) rating, then steel that dims as
+// each later rating takes a smaller share of what's left. barInk gives readable text for each slice.
+export const BAR_PALETTE = ['#D4A23A', '#B9D0EC', '#97B6DD', '#7A9FD0', '#6189BF', '#4E76AD', '#40659A', '#355686'];
+export const barInk = (i: number) => ((i % BAR_PALETTE.length) < 5 ? '#14213D' : '#FFFFFF');

@@ -53,12 +53,12 @@ export default function GuideScreen() {
         ]}
       />
       <Article>
-        <Text style={st.eyebrow}><TextLink href="/learn" style={{ color: C.steel, fontFamily: F.monoSemi }}>GUIDES</TextLink></Text>
+        <Text style={st.eyebrow}><TextLink href="/learn" style={{ color: C.steel, fontFamily: F.monoSemi }}>Guides</TextLink></Text>
         <Text style={art.h1} role="heading" aria-level={1}>{data.title}</Text>
         <Blocks blocks={data.blocks} />
         <View style={st.cta}>
           <Text style={st.ctaText}>See it with your own numbers.</Text>
-          <Btn href={data.cta.href} label={`${data.cta.label} →`} />
+          <Btn href={data.cta.href} label={`${data.cta.label}`} />
         </View>
         <View style={st.related} role="navigation" aria-label="More guides">
           <Text style={st.relatedH} role="heading" aria-level={2}>More guides</Text>
@@ -73,7 +73,7 @@ export default function GuideScreen() {
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  eyebrow: { marginBottom: 10, fontSize: 13, letterSpacing: 1 },
+  eyebrow: { marginBottom: 10, fontSize: 13 },
   cta: { backgroundColor: C.navy, borderRadius: R, padding: 22, marginTop: 20, gap: 14, alignItems: 'flex-start' },
   ctaText: { fontFamily: F.headBold, fontSize: 20, color: C.white },
   related: { marginTop: 28, paddingTop: 20, borderTopWidth: 1, borderTopColor: C.border, gap: 8 },

@@ -68,7 +68,7 @@ export default function CombinedRatingsTable() {
         <Panel style={{ padding: 0, overflow: 'hidden' }}>
           <View role="table" aria-label="VA combined ratings table, 38 CFR 4.25 Table I" style={{ flexDirection: 'row' }}>
             <View>
-              <Text style={[st.th, st.rhCol]} role="columnheader">SO FAR</Text>
+              <Text style={[st.th, st.rhCol]} role="columnheader">So far</Text>
               {TABLE_ROWS.map((r) => (
                 <Text key={r} style={[st.rh, r % 2 === 0 && st.zebra]} role="rowheader">{r}</Text>
               ))}

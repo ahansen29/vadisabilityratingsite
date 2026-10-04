@@ -1,7 +1,7 @@
 // Questions people search for, answered on the page. The same list feeds FAQPage structured data
 // (faqLd) so the visible text and what search engines read always match.
 import { StyleSheet, Text, View } from 'react-native';
-import { F, R, type Palette } from '@/lib/theme';
+import { F, type Palette } from '@/lib/theme';
 import { useStyles } from '@/lib/themeContext';
 import { Inline } from './Rich';
 import { Wrap } from './ui';
@@ -37,9 +37,9 @@ export function Faq({ title = 'Common questions', items, band }: { title?: strin
 
 const makeStyles = (C: Palette) => StyleSheet.create({
   band: { backgroundColor: C.band },
-  h2: { fontFamily: F.head, fontSize: 28, color: C.ink, marginBottom: 16 },
-  list: { gap: 12 },
-  item: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 20, gap: 6 },
-  q: { fontFamily: F.headBold, fontSize: 19, lineHeight: 25, color: C.ink },
-  a: { fontFamily: F.body, fontSize: 16, lineHeight: 25, color: C.muted },
+  h2: { fontFamily: F.head, fontSize: 32, lineHeight: 34, color: C.ink, marginBottom: 8 },
+  list: { maxWidth: 760 },
+  item: { borderTopWidth: 1, borderTopColor: C.border, paddingVertical: 18, gap: 6 },
+  q: { fontFamily: F.bodyBold, fontSize: 18, lineHeight: 25, color: C.ink },
+  a: { fontFamily: F.body, fontSize: 17, lineHeight: 27, color: C.muted },
 });
