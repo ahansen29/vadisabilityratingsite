@@ -347,6 +347,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
       <View style={st.actions}>
         <Btn label={copied ? 'Link copied' : Platform.OS === 'web' ? 'Copy link to my results' : 'Share my results'} onPress={share} style={{ flexGrow: 1 }} />
         {Platform.OS === 'web' ? <Btn kind="ghost" label="Print" onPress={() => window.print()} /> : null}
+        <Btn kind="ghost" label="Check it in the ratings table" href="/combined-ratings-table" />
       </View>
       <Fine night>The link holds your numbers so you can send it to a spouse or VSO. Nothing is stored on our side.</Fine>
     </View>
