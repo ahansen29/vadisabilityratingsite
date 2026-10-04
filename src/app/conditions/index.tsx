@@ -57,10 +57,10 @@ export default function Conditions() {
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  h2: { fontFamily: F.head, fontSize: 24, color: C.ink },
+  h2: { fontFamily: F.head, fontSize: 20, letterSpacing: -0.4, color: C.ink },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14 },
   card: { flexGrow: 1, flexBasis: 280, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 18, gap: 6 },
-  name: { fontFamily: F.headBold, fontSize: 18 },
+  name: { fontFamily: F.headBold, fontSize: 16 },
   meta: { fontFamily: F.mono, fontSize: 13, color: C.muted2 },
   what: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted },
 });

@@ -1,4 +1,6 @@
-// Design tokens. "Dress blues": deep navy, brass, and cool steel; dark mode keeps the same identity.
+// Design tokens. Ink and amber: a light, quiet page in near-black navy ink, with one amber accent
+// for the things you act on (primary button, progress, the % sign). Dark is reserved for answers:
+// every result sits on the ink "instrument" panel, in both themes.
 export type Palette = {
   scheme: 'light' | 'dark';
   bg: string;        // page background
@@ -11,17 +13,17 @@ export type Palette = {
   ink: string;       // headings and big numbers
   muted: string;
   muted2: string;
-  steel: string;     // links and accents
+  steel: string;     // links
   sel: string;       // selected buttons / chips
-  navy: string;      // brand: header, hero, footer, result cards
+  navy: string;      // the result instrument (and the phone summary bar)
   white: string;     // text on navy / selected
-  onGold: string;    // text on gold buttons
-  gold: string;
+  onGold: string;    // text on amber buttons
+  gold: string;      // the amber accent
   goldSoft: string;  // badge + highlighted row background
-  goldInk: string;   // text on goldSoft
+  goldInk: string;   // text on goldSoft, and amber-ish text on light surfaces
   green: string;
   red: string;
-  sky: string;
+  sky: string;       // links on the instrument
   nightLine: string;
   nightCard: string;
   nightTrack: string;
@@ -33,83 +35,87 @@ export type Palette = {
 };
 
 const shared = {
-  navy: '#14213D',
-  white: '#FFFFFF',
-  onGold: '#14213D',
-  gold: '#D4A23A',
-  sky: '#A9C4E6',
-  nightLine: '#2B3A57',
-  nightCard: '#1D2B4A',
-  nightTrack: '#0C152A',
-  nightMuted: '#9AA6BC',
-  nightText: '#C8D0DE',
-  nightText2: '#E0E6EF',
+  navy: '#0E1A2B',
+  white: '#FBFCFD',
+  onGold: '#0E1A2B',
+  gold: '#F0B43C',
+  sky: '#F3C463',
+  nightLine: '#26344A',
+  nightCard: '#17243A',
+  nightTrack: '#07101C',
+  nightMuted: '#9AA6B8',
+  nightText: '#C9D1DC',
+  nightText2: '#E2E7EE',
 };
 
 export const LIGHT: Palette = {
   ...shared,
   scheme: 'light',
-  bg: '#F2F4F7',
+  bg: '#F6F7F8',
   surface: '#FFFFFF',
-  row: '#EDF0F4',
-  band: '#E7EBF1',
-  border: '#CFD6E0',
-  line: '#E2E7EE',
-  text: '#1A2230',
-  ink: '#14213D',
-  muted: '#3F4B5E',
-  muted2: '#5D6878',
-  steel: '#22558C',
-  sel: '#14213D',
-  goldSoft: '#F5EAD0',
-  goldInk: '#6A4E10',
-  green: '#2E7D4F',
-  red: '#B23A48',
-  shadeFrom: [242, 244, 247],
-  shadeTo: [132, 170, 214],
+  row: '#F0F2F4',
+  band: '#EDEFF2',
+  border: '#D3D8DF',
+  line: '#E5E8EC',
+  text: '#1C2533',
+  ink: '#0E1A2B',
+  muted: '#465163',
+  muted2: '#5C6879',
+  steel: '#0E1A2B',
+  sel: '#0E1A2B',
+  goldSoft: '#FCEFD2',
+  goldInk: '#7A4F00',
+  green: '#23704A',
+  red: '#B42E3F',
+  shadeFrom: [246, 247, 248],
+  shadeTo: [150, 172, 204],
 };
 
 export const DARK: Palette = {
   ...shared,
   scheme: 'dark',
-  navy: '#111C34',
-  bg: '#0A1222',
-  surface: '#121C30',
-  row: '#18243B',
-  band: '#0E172A',
-  border: '#283753',
-  line: '#1F2C45',
-  text: '#E3E8EF',
-  ink: '#F2F5F9',
-  muted: '#B5BFCD',
-  muted2: '#8D99AD',
-  steel: '#A9C4E6',
-  sel: '#2F5C93',
-  goldSoft: '#3A3016',
-  goldInk: '#EBCB80',
+  navy: '#16223A',
+  bg: '#0A1018',
+  surface: '#111925',
+  row: '#18212E',
+  band: '#0E151F',
+  border: '#2A3443',
+  line: '#1D2633',
+  text: '#E4E8EE',
+  ink: '#F4F6F9',
+  muted: '#B4BDCA',
+  muted2: '#8E99A9',
+  steel: '#F4F6F9',
+  sel: '#2D3F5E',
+  goldSoft: '#3A2E14',
+  goldInk: '#F3C463',
   green: '#6FCF97',
   red: '#F08A96',
-  shadeFrom: [18, 28, 48],
-  shadeTo: [47, 92, 147],
+  shadeFrom: [17, 25, 37],
+  shadeTo: [52, 82, 128],
 };
 
-// Barlow Condensed carries headings and every number (stencil-on-equipment); Barlow carries reading text.
+// One family, two widths. Archivo Expanded carries headlines and every number (wide, steady, like an
+// instrument readout); regular-width Archivo carries reading text. Self-hosted static cuts, ~14 KB each.
 export const F = {
-  head: 'BarlowCondensed_700Bold',
-  headBold: 'BarlowCondensed_700Bold',
-  headSemi: 'Barlow_600SemiBold',
-  body: 'Barlow_400Regular',
-  bodySemi: 'Barlow_600SemiBold',
-  bodyBold: 'Barlow_700Bold',
+  head: 'ArchivoExpanded-SemiBold',
+  headBold: 'ArchivoExpanded-Bold',
+  headSemi: 'Archivo-SemiBold',
+  body: 'Archivo-Regular',
+  bodySemi: 'Archivo-SemiBold',
+  bodyBold: 'Archivo-SemiBold',
   // Small labels and figures. Same family as the body; figures should also set fontVariant: ['tabular-nums'].
-  mono: 'Barlow_500Medium',
-  monoSemi: 'Barlow_600SemiBold',
-  num: 'BarlowCondensed_600SemiBold',
+  mono: 'Archivo-Medium',
+  monoSemi: 'Archivo-SemiBold',
+  num: 'ArchivoExpanded-SemiBold',
 };
 
-// Radius by rank: controls are tight, the result instrument is soft.
-export const R = 14;
-export const R_SM = 8;
+// Shape rule: anything you press is a pill (buttons, chips, toggles, steppers); keypad keys are 12;
+// panels are R_SM; the result instrument is R.
+export const R = 20;
+export const R_SM = 14;
+export const R_KEY = 12;
+export const PILL = 999;
 export const MAX_W = 1120;
 // Wider than this, the calculator puts results beside the inputs.
 export const WIDE = 900;
@@ -119,7 +125,7 @@ export function shade(C: Palette, t: number) {
   return `rgb(${C.shadeFrom.map((x, i) => Math.round(x + (C.shadeTo[i] - x) * t)).join(',')})`;
 }
 
-// "How your ratings combine" bar, on navy: brass for the first (largest) rating, then steel that dims as
+// "How your ratings combine" bar, on navy: amber for the first (largest) rating, then steel that dims as
 // each later rating takes a smaller share of what's left. barInk gives readable text for each slice.
-export const BAR_PALETTE = ['#D4A23A', '#B9D0EC', '#97B6DD', '#7A9FD0', '#6189BF', '#4E76AD', '#40659A', '#355686'];
-export const barInk = (i: number) => ((i % BAR_PALETTE.length) < 5 ? '#14213D' : '#FFFFFF');
+export const BAR_PALETTE = ['#F0B43C', '#CCD8E8', '#AEC0DA', '#91A9CC', '#7792BD', '#627FAF', '#506DA0', '#425D8E'];
+export const barInk = (i: number) => ((i % BAR_PALETTE.length) < 5 ? '#0E1A2B' : '#FBFCFD');

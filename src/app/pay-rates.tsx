@@ -64,7 +64,7 @@ export default function PayRates() {
                   </View>
                   {data.rows.map((r) => (
                     <View key={r.rating} style={[st.tr, mine === r.rating && st.mine]} role="row">
-                      <Text style={[st.rh, st.first]} role="rowheader">{r.rating}%{mine === r.rating ? '  ← you' : ''}</Text>
+                      <Text style={[st.rh, st.first]} role="rowheader">{r.rating}%{mine === r.rating ? <Text style={st.you}>{'  '}You</Text> : null}</Text>
                       {r.values.map((v, i) => (
                         <Text key={i} style={[st.td, { backgroundColor: shade(C, r.shade[i]) }]} role="cell">{money(v)}</Text>
                       ))}
@@ -89,9 +89,10 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   legendText: { fontFamily: F.body, fontSize: 13, color: C.muted2 },
   legendBar: { flexDirection: 'row', width: 120, height: 10, borderRadius: 5, overflow: 'hidden' },
   tr: { flexDirection: 'row' },
-  mine: { borderWidth: 2, borderColor: C.gold },
+  mine: { borderWidth: 2, borderColor: C.ink },
+  you: { fontFamily: F.bodySemi, fontSize: 13, color: C.goldInk },
   th: { width: CELL, paddingVertical: 12, paddingHorizontal: 12, fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.border },
   first: { width: 120 },
-  rh: { paddingVertical: 12, paddingHorizontal: 12, fontFamily: F.headBold, fontSize: 17, color: C.ink, backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.line },
+  rh: { paddingVertical: 12, paddingHorizontal: 12, fontFamily: F.headBold, fontSize: 15, color: C.ink, backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.line },
   td: { width: CELL, paddingVertical: 12, paddingHorizontal: 12, fontFamily: F.mono, fontSize: 15, color: C.text, borderBottomWidth: 1, borderBottomColor: C.surface },
 });

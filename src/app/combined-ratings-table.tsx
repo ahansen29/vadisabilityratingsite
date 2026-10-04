@@ -112,15 +112,15 @@ export default function CombinedRatingsTable() {
 const CELL = 64;
 const ROW_H = 36;
 const makeStyles = (C: Palette) => StyleSheet.create({
-  h: { fontFamily: F.headBold, fontSize: 19, color: C.ink, marginBottom: 8 },
+  h: { fontFamily: F.headBold, fontSize: 17, color: C.ink, marginBottom: 8 },
   p: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.text },
   b: { fontFamily: F.bodyBold },
-  you: { borderLeftWidth: 4, borderLeftColor: C.gold, backgroundColor: C.band, padding: 14, borderRadius: 6 },
+  you: { backgroundColor: C.band, padding: 14, borderRadius: 12 },
   youText: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.text },
   tr: { flexDirection: 'row' },
   th: { flex: 1, minWidth: CELL, height: ROW_H + 6, lineHeight: ROW_H + 6, textAlign: 'center', fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.border },
   rhCol: { width: 72 },
-  rh: { width: 72, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.headBold, fontSize: 15, color: C.ink, backgroundColor: C.surface, borderRightWidth: 1, borderRightColor: C.border },
+  rh: { width: 72, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.headBold, fontSize: 13, color: C.ink, backgroundColor: C.surface, borderRightWidth: 1, borderRightColor: C.border },
   zebra: { backgroundColor: C.band },
   td: { flex: 1, minWidth: CELL, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.mono, fontSize: 15, color: C.text, borderBottomWidth: 1, borderBottomColor: C.surface },
   hit: { backgroundColor: C.gold, color: C.onGold, fontFamily: F.monoSemi },

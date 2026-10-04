@@ -2,12 +2,11 @@ import { Link, router, usePathname, type Href } from 'expo-router';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { AccessibilityInfo, Animated, BackHandler, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
 import { useViewportWidth } from '@/lib/device';
-import { F, type Palette } from '@/lib/theme';
+import { F, PILL, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
-import { Flag } from './Flag';
-import { Torch } from './Torch';
+import { Icon } from './Icon';
+import { Mark } from './Mark';
 import { TextLink, Wrap } from './ui';
 
 const NAV: [string, string][] = [
@@ -126,11 +125,12 @@ export function Shell({ children, year, lastUpdatedLabel }: { children: ReactNod
 
 function Logo({ small }: { small?: boolean }) {
   const st = useStyles(makeStyles);
+  const { C } = useTheme();
   return (
     <Link href="/" asChild>
       <Pressable style={st.logo} role="link" aria-label="VA Disability Rating Tools home">
-        <Flag width={small ? 32 : 44} />
-        <Text style={[st.logoText, small && { fontSize: 21 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
+        <Mark size={small ? 30 : 34} edge={C.scheme === 'dark' ? C.border : undefined} />
+        <Text style={[st.logoText, small && { fontSize: 16 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
       </Pressable>
     </Link>
   );
@@ -139,7 +139,7 @@ function Logo({ small }: { small?: boolean }) {
 function Header({ top }: { top: number }) {
   const st = useStyles(makeStyles);
   return (
-    <View style={[st.header, { paddingTop: 12 + top }]}>
+    <View style={[st.header, { paddingTop: 10 + top }]}>
       <Wrap style={st.headerRow}>
         <Logo />
         <View style={st.headerRight}>
@@ -156,32 +156,28 @@ function Pledge({ compact }: { compact?: boolean }) {
   const st = useStyles(makeStyles);
   return (
     <Text style={[st.promise, compact && st.promiseCompact]} role="note" numberOfLines={1}>
-      <Text style={st.promiseStar} aria-hidden>★ </Text>
       <Text style={st.promiseBold}>{compact ? 'Built by a veteran.' : 'Built by a veteran, for veterans.'}</Text>
       {' Free, no sign-up.'}
     </Text>
   );
 }
 
-// Phone header: stays pinned to the top, with the theme torch and the menu button.
+// Phone header: stays pinned to the top, with the theme switch and the menu button.
 function CompactHeader({ top, open, onMenu }: { top: number; open: boolean; onMenu: () => void }) {
   const st = useStyles(makeStyles);
+  const { C } = useTheme();
   return (
     <View style={[st.header, st.compactWrap, { paddingTop: 10 + top }]}>
-    <View style={st.compact}>
-      <View style={{ flexShrink: 1 }}><Logo small /></View>
-      <View style={st.compactRight}>
-        <ThemeToggle />
-        <Pressable onPress={onMenu} style={[st.iconBtn, open && st.iconBtnOn]} role="button" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
-          <Svg width={22} height={22} viewBox="0 0 24 24" aria-hidden>
-            {open
-              ? <Path d="M6 6l12 12M18 6L6 18" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" />
-              : <Path d="M4 7h16M4 12h16M4 17h16" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" />}
-          </Svg>
-        </Pressable>
+      <View style={st.compact}>
+        <View style={{ flexShrink: 1 }}><Logo small /></View>
+        <View style={st.compactRight}>
+          <ThemeToggle />
+          <Pressable onPress={onMenu} style={[st.iconBtn, open && st.iconBtnOn]} role="button" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
+            <Icon name={open ? 'x' : 'list'} size={20} color={C.ink} />
+          </Pressable>
+        </View>
       </View>
-    </View>
-    <Pledge compact />
+      <Pledge compact />
     </View>
   );
 }
@@ -225,9 +221,8 @@ function Menu({ open, top, path, onClose, onGo, reduceMotion }: { open: boolean;
           const on = isActive(path, href);
           return (
             <Pressable key={href} onPress={() => onGo(href)} role="link" aria-current={on ? 'page' : undefined} style={({ pressed }) => [st.item, on && st.itemOn, pressed && st.itemPressed]}>
-              <View style={[st.itemBar, on && { backgroundColor: C.gold }]} />
               <Text style={[st.itemText, on && st.itemTextOn]}>{label}</Text>
-              <Text style={[st.itemArrow, on && { color: C.gold }]}>›</Text>
+              <Icon name="caretRight" size={18} color={on ? C.ink : C.muted2} />
             </Pressable>
           );
         })}
@@ -244,19 +239,19 @@ function Menu({ open, top, path, onClose, onGo, reduceMotion }: { open: boolean;
 }
 
 function ThemeToggle() {
-  const { scheme, toggle } = useTheme();
+  const { C, scheme, toggle } = useTheme();
   const st = useStyles(makeStyles);
   const dark = scheme === 'dark';
   return (
     <Pressable
       onPress={toggle}
-      style={st.iconBtn}
+      style={(s) => [st.iconBtn, (s as { hovered?: boolean }).hovered && st.iconBtnOn]}
       role="switch"
-      aria-checked={!dark}
-      aria-label={dark ? 'Torch out: dark mode. Light the torch for light mode' : 'Torch lit: light mode. Put out the torch for dark mode'}
-      {...{ title: dark ? 'Light the torch (light mode)' : 'Put out the torch (dark mode)' }}
+      aria-checked={dark}
+      aria-label="Dark mode"
+      {...{ title: dark ? 'Switch to light mode' : 'Switch to dark mode' }}
     >
-      <Torch height={30} lit={!dark} />
+      <Icon name={dark ? 'sun' : 'moon'} size={19} color={C.ink} />
     </Pressable>
   );
 }
@@ -271,7 +266,7 @@ function NavTabs() {
           const on = isActive(path, href);
           return (
             <Link key={href} href={href as Href} asChild>
-              <Pressable style={on ? st.tabActive : st.tab} role="link" aria-current={on ? 'page' : undefined}>
+              <Pressable style={StyleSheet.flatten([st.tab, on && st.tabOn])} role="link" aria-current={on ? 'page' : undefined}>
                 <Text style={[st.tabText, on && st.tabTextOn]}>{label}</Text>
               </Pressable>
             </Link>
@@ -284,9 +279,14 @@ function NavTabs() {
 
 function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdatedLabel?: string; bottom: number }) {
   const st = useStyles(makeStyles);
+  const { C } = useTheme();
   return (
-    <View style={[st.footer, { paddingBottom: 32 + bottom }]}>
+    <View style={[st.footer, { paddingBottom: 36 + bottom }]}>
       <Wrap>
+        <View style={st.footBrand}>
+          <Mark size={28} edge={C.scheme === 'dark' ? C.border : undefined} />
+          <Text style={st.footName}>VA Disability Rating Tools</Text>
+        </View>
         <View style={st.footNav} role="navigation" aria-label="Footer">
           {[['/combined-ratings-table', 'Combined ratings table'], ['/conditions', 'VA ratings by condition'], ['/about', 'About'], ['/privacy', 'Privacy'], ['/disclaimer', 'Disclaimer'], ['/contact', 'Contact'], ['/learn', 'Guides']].map(([href, label]) => (
             <TextLink key={href} href={href} style={st.footLink}>{label}</TextLink>
@@ -295,51 +295,53 @@ function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdated
         <Text style={st.footText}>Free estimate. Not affiliated with the U.S. Department of Veterans Affairs. Your official VA decision is what counts.</Text>
         <Text style={st.footText}>
           Sources: <TextLink href="https://www.va.gov/disability/compensation-rates/veteran-rates/" style={st.footLink}>VA.gov compensation rates</TextLink>
-          {' · '}<TextLink href="https://www.ecfr.gov/current/title-38/section-4.25" style={st.footLink}>38 CFR § 4.25</TextLink>
-          {' · '}<TextLink href="https://www.ecfr.gov/current/title-38/section-4.26" style={st.footLink}>§ 4.26</TextLink>
+          {', '}<TextLink href="https://www.ecfr.gov/current/title-38/section-4.25" style={st.footLink}>38 CFR § 4.25</TextLink>
+          {' and '}<TextLink href="https://www.ecfr.gov/current/title-38/section-4.26" style={st.footLink}>§ 4.26</TextLink>
         </Text>
-        <Text style={st.footText}>© {year ?? new Date().getFullYear()} VA Disability Rating Tools{lastUpdatedLabel ? ` · Rates last updated ${lastUpdatedLabel}` : ''}</Text>
+        <Text style={st.footText}>© {year ?? new Date().getFullYear()} VA Disability Rating Tools.{lastUpdatedLabel ? ` Rates last updated ${lastUpdatedLabel}.` : ''}</Text>
       </Wrap>
     </View>
   );
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  header: { backgroundColor: C.navy, paddingBottom: 12 },
+  // Light header: one hairline at the bottom, nothing stacked on it.
+  header: { backgroundColor: C.surface, paddingBottom: 8 },
   headerRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 16, flexShrink: 1 },
-  compactWrap: { paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: 4, borderBottomColor: C.gold },
+  compactWrap: { paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: C.line },
   compact: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   compactRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logoText: { fontFamily: F.head, fontSize: 24, color: C.white, flexShrink: 1 },
-  iconBtn: { width: 44, height: 44, borderRadius: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.nightLine },
-  iconBtnOn: { backgroundColor: C.nightCard },
-  promise: { fontFamily: F.body, fontSize: 15, color: C.nightText, flexShrink: 1 },
-  promiseCompact: { fontSize: 14, marginTop: 6 },
-  promiseBold: { fontFamily: F.bodySemi, color: C.white },
-  promiseStar: { color: C.gold },
-  navWrap: { backgroundColor: C.navy, borderTopWidth: 1, borderTopColor: C.nightLine, borderBottomWidth: 4, borderBottomColor: C.gold },
-  tabs: { gap: 4, paddingHorizontal: 12, flexGrow: 1, justifyContent: 'center' },
-  tab: { paddingTop: 12, paddingBottom: 9, paddingHorizontal: 10, borderBottomWidth: 3, borderBottomColor: 'transparent' },
-  tabActive: { paddingTop: 12, paddingBottom: 9, paddingHorizontal: 10, borderBottomWidth: 3, borderBottomColor: C.gold },
-  tabText: { fontFamily: F.bodySemi, fontSize: 16, color: C.nightText },
-  tabTextOn: { color: C.white },
-  backdrop: { backgroundColor: 'rgba(5, 10, 20, 0.6)' },
-  menu: { backgroundColor: C.navy, paddingTop: 6, paddingBottom: 18, paddingHorizontal: 12, borderBottomLeftRadius: 14, borderBottomRightRadius: 14, borderBottomWidth: 4, borderBottomColor: C.gold },
-  item: { flexDirection: 'row', alignItems: 'center', minHeight: 52, borderRadius: 8, paddingRight: 12 },
-  itemOn: { backgroundColor: C.nightCard },
-  itemPressed: { backgroundColor: C.nightCard },
-  itemBar: { width: 4, alignSelf: 'stretch', marginVertical: 10, borderRadius: 2, marginRight: 14, backgroundColor: 'transparent' },
-  itemText: { flex: 1, fontFamily: F.head, fontSize: 24, color: C.nightText2 },
-  itemTextOn: { color: C.white },
-  itemArrow: { fontSize: 24, color: C.nightMuted },
-  moreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.nightLine },
-  more: { paddingVertical: 10, paddingHorizontal: 12 },
-  moreText: { fontFamily: F.bodySemi, fontSize: 16, color: C.sky },
-  footer: { backgroundColor: C.navy, paddingTop: 32, marginTop: 24, borderTopWidth: 4, borderTopColor: C.gold },
-  footNav: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, marginBottom: 14 },
-  footLink: { color: C.sky, fontFamily: F.bodySemi },
-  footText: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginBottom: 8 },
-  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.navy, paddingTop: 10, paddingHorizontal: 16, borderTopWidth: 3, borderTopColor: C.gold },
+  logoText: { fontFamily: F.bodySemi, fontSize: 18, letterSpacing: -0.2, color: C.ink, flexShrink: 1 },
+  iconBtn: { width: 44, height: 44, borderRadius: PILL, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.border },
+  iconBtnOn: { backgroundColor: C.row },
+  promise: { fontFamily: F.body, fontSize: 15, color: C.muted2, flexShrink: 1 },
+  promiseCompact: { fontSize: 13, marginTop: 6 },
+  promiseBold: { fontFamily: F.bodySemi, color: C.ink },
+  navWrap: { backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.line, paddingBottom: 10 },
+  tabs: { gap: 2, paddingHorizontal: 12, flexGrow: 1, justifyContent: 'center' },
+  // The current page is a filled pill, not an underline: nothing collides with the header's hairline.
+  tab: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: PILL },
+  tabOn: { backgroundColor: C.ink },
+  tabText: { fontFamily: F.mono, fontSize: 15, color: C.muted },
+  tabTextOn: { color: C.scheme === 'dark' ? C.bg : C.white },
+  backdrop: { backgroundColor: 'rgba(8, 14, 24, 0.45)' },
+  menu: { backgroundColor: C.surface, paddingTop: 8, paddingBottom: 16, paddingHorizontal: 12, borderBottomLeftRadius: R, borderBottomRightRadius: R },
+  item: { flexDirection: 'row', alignItems: 'center', minHeight: 52, borderRadius: R - 6, paddingHorizontal: 14 },
+  itemOn: { backgroundColor: C.row },
+  itemPressed: { backgroundColor: C.row },
+  itemText: { flex: 1, fontFamily: F.head, fontSize: 19, letterSpacing: -0.3, color: C.muted },
+  itemTextOn: { color: C.ink },
+  moreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.line },
+  more: { paddingVertical: 10, paddingHorizontal: 14 },
+  moreText: { fontFamily: F.bodySemi, fontSize: 15, color: C.muted },
+  footer: { backgroundColor: C.band, paddingTop: 40, marginTop: 32, borderTopWidth: 1, borderTopColor: C.line },
+  footBrand: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 20 },
+  footName: { fontFamily: F.bodySemi, fontSize: 16, color: C.ink },
+  footNav: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20, rowGap: 10, marginBottom: 18 },
+  footLink: { color: C.ink, fontFamily: F.bodySemi },
+  footText: { fontFamily: F.body, fontSize: 14, lineHeight: 21, color: C.muted2, marginBottom: 8, maxWidth: 720 },
+  // Phone summary bar: a slice of the result instrument, pinned to the bottom.
+  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.navy, paddingTop: 12, paddingHorizontal: 16, borderTopLeftRadius: R, borderTopRightRadius: R },
 });

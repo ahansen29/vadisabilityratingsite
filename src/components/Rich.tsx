@@ -58,10 +58,10 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
 const makeStyles = (C: Palette) => StyleSheet.create({
   p: { fontFamily: F.body, fontSize: 17, lineHeight: 27, color: C.text, marginBottom: 16 },
-  h2: { fontFamily: F.headBold, fontSize: 24, lineHeight: 30, color: C.ink, marginTop: 14, marginBottom: 10 },
+  h2: { fontFamily: F.headBold, fontSize: 20, letterSpacing: -0.4, lineHeight: 28, color: C.ink, marginTop: 14, marginBottom: 10 },
   list: { marginBottom: 16, gap: 8 },
   li: { flexDirection: 'row', gap: 10 },
   bullet: { fontFamily: F.monoSemi, fontSize: 16, lineHeight: 27, color: C.steel, minWidth: 18 },
-  callout: { backgroundColor: C.band, borderLeftWidth: 4, borderLeftColor: C.steel, borderRadius: 8, padding: 16, marginVertical: 8 },
+  callout: { backgroundColor: C.band, borderRadius: 12, padding: 16, marginVertical: 8 },
   todo: { backgroundColor: C.goldSoft, borderWidth: 1, borderStyle: 'dashed', borderColor: C.gold, borderRadius: R, padding: 16, marginVertical: 8 },
 });

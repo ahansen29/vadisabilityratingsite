@@ -49,6 +49,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isWeb) return;
     document.documentElement.style.colorScheme = scheme;
+    document.documentElement.dataset.theme = scheme;
     document.body.style.backgroundColor = C.bg;
   }, [scheme, C]);
 

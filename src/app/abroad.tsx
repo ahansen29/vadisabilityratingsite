@@ -147,9 +147,9 @@ function CountryPicker({ countries, selected, onSelect }: { countries: Country[]
 }
 
 const ZONES = [
-  { key: 'short', label: 'Short of modest', color: '#C2505E' },
-  { key: 'modest', label: 'Modest', color: '#C9A227' },
-  { key: 'comfortable', label: 'Comfortable', color: '#3E9B66' },
+  { key: 'short', label: 'Short of modest', color: '#D9596A' },
+  { key: 'modest', label: 'Modest', color: '#F0B43C' },
+  { key: 'comfortable', label: 'Comfortable', color: '#3FA372' },
 ] as const;
 
 // Cost-of-living scale for one country, with a pin showing where the veteran's monthly pay lands.
@@ -237,15 +237,15 @@ function CostScale({ pay, country }: { pay: number | null; country: Country }) {
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  verdict: { fontFamily: F.head, fontSize: 24, lineHeight: 31, color: C.white },
-  bubble: { position: 'absolute', top: 0, height: 52, borderRadius: 10, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  bubbleLabel: { fontFamily: F.monoSemi, fontSize: 10, color: '#4A5568' },
-  bubbleValue: { fontFamily: F.monoSemi, fontSize: 20, color: '#1B2A41' },
-  bubbleUnit: { fontFamily: F.body, fontSize: 12, color: '#4A5568' },
+  verdict: { fontFamily: F.head, fontSize: 20, letterSpacing: -0.4, lineHeight: 28, color: C.white },
+  bubble: { position: 'absolute', top: 0, height: 52, borderRadius: 12, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
+  bubbleLabel: { fontFamily: F.monoSemi, fontSize: 10, color: '#465163' },
+  bubbleValue: { fontFamily: F.monoSemi, fontSize: 20, color: '#0E1A2B' },
+  bubbleUnit: { fontFamily: F.body, fontSize: 12, color: '#465163' },
   pointer: { position: 'absolute', top: 50, width: 0, height: 0, borderLeftWidth: 7, borderRightWidth: 7, borderTopWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: C.white },
-  bar: { height: 40, flexDirection: 'row', borderRadius: 10, overflow: 'hidden', backgroundColor: C.nightTrack },
+  bar: { height: 40, flexDirection: 'row', borderRadius: 12, overflow: 'hidden', backgroundColor: C.nightTrack },
   zone: { height: '100%', justifyContent: 'center', paddingHorizontal: 10, borderRightWidth: 2, borderRightColor: C.navy },
-  zoneText: { fontFamily: F.bodyBold, fontSize: 13, color: '#FFFFFF' },
+  zoneText: { fontFamily: F.bodyBold, fontSize: 13, color: '#0E1A2B' },
   pin: { position: 'absolute', top: 0, bottom: 0, width: 4, backgroundColor: C.white, borderRadius: 2 },
   tick: { position: 'absolute', top: 0, width: 110, alignItems: 'center', paddingTop: 10 },
   tickLine: { position: 'absolute', top: 0, width: 2, height: 8, backgroundColor: C.nightMuted },
@@ -258,11 +258,11 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   legendOn: { fontFamily: F.bodyBold, color: C.white },
   pickRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 },
   pickLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
-  searchBox: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, borderWidth: 1, borderColor: C.border, borderRadius: 10, paddingHorizontal: 12, backgroundColor: C.surface },
+  searchBox: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingHorizontal: 12, backgroundColor: C.surface },
   searchInput: { flex: 1, paddingVertical: 12, fontFamily: F.body, fontSize: 16, color: C.text, outlineStyle: 'none' } as object,
   clear: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
   clearText: { fontSize: 20, color: C.muted2 },
-  results: { marginTop: 6, borderWidth: 1, borderColor: C.border, borderRadius: 10, overflow: 'hidden' },
+  results: { marginTop: 6, borderWidth: 1, borderColor: C.border, borderRadius: 12, overflow: 'hidden' },
   result: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 14, borderBottomWidth: 1, borderBottomColor: C.line, backgroundColor: C.surface },
   resultHover: { backgroundColor: C.row },
   resultOn: { backgroundColor: C.row },
@@ -277,6 +277,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   chipText: { fontFamily: F.bodySemi, fontSize: 14, color: C.text },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
   fact: { flexGrow: 1, flexBasis: 240, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 18 },
-  factT: { fontFamily: F.headBold, fontSize: 17, color: C.ink, marginBottom: 4 },
+  factT: { fontFamily: F.headBold, fontSize: 15, color: C.ink, marginBottom: 4 },
   factB: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted },
 });

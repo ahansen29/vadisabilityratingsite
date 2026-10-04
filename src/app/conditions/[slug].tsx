@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { RatingChecker } from '@/components/RatingChecker';
+import { Icon } from '@/components/Icon';
 import { Btn, Fine, Hero, PageHead, Panel, PanelTitle, TextLink, Wrap, useUi } from '@/components/ui';
 import { DBQ_URL, VERIFIED_LABEL, cfrUrl } from '@/data/common-ratings';
 import { CHECKLISTS, EVIDENCE } from '@/data/rating-checks';
@@ -146,7 +147,7 @@ function ConditionPage({ c }: { c: Condition }) {
             <View style={{ gap: 10 }}>
               {EVIDENCE[c.slug].map((m) => (
                 <View key={m} style={st.li}>
-                  <Text style={[st.bullet, { color: C.green }]}>✓</Text>
+                  <View style={{ paddingTop: 4 }}><Icon name="check" size={17} color={C.green} /></View>
                   <Text style={[ui.body, { flex: 1, fontSize: 16 }]}>{m}</Text>
                 </View>
               ))}
@@ -242,25 +243,25 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   fact: { flexGrow: 1, flexBasis: 180, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 16, gap: 2 },
   factL: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
-  factV: { fontFamily: F.head, fontSize: 26, color: C.ink },
+  factV: { fontFamily: F.head, fontSize: 21, letterSpacing: -0.4, color: C.ink },
   factS: { fontFamily: F.body, fontSize: 13, color: C.muted2 },
   row: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line, gap: 6 },
   rowHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' },
-  level: { fontFamily: F.monoSemi, fontSize: 16, color: C.text, backgroundColor: C.row, borderRadius: 6, paddingVertical: 4, paddingHorizontal: 10, overflow: 'hidden' },
+  level: { fontFamily: F.monoSemi, fontSize: 16, color: C.text, backgroundColor: C.row, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10, overflow: 'hidden' },
   levelMax: { backgroundColor: C.sel, color: C.white },
   pay: { fontFamily: F.mono, fontSize: 14, color: C.muted },
   text: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.text },
   li: { flexDirection: 'row', gap: 10 },
   bullet: { fontFamily: F.bodyBold, fontSize: 17, lineHeight: 26, color: C.gold },
   night: { backgroundColor: C.navy, borderRadius: R, padding: 22 },
-  nightH: { fontFamily: F.headBold, fontSize: 22, color: C.white },
+  nightH: { fontFamily: F.headBold, fontSize: 19, letterSpacing: -0.4, color: C.white },
   nightSub: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginTop: 6, marginBottom: 8 },
   impactRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.nightLine },
-  impactL: { fontFamily: F.headBold, fontSize: 17, color: C.white, width: 70 },
+  impactL: { fontFamily: F.headBold, fontSize: 15, color: C.white, width: 70 },
   impactC: { fontFamily: F.mono, fontSize: 15, color: C.nightText2, flexGrow: 1 },
   impactM: { fontFamily: F.monoSemi, fontSize: 15, color: C.white },
   impactD: { fontFamily: F.monoSemi, fontSize: 15, minWidth: 90, textAlign: 'right' },
-  h2: { fontFamily: F.head, fontSize: 24, color: C.ink },
+  h2: { fontFamily: F.head, fontSize: 20, letterSpacing: -0.4, color: C.ink },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chipLink: { fontSize: 15, paddingVertical: 6 },
 });

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { ProfileStrip } from '@/components/ProfileStrip';
+import { Icon } from '@/components/Icon';
 import { Btn, Fine, Hero, Night, PageHead, Panel, PanelTitle, TextLink, Track, Wrap, useUi } from '@/components/ui';
 import { ABR_URL, BODY_SYSTEMS, DBQ_URL, RATING_SCHEDULE_URL, VERIFIED_LABEL, cfrUrl, type BodySystem } from '@/data/common-ratings';
 import { CONDITIONS } from '@/data/rating-criteria';
@@ -149,7 +150,7 @@ export default function IncreaseRating() {
           <View style={{ gap: 12 }}>
             {BEFORE.map((b) => (
               <View key={b.link} style={st.li}>
-                <Text style={st.check}>✓</Text>
+                <View style={{ paddingTop: 4 }}><Icon name="check" size={17} color={C.green} /></View>
                 <Text style={[ui.body, { flex: 1 }]}>{b.text} <TextLink href={b.href}>{b.link} ↗</TextLink></Text>
               </View>
             ))}
@@ -277,39 +278,39 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
 const makeStyles = (C: Palette) => StyleSheet.create({
   targetRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 16 },
   nightLabel: { fontFamily: F.monoSemi, fontSize: 13, color: C.nightMuted },
-  answer: { fontFamily: F.head, fontSize: 26, lineHeight: 32, color: C.white },
+  answer: { fontFamily: F.head, fontSize: 21, letterSpacing: -0.4, lineHeight: 29, color: C.white },
   sub: { fontFamily: F.mono, fontSize: 14, color: C.nightText, marginTop: 8, marginBottom: 4 },
   nightText: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.nightText2, marginTop: 12 },
-  h2: { fontFamily: F.head, fontSize: 28, color: C.ink },
+  h2: { fontFamily: F.head, fontSize: 23, letterSpacing: -0.4, color: C.ink },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
   way: { flexGrow: 1, flexBasis: 300, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 20, gap: 6 },
-  wayN: { fontFamily: F.head, fontSize: 24, color: C.gold },
-  wayTitle: { fontFamily: F.headBold, fontSize: 19, color: C.ink },
+  wayN: { fontFamily: F.head, fontSize: 20, letterSpacing: -0.4, color: C.gold },
+  wayTitle: { fontFamily: F.headBold, fontSize: 17, color: C.ink },
   wayWhen: { fontFamily: F.bodySemi, fontSize: 15, color: C.steel },
   wayBody: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.muted, flexGrow: 1 },
   wayLink: { fontSize: 15, marginTop: 6 },
   li: { flexDirection: 'row', gap: 10 },
   check: { fontFamily: F.bodyBold, fontSize: 17, lineHeight: 26, color: C.green },
-  warn: { marginTop: 16, borderLeftWidth: 4, borderLeftColor: C.gold, backgroundColor: C.goldSoft, borderRadius: 8, padding: 14 },
+  warn: { marginTop: 16, backgroundColor: C.goldSoft, borderRadius: 12, padding: 14 },
   warnText: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.text },
-  search: { fontFamily: F.body, fontSize: 17, color: C.text, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 10, paddingVertical: 14, paddingHorizontal: 16 },
+  search: { fontFamily: F.body, fontSize: 17, color: C.text, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 14, paddingHorizontal: 16 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
   chipLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, width: 44 },
   targets: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  target: { minWidth: 72, minHeight: 44, borderRadius: 10, borderWidth: 1, borderColor: C.nightLine, backgroundColor: C.nightCard, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  target: { minWidth: 72, minHeight: 44, borderRadius: 999, borderWidth: 1, borderColor: C.nightLine, backgroundColor: C.nightCard, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   targetOn: { backgroundColor: C.gold, borderColor: C.gold },
-  targetText: { fontFamily: F.headBold, fontSize: 18, color: C.white },
+  targetText: { fontFamily: F.headBold, fontSize: 16, color: C.white },
   chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, minHeight: 36, justifyContent: 'center' },
   chipOn: { backgroundColor: C.sel, borderColor: C.sel },
   chipText: { fontFamily: F.bodySemi, fontSize: 14, color: C.text },
   count: { fontFamily: F.mono, fontSize: 13, color: C.muted2 },
   entry: { flexGrow: 1, flexBasis: 300, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 18, gap: 8 },
   entryTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },
-  entryName: { fontFamily: F.headBold, fontSize: 18, lineHeight: 23, color: C.ink, flexShrink: 1 },
-  max: { fontFamily: F.monoSemi, fontSize: 13, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 6, overflow: 'hidden', flexShrink: 0 },
+  entryName: { fontFamily: F.headBold, fontSize: 16, lineHeight: 22, color: C.ink, flexShrink: 1 },
+  max: { fontFamily: F.monoSemi, fontSize: 13, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 999, overflow: 'hidden', flexShrink: 0 },
   meta: { fontFamily: F.mono, fontSize: 13, color: C.muted2 },
   levels: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  level: { fontFamily: F.monoSemi, fontSize: 13, color: C.text, backgroundColor: C.row, borderRadius: 6, paddingVertical: 4, paddingHorizontal: 8, overflow: 'hidden' },
+  level: { fontFamily: F.monoSemi, fontSize: 13, color: C.text, backgroundColor: C.row, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 8, overflow: 'hidden' },
   levelMax: { backgroundColor: C.sel, color: C.white },
   what: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.muted },
   note: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted2 },

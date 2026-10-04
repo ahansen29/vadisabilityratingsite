@@ -10,7 +10,8 @@ import type { CalculateResult } from '@/engine/engine';
 import { money } from '@/lib/format';
 import { engine, meta as siteMeta, SITE_NAME, SITE_URL, toolLd, useInputs, useMeta } from '@/lib/site';
 import { LIMBS, MAX_RATINGS, TENS, toHash, useProfile, type Limb, type Profile } from '@/lib/profile';
-import { BAR_PALETTE, barInk, F, R, R_SM, WIDE, type Palette } from '@/lib/theme';
+import { BAR_PALETTE, barInk, F, PILL, R, R_KEY, WIDE, type Palette } from '@/lib/theme';
+import { Icon } from '@/components/Icon';
 import { useViewportWidth } from '@/lib/device';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
@@ -163,10 +164,9 @@ export default function Calculator() {
   );
 }
 
-// Red circle with a white bar: reads as "remove" without words.
 function MinusIcon() {
-  const st = useStyles(makeStyles);
-  return <View style={st.minus} aria-hidden><View style={st.minusBar} /></View>;
+  const { C } = useTheme();
+  return <Icon name="minusCircle" size={18} color={C.red} />;
 }
 
 function RatingRow({ index, v, limb, bilateral, onLimb, onRemove }: { index: number; v: number; limb: Limb; bilateral: boolean; onLimb: (l: Limb) => void; onRemove: () => void }) {
@@ -338,7 +338,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
         <View style={st.how}>
           <Pressable onPress={() => setHow((h) => !h)} style={st.howHead} role="button" aria-expanded={how}>
             <Text style={st.howText}>Show how this was calculated</Text>
-            <Text style={[st.howText, { fontSize: 20 }]}>{how ? '−' : '+'}</Text>
+            <Icon name={how ? 'minus' : 'plus'} size={18} color={C.nightText2} />
           </Pressable>
           {how ? (
             <View style={{ paddingTop: 6 }}>
@@ -442,39 +442,37 @@ function Explain() {
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  empty: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingVertical: 12, paddingHorizontal: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: R_SM },
-  row: { borderTopWidth: 1, borderTopColor: C.line, paddingVertical: 12 },
+  empty: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingVertical: 14, paddingHorizontal: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: R_KEY },
+  row: { borderTopWidth: 1, borderTopColor: C.line, paddingVertical: 14 },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  rrVal: { fontFamily: F.head, fontSize: 30, lineHeight: 32, color: C.ink, fontVariant: ['tabular-nums'] },
-  badge: { fontFamily: F.bodySemi, fontSize: 13, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 8, borderRadius: 4, overflow: 'hidden', flexShrink: 0 },
+  rrVal: { fontFamily: F.head, fontSize: 24, lineHeight: 28, letterSpacing: -0.6, color: C.ink, fontVariant: ['tabular-nums'] },
+  badge: { fontFamily: F.bodySemi, fontSize: 13, color: C.goldInk, backgroundColor: C.goldSoft, paddingVertical: 3, paddingHorizontal: 10, borderRadius: PILL, overflow: 'hidden', flexShrink: 0 },
   rrX: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 4 },
   rrXText: { fontFamily: F.bodySemi, fontSize: 15, color: C.red },
-  minus: { width: 20, height: 20, borderRadius: 10, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' },
-  minusBar: { width: 9, height: 2.5, borderRadius: 1.25, backgroundColor: C.surface },
-  clearAll: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, marginTop: 4, borderWidth: 1, borderColor: C.border, borderRadius: R_SM },
+  clearAll: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44, marginTop: 6, borderWidth: 1, borderColor: C.border, borderRadius: PILL },
   clearAllText: { fontFamily: F.bodySemi, fontSize: 15, color: C.red },
-  limbLabel: { fontFamily: F.body, fontSize: 14, color: C.muted, marginTop: 4, marginBottom: 6 },
+  limbLabel: { fontFamily: F.body, fontSize: 14, color: C.muted, marginTop: 6, marginBottom: 8 },
   limbs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 11, borderRadius: 6, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  chip: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 13, borderRadius: PILL, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   chipOn: { backgroundColor: C.sel, borderColor: C.sel },
-  chipText: { fontFamily: F.bodySemi, fontSize: 14, color: C.text },
-  famRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
+  chipText: { fontFamily: F.mono, fontSize: 14, color: C.text },
+  famRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: C.line },
   famLabel: { fontFamily: F.bodySemi, fontSize: 17, color: C.text },
   famHint: { fontFamily: F.body, fontSize: 14, color: C.muted2 },
-  // The result instrument: the one soft-cornered, filled surface on the page.
-  res: { backgroundColor: C.navy, borderRadius: R, padding: 24, borderTopWidth: 4, borderTopColor: C.gold },
-  resTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', columnGap: 20, rowGap: 8 },
-  resLabel: { fontFamily: F.bodySemi, fontSize: 14, color: C.nightMuted },
-  big: { fontFamily: F.head, fontSize: 112, lineHeight: 108, color: C.gold, fontVariant: ['tabular-nums'], marginTop: 2 },
-  bigPct: { fontSize: 56, color: C.gold },
-  resPay: { alignItems: 'flex-end', paddingBottom: 8 },
-  month: { fontFamily: F.head, fontSize: 40, lineHeight: 42, color: C.white, fontVariant: ['tabular-nums'] },
+  // The result instrument: the one dark surface on the page. Every answer on the site lives on one of these.
+  res: { backgroundColor: C.navy, borderRadius: R, padding: 28, borderWidth: C.scheme === 'dark' ? 1 : 0, borderColor: C.nightLine },
+  resTop: { gap: 18 },
+  resLabel: { fontFamily: F.mono, fontSize: 14, color: C.nightMuted },
+  big: { fontFamily: F.num, fontSize: 104, lineHeight: 100, letterSpacing: -5, color: C.white, fontVariant: ['tabular-nums'], marginTop: 6 },
+  bigPct: { fontSize: 44, letterSpacing: 0, color: C.gold },
+  resPay: { paddingTop: 16, borderTopWidth: 1, borderTopColor: C.nightLine },
+  month: { fontFamily: F.num, fontSize: 34, lineHeight: 40, marginTop: 2, letterSpacing: -0.8, color: C.white, fontVariant: ['tabular-nums'] },
   year: { fontFamily: F.body, fontSize: 15, color: C.nightText, fontVariant: ['tabular-nums'] },
-  exact: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginTop: 6 },
-  resSub: { fontFamily: F.bodySemi, fontSize: 15, color: C.nightText2, marginBottom: 8 },
-  combBar: { flexDirection: 'row', height: 48, borderRadius: 4, backgroundColor: C.nightTrack, overflow: 'hidden' },
+  exact: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText, marginTop: 10 },
+  resSub: { fontFamily: F.bodySemi, fontSize: 15, color: C.nightText2, marginBottom: 10 },
+  combBar: { flexDirection: 'row', height: 44, borderRadius: 12, backgroundColor: C.nightTrack, overflow: 'hidden' },
   seg: { height: '100%', alignItems: 'center', justifyContent: 'center', borderRightWidth: 2, borderRightColor: C.navy },
-  segText: { fontFamily: F.head, fontSize: 17, fontVariant: ['tabular-nums'] },
+  segText: { fontFamily: F.num, fontSize: 14, fontVariant: ['tabular-nums'] },
   leftPart: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   leftText: { fontFamily: F.body, fontSize: 14, color: C.nightMuted },
   scale: { height: 24, position: 'relative' },
@@ -482,32 +480,32 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   tickText: { position: 'absolute', top: 2, fontFamily: F.bodySemi, fontSize: 13, color: C.gold },
   key: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 6, marginTop: 4 },
   keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  swatch: { width: 12, height: 12, borderRadius: 2 },
+  swatch: { width: 10, height: 10, borderRadius: 5 },
   keyText: { fontFamily: F.bodySemi, fontSize: 14, color: C.white, fontVariant: ['tabular-nums'] },
   keyAdds: { fontFamily: F.body, fontSize: 14, color: C.nightText, fontVariant: ['tabular-nums'] },
-  miniBar: { flexDirection: 'row', height: 6, borderRadius: 3, backgroundColor: C.nightTrack, overflow: 'hidden', position: 'relative' },
+  miniBar: { flexDirection: 'row', height: 6, borderRadius: PILL, backgroundColor: C.nightTrack, overflow: 'hidden', position: 'relative' },
   miniTick: { position: 'absolute', top: 0, bottom: 0, width: 2, marginLeft: -1, backgroundColor: C.white },
   goldNote: { fontFamily: F.body, fontSize: 15, color: C.gold, marginTop: 12 },
-  nextBox: { backgroundColor: C.nightCard, borderRadius: R_SM, padding: 16, marginTop: 18, gap: 8 },
-  nextH: { fontFamily: F.head, fontSize: 24, lineHeight: 26, color: C.white },
+  nextBox: { backgroundColor: C.nightCard, borderRadius: R_KEY, padding: 18, marginTop: 20, gap: 8 },
+  nextH: { fontFamily: F.head, fontSize: 19, lineHeight: 24, letterSpacing: -0.4, color: C.white },
   tier: { flexDirection: 'row', justifyContent: 'space-between' },
   tierText: { fontFamily: F.body, fontSize: 13, color: C.nightMuted, fontVariant: ['tabular-nums'] },
   resText: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.nightText, marginTop: 2 },
-  how: { marginTop: 16, borderTopWidth: 1, borderTopColor: C.nightLine },
-  howHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 48 },
-  howText: { fontFamily: F.bodySemi, fontSize: 16, color: C.sky },
-  line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: C.nightLine },
+  how: { marginTop: 18, borderTopWidth: 1, borderTopColor: C.nightLine },
+  howHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 50 },
+  howText: { fontFamily: F.bodySemi, fontSize: 16, color: C.nightText2 },
+  line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: C.nightLine },
   lineL: { fontFamily: F.body, fontSize: 15, color: C.nightText2, flexShrink: 1 },
   lineR: { fontFamily: F.bodySemi, fontSize: 15, color: C.white, fontVariant: ['tabular-nums'] },
-  stepN: { fontFamily: F.head, fontSize: 18, lineHeight: 22, color: C.gold, width: 18, textAlign: 'right', fontVariant: ['tabular-nums'] },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
+  stepN: { fontFamily: F.num, fontSize: 15, lineHeight: 22, color: C.gold, width: 18, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 22 },
   barRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   barText: { flexShrink: 1 },
-  barRating: { fontFamily: F.head, fontSize: 30, color: C.gold, fontVariant: ['tabular-nums'] },
+  barRating: { fontFamily: F.num, fontSize: 26, letterSpacing: -0.8, color: C.white, fontVariant: ['tabular-nums'] },
   barPay: { fontFamily: F.bodySemi, fontSize: 16, color: C.nightText2, fontVariant: ['tabular-nums'] },
-  bandH: { fontFamily: F.head, fontSize: 32, lineHeight: 34, color: C.ink, marginBottom: 6 },
-  cards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 32, rowGap: 20, marginTop: 14 },
-  card: { flexGrow: 1, flexBasis: 240, borderTopWidth: 2, borderTopColor: C.ink, paddingTop: 12, gap: 6 },
-  cardTitle: { fontFamily: F.head, fontSize: 24, lineHeight: 26, color: C.ink },
-  explainN: { fontFamily: F.head, fontSize: 40, lineHeight: 40, color: C.scheme === 'dark' ? C.gold : C.goldInk, fontVariant: ['tabular-nums'] },
+  bandH: { fontFamily: F.head, fontSize: 28, lineHeight: 33, letterSpacing: -0.8, color: C.ink, marginBottom: 8 },
+  cards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 32, rowGap: 24, marginTop: 18 },
+  card: { flexGrow: 1, flexBasis: 240, borderTopWidth: 1, borderTopColor: C.border, paddingTop: 16, gap: 8 },
+  cardTitle: { fontFamily: F.head, fontSize: 19, lineHeight: 24, letterSpacing: -0.4, color: C.ink },
+  explainN: { fontFamily: F.num, fontSize: 30, lineHeight: 34, letterSpacing: -0.8, color: C.scheme === 'dark' ? C.gold : C.goldInk, fontVariant: ['tabular-nums'] },
 });

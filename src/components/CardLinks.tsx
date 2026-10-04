@@ -26,7 +26,7 @@ export function CardLinks({ cards }: { cards: CardLink[] }) {
 const makeStyles = (C: Palette) => StyleSheet.create({
   cards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 32, rowGap: 8, marginTop: 6 },
   card: { flexGrow: 1, flexBasis: 220, borderTopWidth: 2, borderTopColor: C.ink, paddingTop: 14, paddingBottom: 18, gap: 6 },
-  title: { fontFamily: F.head, fontSize: 24, lineHeight: 26, color: C.ink },
+  title: { fontFamily: F.head, fontSize: 20, letterSpacing: -0.4, lineHeight: 24, color: C.ink },
   sub: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.muted, flexGrow: 1 },
   cta: { fontFamily: F.bodySemi, fontSize: 16, color: C.steel, marginTop: 4, textDecorationLine: 'underline' },
 });

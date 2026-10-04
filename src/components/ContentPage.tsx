@@ -29,5 +29,5 @@ export function Article({ children }: { children: React.ReactNode }) {
 export const useArticleStyles = () => useStyles(makeArticle);
 
 const makeArticle = (C: Palette) => StyleSheet.create({
-  h1: { fontFamily: F.head, fontSize: 36, lineHeight: 42, color: C.ink, marginBottom: 18 },
+  h1: { fontFamily: F.head, fontSize: 30, letterSpacing: -0.4, lineHeight: 37, color: C.ink, marginBottom: 18 },
 });

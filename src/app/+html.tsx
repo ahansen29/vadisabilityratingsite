@@ -4,16 +4,29 @@ import type { PropsWithChildren } from 'react';
 
 // Until the app knows the screen width it renders both headers; CSS shows the right one immediately,
 // so phones never flash the desktop tabs and desktops never flash the phone menu.
+// Self-hosted Archivo cuts (latin subset, ~14 KB each). The family names match the ones native loads.
+const FONTS = `
+@font-face { font-family: 'Archivo-Regular'; src: url(/fonts/Archivo-Regular.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Archivo-Medium'; src: url(/fonts/Archivo-Medium.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Archivo-SemiBold'; src: url(/fonts/Archivo-SemiBold.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'ArchivoExpanded-SemiBold'; src: url(/fonts/ArchivoExpanded-SemiBold.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'ArchivoExpanded-Bold'; src: url(/fonts/ArchivoExpanded-Bold.woff2) format('woff2'); font-display: swap; }
+`;
+
+// Until the app knows the screen width it renders both headers; CSS shows the right one immediately,
+// so phones never flash the desktop tabs and desktops never flash the phone menu.
 const RESPONSIVE = `
 @media (min-width: 760px) { [data-only="compact"] { display: none !important; } }
 @media (max-width: 759.98px) { [data-only="wide"] { display: none !important; } }
-body { background-color: #F2F4F7; }
+body { background-color: #F6F7F8; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 @media (max-width: 599.98px) {
-  [data-hero="band"] { padding-top: 18px !important; padding-bottom: 20px !important; }
-  [data-hero="title"] { font-size: 38px !important; line-height: 40px !important; }
+  [data-hero="band"] { padding-top: 24px !important; }
+  [data-hero="title"] { font-size: 30px !important; line-height: 34px !important; letter-spacing: -0.8px !important; }
   [data-hero="lead"] { font-size: 17px !important; line-height: 25px !important; }
 }
-:focus-visible { outline: 3px solid #D4A23A; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #0E1A2B; outline-offset: 3px; }
+html[data-theme="dark"] :focus-visible { outline-color: #F0B43C; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 `;
 
 export default function Root({ children }: PropsWithChildren) {
@@ -23,14 +36,18 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#14213D" />
-        {/* White flag, transparent background. */}
+        <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)" />
+        {/* Brand mark: two rank chevrons on an ink tile. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="author" content="VA Disability Rating Tools, built by a U.S. veteran" />
+        <link rel="preload" href="/fonts/Archivo-Regular.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/ArchivoExpanded-SemiBold.woff2" as="font" type="font/woff2" crossOrigin="" />
         <ScrollViewStyleReset />
+        <style dangerouslySetInnerHTML={{ __html: FONTS }} />
         <style dangerouslySetInnerHTML={{ __html: RESPONSIVE }} />
       </head>
       <body>{children}</body>

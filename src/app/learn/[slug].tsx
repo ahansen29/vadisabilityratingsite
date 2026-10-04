@@ -75,8 +75,8 @@ export default function GuideScreen() {
 const makeStyles = (C: Palette) => StyleSheet.create({
   eyebrow: { marginBottom: 10, fontSize: 13 },
   cta: { backgroundColor: C.navy, borderRadius: R, padding: 22, marginTop: 20, gap: 14, alignItems: 'flex-start' },
-  ctaText: { fontFamily: F.headBold, fontSize: 20, color: C.white },
+  ctaText: { fontFamily: F.headBold, fontSize: 18, color: C.white },
   related: { marginTop: 28, paddingTop: 20, borderTopWidth: 1, borderTopColor: C.border, gap: 8 },
-  relatedH: { fontFamily: F.headBold, fontSize: 20, color: C.ink, marginBottom: 4 },
+  relatedH: { fontFamily: F.headBold, fontSize: 18, color: C.ink, marginBottom: 4 },
   relatedItem: { fontFamily: F.body, fontSize: 16, lineHeight: 24 },
 });

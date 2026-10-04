@@ -3,7 +3,8 @@ import Head from 'expo-router/head';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
-import { F, MAX_W, R, R_SM, type Palette } from '@/lib/theme';
+import { F, MAX_W, PILL, R, R_KEY, R_SM, type Palette } from '@/lib/theme';
+import { Icon } from './Icon';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
 
@@ -64,6 +65,7 @@ export function Wrap({ children, style }: { children: ReactNode; style?: StylePr
 const hero = (part: string) => (Platform.OS === 'web' ? ({ dataSet: { hero: part } } as object) : {});
 
 export function Hero({ eyebrow, title, lead, note, badges }: { eyebrow?: string; title: string; lead: string; note?: string; badges?: string[] }) {
+  const { C } = useTheme();
   const s = useUi();
   // Phones get a tighter hero so the page's tool starts sooner (CSS in +html.tsx, so pre-rendered pages don't shift).
   return (
@@ -76,7 +78,7 @@ export function Hero({ eyebrow, title, lead, note, badges }: { eyebrow?: string;
           <View style={s.badges} role="list">
             {badges.map((b) => (
               <View key={b} style={s.badge} role="listitem">
-                <Text style={s.badgeCheck} aria-hidden>✓</Text>
+                <Icon name="check" size={15} color={C.ink} />
                 <Text style={s.badgeText}>{b}</Text>
               </View>
             ))}
@@ -147,7 +149,7 @@ export function Pad({ label, on, onPress, small, a11y }: { label: string; on?: b
         return [s.pad, small && s.padSm, (hovered || pressed) && !on && s.padHover, on && s.padOn, pressed && { transform: [{ scale: 0.97 }] }];
       }}
     >
-      <Text style={[s.padText, small && { fontSize: 21 }, on && { color: C.white }]}>{label}</Text>
+      <Text style={[s.padText, small && { fontSize: 17 }, on && { color: C.white }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -185,11 +187,11 @@ export function Stepper({ value, onChange, label, max = 12 }: { value: number; o
   return (
     <View style={s.stepper} role="group" aria-label={label}>
       <Pressable style={s.stepBtn} onPress={() => onChange(Math.max(0, value - 1))} role="button" aria-label={`Fewer: ${label}`} disabled={value <= 0}>
-        <Text style={[s.stepSign, value <= 0 && { color: C.border }]}>−</Text>
+        <Icon name="minus" size={16} color={value <= 0 ? C.border : C.ink} />
       </Pressable>
       <Text style={s.stepVal} aria-live="polite">{value}</Text>
       <Pressable style={s.stepBtn} onPress={() => onChange(Math.min(max, value + 1))} role="button" aria-label={`More: ${label}`} disabled={value >= max}>
-        <Text style={[s.stepSign, value >= max && { color: C.border }]}>+</Text>
+        <Icon name="plus" size={16} color={value >= max ? C.border : C.ink} />
       </Pressable>
     </View>
   );
@@ -200,7 +202,7 @@ export function Btn({ label, onPress, kind = 'primary', href, style, small }: { 
   const { C } = useTheme();
   const s = useUi();
   const box = [s.btn, small && s.btnSm, kind === 'primary' && s.btnPrimary, kind === 'outline' && s.btnOutline, kind === 'ghost' && s.btnGhost, kind === 'link' && s.btnLink, style];
-  const text = [s.btnText, small && { fontSize: 17 }, kind === 'primary' && { color: C.onGold }, kind === 'outline' && { color: C.steel }, kind === 'ghost' && { color: C.white }, kind === 'link' && [s.linkText, { fontSize: 17 }]];
+  const text = [s.btnText, small && { fontSize: 15 }, kind === 'primary' && { color: C.onGold }, kind === 'outline' && { color: C.ink }, kind === 'ghost' && { color: C.white }, kind === 'link' && [s.linkText, { fontSize: 17 }]];
   if (href) {
     return (
       <Link href={href as Href} asChild>
@@ -257,46 +259,46 @@ export const useUi = () => useStyles(makeUi);
 
 const makeUi = (C: Palette) => StyleSheet.create({
   wrap: { width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 20 },
-  // Hero: navy, compact, so the page's real work starts above the fold. A brass rule closes it.
-  hero: { backgroundColor: C.navy, paddingTop: 26, paddingBottom: 28, borderBottomWidth: 4, borderBottomColor: C.gold },
-  eyebrow: { fontFamily: F.bodySemi, fontSize: 15, color: C.gold, marginBottom: 4 },
-  heroTitle: { fontFamily: F.head, fontSize: 46, lineHeight: 48, color: C.white, marginBottom: 8, maxWidth: 820 },
-  heroLead: { fontFamily: F.body, fontSize: 19, lineHeight: 28, color: C.nightText2, maxWidth: 620 },
+  // Hero: on the page itself, left-aligned, so the tool below starts above the fold. No band, no rule.
+  hero: { paddingTop: 40, paddingBottom: 8 },
+  eyebrow: { fontFamily: F.mono, fontSize: 15, color: C.muted2, marginBottom: 10 },
+  heroTitle: { fontFamily: F.head, fontSize: 44, lineHeight: 48, letterSpacing: -1.4, color: C.ink, marginBottom: 12, maxWidth: 860 },
+  heroLead: { fontFamily: F.body, fontSize: 19, lineHeight: 29, color: C.muted, maxWidth: 640 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 7, paddingHorizontal: 12, borderRadius: R_SM, backgroundColor: C.nightCard },
-  badgeCheck: { fontFamily: F.bodyBold, fontSize: 16, lineHeight: 18, color: C.gold },
-  badgeText: { fontFamily: F.bodySemi, fontSize: 16, color: C.white },
-  heroNote: { fontFamily: F.body, fontSize: 15, color: C.nightMuted, marginTop: 12 },
-  panel: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: R_SM, padding: 22 },
-  panelH: { fontFamily: F.head, fontSize: 26, lineHeight: 28, color: C.ink, flexShrink: 1 },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingVertical: 7, paddingHorizontal: 13, borderRadius: PILL, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
+  badgeText: { fontFamily: F.mono, fontSize: 15, color: C.ink },
+  heroNote: { fontFamily: F.body, fontSize: 15, color: C.muted2, marginTop: 12 },
+  panel: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: R_SM, padding: 24 },
+  panelH: { fontFamily: F.head, fontSize: 21, lineHeight: 26, letterSpacing: -0.4, color: C.ink, flexShrink: 1 },
   body: { fontFamily: F.body, fontSize: 17, lineHeight: 26, color: C.muted },
-  stepHead: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginBottom: 4 },
-  stepTag: { fontFamily: F.head, fontSize: 26, lineHeight: 28, color: C.scheme === 'dark' ? C.gold : C.goldInk, fontVariant: ['tabular-nums'] },
+  stepHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
+  // Step number in a small ink disc: the calculator really is a two-step sequence.
+  stepTag: { width: 26, height: 26, lineHeight: 26, borderRadius: 13, overflow: 'hidden', textAlign: 'center', backgroundColor: C.ink, color: C.scheme === 'dark' ? C.bg : C.white, fontFamily: F.head, fontSize: 13, fontVariant: ['tabular-nums'] },
   night: { backgroundColor: C.navy, borderRadius: R, padding: 24 },
-  track: { height: 10, borderRadius: 2, backgroundColor: C.nightTrack, overflow: 'hidden' },
-  trackFill: { height: '100%', backgroundColor: C.gold },
-  // Keypad: square-shouldered keys, the number set large in the condensed face.
-  pad: { minHeight: 58, borderRadius: R_SM, borderWidth: 1, borderColor: C.border, borderBottomWidth: 3, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: 8 },
-  padSm: { minHeight: 46, borderBottomWidth: 2 },
-  padHover: { backgroundColor: C.row, borderColor: C.steel },
-  padOn: { backgroundColor: C.sel, borderColor: C.sel, borderBottomColor: C.gold },
-  padText: { fontFamily: F.head, fontSize: 26, color: C.ink, fontVariant: ['tabular-nums'] },
-  seg: { flexDirection: 'row', borderWidth: 1, borderColor: C.border, borderRadius: R_SM, overflow: 'hidden', backgroundColor: C.surface },
-  segBtn: { minWidth: 56, minHeight: 44, paddingVertical: 10, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
+  track: { height: 8, borderRadius: PILL, backgroundColor: C.nightTrack, overflow: 'hidden' },
+  trackFill: { height: '100%', borderRadius: PILL, backgroundColor: C.gold },
+  // Keypad: flat keys, the number set in the expanded face. Selected keys fill with ink.
+  pad: { minHeight: 60, borderRadius: R_KEY, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center', paddingVertical: 8 },
+  padSm: { minHeight: 46 },
+  padHover: { backgroundColor: C.row, borderColor: C.ink },
+  padOn: { backgroundColor: C.sel, borderColor: C.sel },
+  padText: { fontFamily: F.headSemi, fontSize: 19, letterSpacing: -0.3, color: C.ink, fontVariant: ['tabular-nums'] },
+  seg: { flexDirection: 'row', borderWidth: 1, borderColor: C.border, borderRadius: PILL, overflow: 'hidden', backgroundColor: C.surface, padding: 3, gap: 2 },
+  segBtn: { minWidth: 54, minHeight: 38, paddingVertical: 8, paddingHorizontal: 14, borderRadius: PILL, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: C.sel },
-  segText: { fontFamily: F.bodySemi, fontSize: 16, color: C.text },
-  stepper: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: C.border, borderRadius: R_SM, backgroundColor: C.surface },
-  stepBtn: { width: 46, height: 46, alignItems: 'center', justifyContent: 'center' },
-  stepSign: { fontFamily: F.bodyBold, fontSize: 22, color: C.steel },
-  stepVal: { minWidth: 32, textAlign: 'center', fontFamily: F.head, fontSize: 22, color: C.ink, fontVariant: ['tabular-nums'] },
-  btn: { borderRadius: R_SM, paddingVertical: 13, paddingHorizontal: 18, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  btnSm: { paddingVertical: 8, paddingHorizontal: 14, minHeight: 40 },
+  segText: { fontFamily: F.bodySemi, fontSize: 15, color: C.text },
+  stepper: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: C.border, borderRadius: PILL, backgroundColor: C.surface },
+  stepBtn: { width: 46, height: 44, alignItems: 'center', justifyContent: 'center' },
+  stepSign: { fontFamily: F.bodySemi, fontSize: 22, color: C.ink },
+  stepVal: { minWidth: 28, textAlign: 'center', fontFamily: F.headSemi, fontSize: 18, color: C.ink, fontVariant: ['tabular-nums'] },
+  btn: { borderRadius: PILL, paddingVertical: 13, paddingHorizontal: 22, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  btnSm: { paddingVertical: 8, paddingHorizontal: 16, minHeight: 40 },
   btnPrimary: { backgroundColor: C.gold },
-  btnOutline: { borderWidth: 1.5, borderColor: C.steel, backgroundColor: C.surface },
+  btnOutline: { borderWidth: 1.5, borderColor: C.ink, backgroundColor: 'transparent' },
   btnGhost: { borderWidth: 1, borderColor: C.nightLine },
   btnLink: { paddingHorizontal: 2, paddingVertical: 6, minHeight: 0 },
-  btnText: { fontFamily: F.head, fontSize: 19 },
+  btnText: { fontFamily: F.bodySemi, fontSize: 16 },
   linkText: { color: C.steel, textDecorationLine: 'underline', fontFamily: F.bodySemi },
   fine: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted2, marginTop: 12 },
-  monoLabel: { fontFamily: F.bodySemi, fontSize: 14, color: C.muted2 },
+  monoLabel: { fontFamily: F.mono, fontSize: 14, color: C.muted2 },
 });

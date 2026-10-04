@@ -21,14 +21,12 @@ for (const dir of ['learn', 'conditions'])
 // Static hosts serve 404.html for unknown addresses.
 if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found.html'), join(dist, '404.html'));
 
-// Page speed: Expo preloads all 6 font files on every page, which delays the first paint.
-// Keep the preload only for the headline and body fonts, and let text show at once while fonts load.
-const KEEP_PRELOAD = /BarlowCondensed_700Bold|Barlow_400Regular/;
+// Page speed: fonts are self-hosted woff2 declared in +html.tsx. Drop any font preloads Expo adds on its own.
 const htmlFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? htmlFiles(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
 for (const f of htmlFiles(dist)) {
   const html = readFileSync(f, 'utf8')
-    .replace(/<link rel="preload" href="([^"]+\.ttf)" as="font" crossorigin="" \/>/g, (tag, href) => (KEEP_PRELOAD.test(href) ? tag : ''))
+    .replace(/<link rel="preload" href="[^"]+\.ttf" as="font" crossorigin="" \/>/g, '')
     .replace(/font-display:auto/g, 'font-display:swap');
   writeFileSync(f, html);
 }
@@ -54,6 +52,8 @@ writeFileSync(join(dist, '_headers'), `/*
 /_expo/static/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 `);
 

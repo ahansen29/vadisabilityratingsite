@@ -141,16 +141,16 @@ export default function BackPay() {
 }
 
 const makeStyles = (C: Palette) => StyleSheet.create({
-  step: { flexDirection: 'row', gap: 14, backgroundColor: C.row, borderRadius: 10, padding: 14, marginBottom: 12 },
+  step: { flexDirection: 'row', gap: 14, backgroundColor: C.row, borderRadius: 12, padding: 14, marginBottom: 12 },
   num: { width: 28, height: 28, borderRadius: 14, marginTop: 4, overflow: 'hidden', textAlign: 'center', lineHeight: 28, fontFamily: F.monoSemi, fontSize: 14, color: C.white, backgroundColor: C.sel },
   hint: { fontFamily: F.body, fontSize: 13, color: C.muted2, marginTop: 6 },
   label: { fontFamily: F.bodySemi, fontSize: 14, color: C.muted, marginBottom: 6, marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { minWidth: 52, alignItems: 'center', paddingVertical: 7, paddingHorizontal: 8, borderRadius: 8, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  chip: { minWidth: 52, alignItems: 'center', paddingVertical: 7, paddingHorizontal: 8, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   chipOn: { backgroundColor: C.sel, borderColor: C.sel },
-  chipText: { fontFamily: F.headBold, fontSize: 15, color: C.ink },
+  chipText: { fontFamily: F.headBold, fontSize: 13, color: C.ink },
   res: { backgroundColor: C.navy, borderRadius: R, padding: 24 },
-  total: { fontFamily: F.head, fontSize: 48, color: C.gold, marginTop: 6 },
+  total: { fontFamily: F.head, fontSize: 37, letterSpacing: -1.2, color: C.gold, marginTop: 6 },
   sub: { fontFamily: F.mono, fontSize: 14, color: C.nightText, marginBottom: 12 },
   line: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: C.nightLine },
   lineL: { fontFamily: F.body, fontSize: 14, color: C.nightText2 },

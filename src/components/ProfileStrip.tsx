@@ -28,7 +28,7 @@ export function ProfileStrip({ summary }: { summary: Summary | null }) {
 const makeStyles = (C: Palette) => StyleSheet.create({
   box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, paddingVertical: 14, paddingHorizontal: 18 },
   main: { flexDirection: 'row', alignItems: 'center', gap: 16, flexShrink: 1 },
-  rating: { fontFamily: F.head, fontSize: 34, color: C.ink },
+  rating: { fontFamily: F.head, fontSize: 28, letterSpacing: -0.4, color: C.ink },
   pay: { fontFamily: F.monoSemi, fontSize: 17, color: C.text },
   fam: { fontFamily: F.body, fontSize: 14, color: C.muted2 },
 });

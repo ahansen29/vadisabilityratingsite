@@ -7,6 +7,7 @@ import { money } from '@/lib/format';
 import { WIDE, F, R, type Palette } from '@/lib/theme';
 import { useViewportWidth } from '@/lib/device';
 import { useStyles, useTheme } from '@/lib/themeContext';
+import { Icon } from './Icon';
 import { engine, useInputs } from '@/lib/site';
 import { useShell } from './Shell';
 import { Btn, PanelTitle, TextLink } from './ui';
@@ -156,9 +157,10 @@ export function RatingChecker({ list, criteria, cfr, cfrHref }: Props) {
 
 function Check({ text, on, onPress }: { text: string; on: boolean; onPress: () => void }) {
   const st = useStyles(makeStyles);
+  const { C } = useTheme();
   return (
     <Pressable onPress={onPress} role="checkbox" aria-checked={on} style={({ pressed }) => [st.check, on && st.checkOn, pressed && { opacity: 0.8 }]}>
-      <View style={[st.box, on && st.boxOn]}>{on ? <Text style={st.tick}>✓</Text> : null}</View>
+      <View style={[st.box, on && st.boxOn]}>{on ? <Icon name="check" size={15} color={C.scheme === 'dark' ? C.bg : C.white} /> : null}</View>
       <Text style={st.checkText}>{text}</Text>
     </Pressable>
   );
@@ -167,30 +169,30 @@ function Check({ text, on, onPress }: { text: string; on: boolean; onPress: () =
 const makeStyles = (C: Palette) => StyleSheet.create({
   panel: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: R, padding: 22 },
   honest: { fontFamily: F.bodySemi, fontSize: 14, lineHeight: 20, color: C.muted2, marginBottom: 6 },
-  group: { borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14, marginTop: 14, gap: 8, borderRadius: 10 },
+  group: { borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14, marginTop: 14, gap: 8, borderRadius: 12 },
   groupMet: { backgroundColor: C.goldSoft, borderTopColor: 'transparent', paddingHorizontal: 12, paddingBottom: 12 },
   groupHead: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   aboutH: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
-  level: { fontFamily: F.head, fontSize: 20, color: C.white, backgroundColor: C.sel, borderRadius: 8, paddingVertical: 3, paddingHorizontal: 10, overflow: 'hidden' },
+  level: { fontFamily: F.head, fontSize: 18, color: C.white, backgroundColor: C.sel, borderRadius: 999, paddingVertical: 3, paddingHorizontal: 10, overflow: 'hidden' },
   levelMet: { backgroundColor: C.gold, color: C.onGold },
   pay: { fontFamily: F.mono, fontSize: 14, color: C.muted },
   matchTag: { fontFamily: F.monoSemi, fontSize: 11, color: C.goldInk },
   req: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted },
-  check: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, minHeight: 48 },
+  check: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, minHeight: 48 },
   checkOn: { borderColor: C.steel, backgroundColor: C.row },
   box: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.steel, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   boxOn: { backgroundColor: C.steel },
   tick: { color: C.white, fontFamily: F.bodyBold, fontSize: 15, lineHeight: 18 },
   checkText: { flex: 1, fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.text },
   crisis: { backgroundColor: C.red, borderRadius: R, padding: 18, gap: 6 },
-  crisisH: { fontFamily: F.headBold, fontSize: 18, color: C.white },
+  crisisH: { fontFamily: F.headBold, fontSize: 16, color: C.white },
   crisisT: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.white },
   res: { backgroundColor: C.navy, borderRadius: R, padding: 22 },
   resLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.nightMuted },
-  big: { fontFamily: F.head, fontSize: 64, lineHeight: 70, color: C.gold },
+  big: { fontFamily: F.head, fontSize: 50, letterSpacing: -1.2, lineHeight: 55, color: C.gold },
   resText: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.nightText2, marginTop: 4 },
-  next: { backgroundColor: C.nightCard, borderRadius: 10, padding: 16, marginTop: 16, gap: 6 },
-  nextH: { fontFamily: F.headBold, fontSize: 17, color: C.white },
+  next: { backgroundColor: C.nightCard, borderRadius: 12, padding: 16, marginTop: 16, gap: 6 },
+  nextH: { fontFamily: F.headBold, fontSize: 15, color: C.white },
   nextItem: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.nightText },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 16 },
   fine: { fontFamily: F.body, fontSize: 13, lineHeight: 19, color: C.nightMuted, marginTop: 14 },

@@ -37,7 +37,7 @@ export function Faq({ title = 'Common questions', items, band }: { title?: strin
 
 const makeStyles = (C: Palette) => StyleSheet.create({
   band: { backgroundColor: C.band },
-  h2: { fontFamily: F.head, fontSize: 32, lineHeight: 34, color: C.ink, marginBottom: 8 },
+  h2: { fontFamily: F.head, fontSize: 26, letterSpacing: -0.4, lineHeight: 31, color: C.ink, marginBottom: 8 },
   list: { maxWidth: 760 },
   item: { borderTopWidth: 1, borderTopColor: C.border, paddingVertical: 18, gap: 6 },
   q: { fontFamily: F.bodyBold, fontSize: 18, lineHeight: 25, color: C.ink },
