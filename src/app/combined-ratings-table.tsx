@@ -1,11 +1,12 @@
 // Combined ratings table: 38 CFR 4.25 Table I as a grid, with the cells for the visitor's own ratings highlighted.
-import { useMemo } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useRef } from 'react';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useShell } from '@/components/Shell';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
 import { Fine, Hero, PageHead, Panel, TextLink, Wrap } from '@/components/ui';
 import { TABLE_COLS, TABLE_ROWS, tableCell, tablePath } from '@/engine/engine';
 import { engine, useInputs } from '@/lib/site';
-import { F, shade, type Palette } from '@/lib/theme';
+import { F, R_SM, shade, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
 const FAQ: FaqItem[] = [
@@ -20,6 +21,8 @@ export default function CombinedRatingsTable() {
   const { C } = useTheme();
   const st = useStyles(makeStyles);
   const { ratings, family } = useInputs();
+  const { headerH } = useShell();
+  const headScroll = useRef<ScrollView>(null);
   const mine = useMemo(() => {
     if (ratings.length < 2) return null;
     const res = engine.calculate(ratings, family);
@@ -65,39 +68,47 @@ export default function CombinedRatingsTable() {
           <Fine>Enter two or more ratings in the <TextLink href="/">calculator</TextLink> and the cells VA would use for you are highlighted here.</Fine>
         )}
 
-        <Panel style={{ padding: 0, overflow: 'hidden' }}>
-          <View role="table" aria-label="VA combined ratings table, 38 CFR 4.25 Table I" style={{ flexDirection: 'row' }}>
-            <View>
-              <Text style={[st.th, st.rhCol]} role="columnheader">So far</Text>
-              {TABLE_ROWS.map((r) => (
-                <Text key={r} style={[st.rh, r % 2 === 0 && st.zebra]} role="rowheader">{r}</Text>
-              ))}
-            </View>
-            <ScrollView horizontal style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
-              <View style={{ flexGrow: 1 }}>
-                <View style={st.tr} role="row">
+        {/* The top row is its own strip, pinned under the site header while the table scrolls past (web).
+            On narrow screens both strips scroll sideways together. No overflow:hidden on the panel: it would stop the pin. */}
+        <Panel style={{ padding: 0 }}>
+          <View role="table" aria-label="VA combined ratings table, 38 CFR 4.25 Table I">
+            <View style={[st.headRow, Platform.OS === 'web' && ({ position: 'sticky', top: headerH, zIndex: 2 } as object)]} role="row">
+              <Text style={st.corner} role="columnheader">So far</Text>
+              <ScrollView ref={headScroll} horizontal scrollEnabled={false} showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
+                <View style={[st.tr, { flexGrow: 1 }]}>
                   {TABLE_COLS.map((c) => <Text key={c} style={st.th} role="columnheader">+{c}%</Text>)}
                 </View>
+              </ScrollView>
+            </View>
+            <View style={st.body}>
+              <View>
                 {TABLE_ROWS.map((r) => (
-                  <View key={r} style={st.tr} role="row">
-                    {TABLE_COLS.map((c) => {
-                      const v = tableCell(r, c);
-                      const n = used.get(`${r}-${c}`);
-                      return (
-                        <Text
-                          key={c}
-                          role="cell"
-                          aria-label={`${r} combined with ${c} is ${v}${n ? `, your step ${n}` : ''}`}
-                          style={[st.td, { backgroundColor: shade(C, (v - 27) / (99 - 27)) }, n ? st.hit : null]}
-                        >
-                          {n ? <Text style={st.step}>{n} </Text> : null}{v}
-                        </Text>
-                      );
-                    })}
-                  </View>
+                  <Text key={r} style={[st.rh, r % 2 === 0 && st.zebra]} role="rowheader">{r}</Text>
                 ))}
               </View>
-            </ScrollView>
+              <ScrollView horizontal style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} scrollEventThrottle={16} onScroll={(e) => headScroll.current?.scrollTo({ x: e.nativeEvent.contentOffset.x, animated: false })}>
+                <View style={{ flexGrow: 1 }}>
+                  {TABLE_ROWS.map((r) => (
+                    <View key={r} style={st.tr} role="row">
+                      {TABLE_COLS.map((c) => {
+                        const v = tableCell(r, c);
+                        const n = used.get(`${r}-${c}`);
+                        return (
+                          <Text
+                            key={c}
+                            role="cell"
+                            aria-label={`${r} combined with ${c} is ${v}${n ? `, your step ${n}` : ''}`}
+                            style={[st.td, { backgroundColor: shade(C, (v - 27) / (99 - 27)) }, n ? st.hit : null]}
+                          >
+                            {n ? <Text style={st.step}>{n} </Text> : null}{v}
+                          </Text>
+                        );
+                      })}
+                    </View>
+                  ))}
+                </View>
+              </ScrollView>
+            </View>
           </View>
         </Panel>
         <Fine>
@@ -118,8 +129,11 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   you: { backgroundColor: C.band, padding: 14, borderRadius: 12 },
   youText: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.text },
   tr: { flexDirection: 'row' },
-  th: { flex: 1, minWidth: CELL, height: ROW_H + 6, lineHeight: ROW_H + 6, textAlign: 'center', fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.border },
-  rhCol: { width: 72 },
+  // Rounded like the panel: the panel itself can't clip (overflow:hidden would stop the header pinning).
+  headRow: { flexDirection: 'row', backgroundColor: C.surface, borderTopLeftRadius: R_SM, borderTopRightRadius: R_SM, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: C.border },
+  corner: { width: 72, height: ROW_H + 6, lineHeight: ROW_H + 6, textAlign: 'center', fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, borderRightWidth: 1, borderRightColor: C.border },
+  body: { flexDirection: 'row', borderBottomLeftRadius: R_SM, borderBottomRightRadius: R_SM, overflow: 'hidden' },
+  th: { flex: 1, minWidth: CELL, height: ROW_H + 6, lineHeight: ROW_H + 6, textAlign: 'center', fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, backgroundColor: C.surface },
   rh: { width: 72, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.headBold, fontSize: 13, color: C.ink, backgroundColor: C.surface, borderRightWidth: 1, borderRightColor: C.border },
   zebra: { backgroundColor: C.band },
   td: { flex: 1, minWidth: CELL, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.mono, fontSize: 15, color: C.text, borderBottomWidth: 1, borderBottomColor: C.surface },

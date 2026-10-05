@@ -16,7 +16,7 @@ execSync('npx expo export --platform web --clear', { cwd: root, stdio: 'inherit'
 // Expo's route index and the unrendered dynamic-route template aren't real pages.
 for (const f of ['_sitemap.html', 'learn/[slug].html', 'conditions/[slug].html']) rmSync(join(dist, f), { force: true });
 // Serve /learn itself rather than redirecting to /learn/ (the address in links, canonical and sitemap).
-for (const dir of ['learn', 'conditions'])
+for (const dir of ['learn', 'conditions', 'extras'])
   if (existsSync(join(dist, dir, 'index.html'))) renameSync(join(dist, dir, 'index.html'), join(dist, `${dir}.html`));
 // Static hosts serve 404.html for unknown addresses.
 if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found.html'), join(dist, '404.html'));
@@ -33,7 +33,7 @@ for (const f of htmlFiles(dist)) {
 
 // sitemap.xml: every indexable page. Rates change each December, so lastmod follows rates.json.
 const { lastUpdated } = data('rates.json');
-const pages = ['/', '/increase-rating', '/conditions', '/secondary-conditions', '/back-pay', '/abroad', '/pay-rates', '/combined-ratings-table', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
+const pages = ['/', '/increase-rating', '/conditions', '/secondary-conditions', '/back-pay', '/abroad', '/pay-rates', '/combined-ratings-table', '/learn', '/extras', '/extras/savings', '/extras/fire', '/about', '/privacy', '/disclaimer', '/contact',
   ...data('content.json').guides.map((g) => `/learn/${g.slug}`),
   ...readdirSync(join(dist, 'conditions')).filter((f) => f.endsWith('.html')).map((f) => `/conditions/${f.slice(0, -5)}`)];
 const missing = pages.filter((p) => !existsSync(join(dist, p === '/' ? 'index.html' : `${p.slice(1)}.html`)) && !existsSync(join(dist, p.slice(1), 'index.html')));

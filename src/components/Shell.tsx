@@ -19,6 +19,7 @@ const NAV: [string, string][] = [
   ['/abroad', 'Abroad'],
   ['/pay-rates', 'Pay chart'],
   ['/learn', 'Learn'],
+  ['/extras', 'Extras'],
   ['/about', 'About'],
 ];
 const MORE: [string, string][] = [
@@ -40,8 +41,9 @@ const isActive = (path: string, href: string) => (href === '/' ? path === '/' : 
 type ShellCtx = {
   scrollToView: (ref: RefObject<View | null>) => void;
   setBottomBar: (node: ReactNode | null) => void;
+  headerH: number; // height of the pinned site header, so a screen can pin its own things just below it
 };
-const ShellContext = createContext<ShellCtx>({ scrollToView: () => {}, setBottomBar: () => {} });
+const ShellContext = createContext<ShellCtx>({ scrollToView: () => {}, setBottomBar: () => {}, headerH: 0 });
 export const useShell = () => useContext(ShellContext);
 
 // Respect the device's "reduce motion" setting.
@@ -77,7 +79,7 @@ export function Shell({ children, year, lastUpdatedLabel }: { children: ReactNod
     if (!ref.current || !content.current) return;
     ref.current.measureLayout(content.current, (_x, y) => scroll.current?.scrollTo({ y: Math.max(0, y - headerH - 10), animated: true }));
   }, [headerH]);
-  const ctx = useMemo(() => ({ scrollToView, setBottomBar: setBar }), [scrollToView]);
+  const ctx = useMemo(() => ({ scrollToView, setBottomBar: setBar, headerH }), [scrollToView, headerH]);
 
   // Page change: start at the top, and ease the new page in.
   const [enter] = useState(() => new Animated.Value(1));
