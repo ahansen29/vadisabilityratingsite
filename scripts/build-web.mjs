@@ -11,10 +11,18 @@ const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
 const data = (f) => JSON.parse(readFileSync(join(root, 'src/data', f), 'utf8'));
 
-execSync('npx expo export --platform web --clear', { cwd: root, stdio: 'inherit', env: { ...process.env, CI: '1' } });
+// Extras is test-site only: Cloudflare Pages sets CF_PAGES_BRANCH, and only non-main branches (the test site) get it.
+// Local builds match production unless run with EXPO_PUBLIC_EXTRAS=1.
+const branch = process.env.CF_PAGES_BRANCH;
+const extras = branch ? branch !== 'main' : process.env.EXPO_PUBLIC_EXTRAS === '1';
+console.log(`Extras pages: ${extras ? 'on (PIN-gated)' : 'off'}${branch ? ` (branch ${branch})` : ''}`);
+
+execSync('npx expo export --platform web --clear', { cwd: root, stdio: 'inherit', env: { ...process.env, CI: '1', EXPO_PUBLIC_EXTRAS: extras ? '1' : '0' } });
 
 // Expo's route index and the unrendered dynamic-route template aren't real pages.
 for (const f of ['_sitemap.html', 'learn/[slug].html', 'conditions/[slug].html']) rmSync(join(dist, f), { force: true });
+// Without Extras, drop its pages so the host serves 404.html there.
+if (!extras) rmSync(join(dist, 'extras'), { recursive: true, force: true });
 // Serve /learn itself rather than redirecting to /learn/ (the address in links, canonical and sitemap).
 for (const dir of ['learn', 'conditions', 'extras'])
   if (existsSync(join(dist, dir, 'index.html'))) renameSync(join(dist, dir, 'index.html'), join(dist, `${dir}.html`));
@@ -33,7 +41,8 @@ for (const f of htmlFiles(dist)) {
 
 // sitemap.xml: every indexable page. Rates change each December, so lastmod follows rates.json.
 const { lastUpdated } = data('rates.json');
-const pages = ['/', '/increase-rating', '/conditions', '/secondary-conditions', '/back-pay', '/abroad', '/pay-rates', '/combined-ratings-table', '/learn', '/extras', '/extras/savings', '/extras/fire', '/about', '/privacy', '/disclaimer', '/contact',
+// Extras stays out even on the test site: it's behind a PIN.
+const pages = ['/', '/increase-rating', '/conditions', '/secondary-conditions', '/back-pay', '/abroad', '/pay-rates', '/combined-ratings-table', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
   ...data('content.json').guides.map((g) => `/learn/${g.slug}`),
   ...readdirSync(join(dist, 'conditions')).filter((f) => f.endsWith('.html')).map((f) => `/conditions/${f.slice(0, -5)}`)];
 const missing = pages.filter((p) => !existsSync(join(dist, p === '/' ? 'index.html' : `${p.slice(1)}.html`)) && !existsSync(join(dist, p.slice(1), 'index.html')));

@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { AccessibilityInfo, Animated, BackHandler, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useViewportWidth } from '@/lib/device';
+import { SHOW_EXTRAS } from '@/lib/flags';
 import { F, PILL, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
 import { Icon } from './Icon';
@@ -19,7 +20,7 @@ const NAV: [string, string][] = [
   ['/abroad', 'Abroad'],
   ['/pay-rates', 'Pay chart'],
   ['/learn', 'Learn'],
-  ['/extras', 'Extras'],
+  ...(SHOW_EXTRAS ? [['/extras', 'Extras'] as [string, string]] : []),
   ['/about', 'About'],
 ];
 const MORE: [string, string][] = [
