@@ -1,5 +1,5 @@
 // The logo concepts for the test-site Logo page: six brandmark ideas, then the two V favorites. They sit on the page with no tile behind them.
-// The live mark (Mark.tsx) is still concept A on the ink tile.
+// A2 is the official mark (Mark.tsx), shown with no tile.
 import Svg, { Path } from 'react-native-svg';
 
 // A fill of BG is a cut-out, painted in the page background (the dog tag's side notch).
@@ -60,7 +60,7 @@ export const CONCEPTS: Concept[] = [
     key: 'A2',
     name: 'Stars & Stripes V',
     idea: 'One arm is the blue star field, the other is red and white stripes: the whole flag in a V.',
-    note: 'The most clearly American of the set, and still a clean V at 16px.',
+    note: 'Official mark. Now live in the test-site header, favicon and app icons, with no tile behind it.',
     paths: [['M2.50 4.50 L13.70 4.50 L20.00 16.50 L20.00 35.50Z', '#2C5299'], ['M35.26 4.50 L33.02 4.50 L20.00 27.56 L20.00 31.53ZM30.78 4.50 L28.54 4.50 L20.00 19.63 L20.00 23.60Z', '#FBFCFD'], ['M37.50 4.50 L37.50 4.50 L35.26 4.50 L20.00 31.53 L20.00 35.50ZM33.02 4.50 L30.78 4.50 L20.00 23.60 L20.00 27.56ZM28.54 4.50 L26.30 4.50 L26.30 4.50 L26.30 4.50 L20.00 16.50 L20.00 19.63Z', '#B22234'], ['M10.90 6.50 L11.64 8.78 L14.04 8.78 L12.10 10.19 L12.84 12.47 L10.90 11.06 L8.96 12.47 L9.70 10.19 L7.76 8.78 L10.16 8.78ZM15.40 18.20 L16.07 20.27 L18.25 20.27 L16.49 21.55 L17.16 23.63 L15.40 22.35 L13.64 23.63 L14.31 21.55 L12.55 20.27 L14.73 20.27Z', '#FBFCFD']],
   },
 ];

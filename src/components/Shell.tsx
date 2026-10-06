@@ -136,7 +136,7 @@ function Logo({ small }: { small?: boolean }) {
   return (
     <Link href="/" asChild>
       <Pressable style={st.logo} role="link" aria-label="VA Disability Rating Tools home">
-        <Mark size={small ? 30 : 34} edge={C.scheme === 'dark' ? C.border : undefined} />
+        <Mark size={small ? 30 : 34} />
         <Text style={[st.logoText, small && { fontSize: 16 }]} numberOfLines={1}>VA Disability Rating Tools</Text>
       </Pressable>
     </Link>
@@ -291,7 +291,7 @@ function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdated
     <View style={[st.footer, { paddingBottom: 36 + bottom }]}>
       <Wrap>
         <View style={st.footBrand}>
-          <Mark size={28} edge={C.scheme === 'dark' ? C.border : undefined} />
+          <Mark size={28} />
           <Text style={st.footName}>VA Disability Rating Tools</Text>
         </View>
         <View style={st.footNav} role="navigation" aria-label="Footer">
