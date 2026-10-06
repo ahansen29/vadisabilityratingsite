@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 
 // A fill of BG is a cut-out, painted in the page background (the dog tag's side notch).
 export const BG = 'BG';
-type Concept = { key: string; name: string; idea: string; note: string; paths: [string, string][] };
+export type Concept = { key: string; name: string; idea: string; note: string; paths: [string, string][] };
 
 export const CONCEPTS: Concept[] = [
   {
