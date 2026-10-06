@@ -4,7 +4,9 @@ import { CONCEPTS, ConceptMark, type Concept } from '@/components/LogoConcepts';
 import { FIFTY } from '@/components/LogoFifty';
 import { MOUNTAIN } from '@/components/LogoMountain';
 import { TRUST } from '@/components/LogoTrust';
-import { Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
+import { setMarkPreview, useMarkPreview } from '@/components/Mark';
+import { MARK_PREVIEWS } from '@/components/markPreviews';
+import { Btn, Fine, Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
 import { SHOW_EXTRAS } from '@/lib/flags';
 import { F } from '@/lib/theme';
 import { useTheme } from '@/lib/themeContext';
@@ -12,6 +14,7 @@ import NotFound from './+not-found';
 
 export default function Logo() {
   const { C } = useTheme();
+  const preview = useMarkPreview();
   if (!SHOW_EXTRAS) return <NotFound />;
   const bigPanels = (list: Concept[], title: string, sub: string) => (
     <View style={{ backgroundColor: C.band, paddingVertical: 32 }}>
@@ -65,6 +68,19 @@ export default function Logo() {
     <View>
       <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
       <Hero eyebrow="Test site only" title="Logo concepts" lead="Newest first: the simplified mountain, 50 calmer trust-first ideas (T1–T50), earlier rounds, then the first 50 quick ideas. Each mark is shown at real browser-tab sizes." />
+      <View style={{ paddingTop: 28 }}>
+        <Wrap>
+          <Panel>
+            <PanelTitle sub="Swap the header and footer mark to see a check option in place. A2 stays the official mark; this only changes your own browser on the test site.">Try a mark in the header</PanelTitle>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }} aria-label="Header mark">
+              {([['', 'A2 · official'], ...Object.entries(MARK_PREVIEWS).map(([k, v]) => [k, v.label])] as [string, string][]).map(([k, label]) => (
+                <Btn key={k || 'a2'} label={label} small kind={(preview ?? '') === k ? 'primary' : 'outline'} onPress={() => setMarkPreview(k || null)} />
+              ))}
+            </View>
+            <Fine style={{ marginTop: 10 }}>The browser-tab icon stays A2. Pick A2 to switch back.</Fine>
+          </Panel>
+        </Wrap>
+      </View>
       {bigPanels(MOUNTAIN, 'Mountain, simplified', 'Your pick from the 50 (#25 Summit Flag), stripped back: no snowcap, steeper 60° slopes, a bigger flag that survives at 16px.')}
       {smallGrid(TRUST, '50 trustworthy ideas (newest)', 'A calmer round in the site palette: steel blue and navy, gold and green only as small accents. The T numbers make it easy to pick favorites.')}
       {bigPanels(CONCEPTS, 'Earlier rounds', 'Six brandmark ideas (1–6), then the two folded-flag V favorites (A and A2).')}
