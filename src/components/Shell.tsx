@@ -24,7 +24,7 @@ const NAV: [string, string][] = [
   // Next year's rates, until rates.json rolls over and the pay chart shows them.
   ...(upcoming.year > meta.year ? [[`/${upcoming.year}-va-disability-rates`, `${upcoming.year} rates`] as [string, string]] : []),
   ['/learn', 'Learn'],
-  ...(SHOW_EXTRAS ? [['/extras', 'Extras'] as [string, string]] : []),
+  ...(SHOW_EXTRAS ? [['/extras', 'Extras'], ['/logo', 'Logo']] as [string, string][] : []),
   ['/about', 'About'],
 ];
 const MORE: [string, string][] = [
