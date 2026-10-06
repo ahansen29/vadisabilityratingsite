@@ -42,7 +42,7 @@ for (const f of htmlFiles(dist)) {
 // sitemap.xml: every indexable page. Rates change each December, so lastmod follows rates.json.
 const { lastUpdated } = data('rates.json');
 // Extras stays out even on the test site: it's behind a PIN.
-const pages = ['/', '/increase-rating', '/conditions', '/secondary-conditions', '/back-pay', '/abroad', '/pay-rates', '/combined-ratings-table', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
+const pages = ['/', '/increase-rating', '/conditions', '/secondary-conditions', '/back-pay', '/abroad', '/pay-rates', `/${data('upcoming-rates.json').year}-va-disability-rates`, '/combined-ratings-table', '/learn', '/about', '/privacy', '/disclaimer', '/contact',
   ...data('content.json').guides.map((g) => `/learn/${g.slug}`),
   ...readdirSync(join(dist, 'conditions')).filter((f) => f.endsWith('.html')).map((f) => `/conditions/${f.slice(0, -5)}`)];
 const missing = pages.filter((p) => !existsSync(join(dist, p === '/' ? 'index.html' : `${p.slice(1)}.html`)) && !existsSync(join(dist, p.slice(1), 'index.html')));

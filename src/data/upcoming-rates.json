@@ -1,0 +1,12 @@
+{
+  "_readme": "Drives the /2027-va-disability-rates page before VA publishes the new table. Step 1 (Oct 14, 2026, SSA announces the COLA): set colaPct to the real number, colaAnnounced to true, and update lastUpdated*. Step 2 (VA publishes the 2027 table, usually late Nov / Dec 1): roll rates.json to 2027 as usual (README > Yearly update). The page sees rates.json.year === year and switches itself to official rates; nothing to change here.",
+  "year": 2027,
+  "colaPct": 3.6,
+  "colaAnnounced": false,
+  "colaForecastSource": "The Senior Citizens League forecast",
+  "colaAnnounceLabel": "October 14, 2026",
+  "effectiveLabel": "December 1, 2026",
+  "firstPaymentLabel": "December 31, 2026",
+  "lastUpdated": "2026-10-06",
+  "lastUpdatedLabel": "October 6, 2026"
+}

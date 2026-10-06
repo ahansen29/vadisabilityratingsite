@@ -1,7 +1,8 @@
 // Pay chart: every rating and family combination, colour-coded. Reads straight from rates.json via the API.
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Faq, faqLd, type FaqItem } from '@/components/Faq';
-import { Hero, PageHead, Panel, Wrap } from '@/components/ui';
+import { Hero, PageHead, Panel, TextLink, Wrap } from '@/components/ui';
+import upcoming from '@/data/upcoming-rates.json';
 import { money } from '@/lib/format';
 import { engine, useMeta, useSummary } from '@/lib/site';
 import { F, shade, type Palette } from '@/lib/theme';
@@ -55,6 +56,12 @@ export default function PayRates() {
                 <Text style={st.legendText}>Higher pay</Text>
               </View>
             </View>
+            {upcoming.year > data.year ? (
+              <Text style={st.next}>
+                <Text style={{ fontFamily: F.bodyBold }}>{upcoming.year} rates are pending.</Text> See the{' '}
+                <TextLink href={`/${upcoming.year}-va-disability-rates`}>estimated {upcoming.year} VA disability pay rates</TextLink> and when they take effect.
+              </Text>
+            ) : null}
             <Panel style={{ padding: 0, overflow: 'hidden' }}>
               <ScrollView horizontal>
                 <View role="table" aria-label={`${data.year} VA disability monthly pay by rating and family`}>
@@ -85,6 +92,7 @@ const CELL = 150;
 const makeStyles = (C: Palette) => StyleSheet.create({
   meta: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   metaText: { fontFamily: F.body, fontSize: 15, color: C.muted, flexShrink: 1 },
+  next: { fontFamily: F.body, fontSize: 16, lineHeight: 24, color: C.text, backgroundColor: C.goldSoft, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16 },
   legend: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   legendText: { fontFamily: F.body, fontSize: 13, color: C.muted2 },
   legendBar: { flexDirection: 'row', width: 120, height: 10, borderRadius: 5, overflow: 'hidden' },
