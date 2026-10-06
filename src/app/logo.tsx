@@ -1,7 +1,8 @@
 // Test-site only: the logo concepts side by side, at full size, at real icon sizes, and in the header.
 import { Text, View } from 'react-native';
-import { CONCEPTS, ConceptMark } from '@/components/LogoConcepts';
+import { CONCEPTS, ConceptMark, type Concept } from '@/components/LogoConcepts';
 import { FIFTY } from '@/components/LogoFifty';
+import { MOUNTAIN } from '@/components/LogoMountain';
 import { Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
 import { SHOW_EXTRAS } from '@/lib/flags';
 import { F } from '@/lib/theme';
@@ -11,13 +12,12 @@ import NotFound from './+not-found';
 export default function Logo() {
   const { C } = useTheme();
   if (!SHOW_EXTRAS) return <NotFound />;
-  return (
-    <View>
-      <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
-      <Hero eyebrow="Test site only" title="Logo concepts" lead="Six brandmark ideas (1–6), the two folded-flag V favorites (A and A2), then 50 more quick ideas at the bottom. Each one is shown large and at real browser-tab sizes." />
-      <View style={{ backgroundColor: C.band, paddingVertical: 32 }}>
-        <Wrap style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20 }}>
-          {CONCEPTS.map((c) => (
+  const bigPanels = (list: Concept[], title: string, sub: string) => (
+    <View style={{ backgroundColor: C.band, paddingVertical: 32 }}>
+      <Wrap>
+        <PanelTitle sub={sub}>{title}</PanelTitle>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 16 }}>
+          {list.map((c) => (
             <Panel key={c.key} style={{ flexGrow: 1, flexBasis: 280, maxWidth: 420 }}>
               <PanelTitle sub={c.idea}>{`${c.key} · ${c.name}`}</PanelTitle>
               <View style={{ alignItems: 'center', paddingVertical: 12 }}>
@@ -35,8 +35,16 @@ export default function Logo() {
               <Text style={{ fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted }}>{c.note}</Text>
             </Panel>
           ))}
-        </Wrap>
-      </View>
+        </View>
+      </Wrap>
+    </View>
+  );
+  return (
+    <View>
+      <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
+      <Hero eyebrow="Test site only" title="Logo concepts" lead="Newest first: the simplified mountain, then earlier rounds, then the 50 quick ideas. Each one is shown large, at real browser-tab sizes, and in the header." />
+      {bigPanels(MOUNTAIN, 'Mountain, simplified', 'Your pick from the 50 (#25 Summit Flag), stripped back: no snowcap, steeper 60° slopes, a bigger flag that survives at 16px.')}
+      {bigPanels(CONCEPTS, 'Earlier rounds', 'Six brandmark ideas (1–6), then the two folded-flag V favorites (A and A2).')}
       <View style={{ paddingVertical: 32 }}>
         <Wrap>
           <PanelTitle sub="Quick sketches across ratings, service, support, guides and flag shapes. Pick a few you like and I'll refine them.">50 more ideas</PanelTitle>
