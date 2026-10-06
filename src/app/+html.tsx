@@ -38,7 +38,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)" />
-        {/* Brand mark: two rank chevrons on an ink tile. */}
+        {/* Brand mark: a folded flag cut into a V, on an ink tile. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
