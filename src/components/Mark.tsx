@@ -1,39 +1,31 @@
-import { useSyncExternalStore } from 'react';
-import { Platform } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { SHOW_EXTRAS } from '@/lib/flags';
-import { MARK_PREVIEWS } from './markPreviews';
 
-// The brand mark (concept A2): a V cut from the flag. One arm is the blue star field, the other is the
-// red and white stripes. V for veteran, and for VA. It sits on the page with no tile behind it.
+// The brand mark: the Flag Check. The short arm is the blue star field, the long arm is red and white
+// stripes: claim checked, done right. It sits on the page with no tile behind it.
 export const MARK_PATHS: [string, string][] = [
-  ['M2.5 4.5H13.7L20 16.5V35.5Z', '#2C5299'],
-  ['M35.26 4.5H33.02L20 27.56V31.53ZM30.78 4.5H28.54L20 19.63V23.6Z', '#FBFCFD'],
-  ['M37.5 4.5H35.26L20 31.53V35.5ZM33.02 4.5H30.78L20 23.6V27.56ZM28.54 4.5H26.3L20 16.5V19.63Z', '#B22234'],
-  ['M10.9 6.5L11.64 8.78H14.04L12.1 10.19L12.84 12.47L10.9 11.06L8.96 12.47L9.7 10.19L7.76 8.78H10.16ZM15.4 18.2L16.07 20.27H18.25L16.49 21.55L17.16 23.63L15.4 22.35L13.64 23.63L14.31 21.55L12.55 20.27H14.73Z', '#FBFCFD'],
+  ["M1.30 21.80 L15.03 37.49 L14.97 24.51 L7.70 16.20Z", "#2C5299"],
+  ["M9.15 21.40 L9.87 23.61 L12.19 23.61 L10.31 24.98 L11.03 27.19 L9.15 25.82 L7.27 27.19 L7.99 24.98 L6.11 23.61 L8.43 23.61Z", "#FFFFFF"],
+  ["M34.57 4.34 L33.28 3.23 L33.28 3.23 L33.28 3.23 L14.97 24.51 L14.98 27.11ZM37.14 6.55 L35.86 5.45 L14.99 29.70 L15.01 32.30ZM15.03 37.49 L39.72 8.77 L39.72 8.77 L38.43 7.66 L15.02 34.89 L15.03 37.49Z", "#B22234"],
+  ["M35.86 5.45 L34.57 4.34 L14.98 27.11 L14.99 29.70ZM38.43 7.66 L37.14 6.55 L15.01 32.30 L15.02 34.89Z", "#FFFFFF"],
 ];
 
-// Test site only: the Logo page can swap the header and footer mark for a preview. Web remembers it in localStorage.
-const KEY = 'markPreview';
-const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
-let preview: string | null = null;
-if (SHOW_EXTRAS && isWeb) try { preview = window.localStorage.getItem(KEY); } catch { /* storage blocked */ }
-const listeners = new Set<() => void>();
-export function setMarkPreview(next: string | null) {
-  preview = next;
-  if (isWeb) try { if (next) window.localStorage.setItem(KEY, next); else window.localStorage.removeItem(KEY); } catch { /* storage blocked */ }
-  listeners.forEach((l) => l());
-}
-export function useMarkPreview() {
-  return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => preview, () => null);
-}
+// Single-colour drawing (star cut out, white stripes become gaps), for the navy panel and one-colour uses.
+export const MARK_SOLID = ["M1.30 21.80 L15.03 37.49 L14.97 24.51 L7.70 16.20ZM9.15 21.40 L9.87 23.61 L12.19 23.61 L10.31 24.98 L11.03 27.19 L9.15 25.82 L7.27 27.19 L7.99 24.98 L6.11 23.61 L8.43 23.61Z", "M34.57 4.34 L33.28 3.23 L33.28 3.23 L33.28 3.23 L14.97 24.51 L14.98 27.11ZM37.14 6.55 L35.86 5.45 L14.99 29.70 L15.01 32.30ZM15.03 37.49 L39.72 8.77 L39.72 8.77 L38.43 7.66 L15.02 34.89 L15.03 37.49Z"];
 
 export function Mark({ size = 32 }: { size?: number }) {
-  const key = useMarkPreview();
-  const paths = (SHOW_EXTRAS && key && MARK_PREVIEWS[key]?.paths) || MARK_PATHS;
   return (
     <Svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
-      {paths.map(([d, fill], i) => <Path key={i} d={d} fill={fill} />)}
+      {MARK_PATHS.map(([d, fill], i) => <Path key={i} d={d} fill={fill} />)}
+    </Svg>
+  );
+}
+
+// The mark in one colour, e.g. white on the navy result panel.
+export function MarkSolid({ size = 32, color }: { size?: number; color: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
+      <Path d={MARK_SOLID[0]} fill={color} fillRule="evenodd" />
+      <Path d={MARK_SOLID[1]} fill={color} />
     </Svg>
   );
 }

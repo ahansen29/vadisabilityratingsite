@@ -78,7 +78,7 @@ export function Hero({ eyebrow, title, lead, note, badges }: { eyebrow?: string;
           <View style={s.badges} role="list">
             {badges.map((b) => (
               <View key={b} style={s.badge} role="listitem">
-                <Icon name="check" size={15} color={C.ink} />
+                <Icon name="check" size={15} color={C.brand} />
                 <Text style={s.badgeText}>{b}</Text>
               </View>
             ))}
@@ -202,7 +202,7 @@ export function Btn({ label, onPress, kind = 'primary', href, style, small }: { 
   const { C } = useTheme();
   const s = useUi();
   const box = [s.btn, small && s.btnSm, kind === 'primary' && s.btnPrimary, kind === 'outline' && s.btnOutline, kind === 'ghost' && s.btnGhost, kind === 'link' && s.btnLink, style];
-  const text = [s.btnText, small && { fontSize: 15 }, kind === 'primary' && { color: C.onGold }, kind === 'outline' && { color: C.ink }, kind === 'ghost' && { color: C.white }, kind === 'link' && [s.linkText, { fontSize: 17 }]];
+  const text = [s.btnText, small && { fontSize: 15 }, kind === 'primary' && { color: C.onBrand }, kind === 'outline' && { color: C.ink }, kind === 'ghost' && { color: C.white }, kind === 'link' && [s.linkText, { fontSize: 17 }]];
   if (href) {
     return (
       <Link href={href as Href} asChild>
@@ -293,7 +293,7 @@ const makeUi = (C: Palette) => StyleSheet.create({
   stepVal: { minWidth: 28, textAlign: 'center', fontFamily: F.headSemi, fontSize: 18, color: C.ink, fontVariant: ['tabular-nums'] },
   btn: { borderRadius: PILL, paddingVertical: 13, paddingHorizontal: 22, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   btnSm: { paddingVertical: 8, paddingHorizontal: 16, minHeight: 40 },
-  btnPrimary: { backgroundColor: C.gold },
+  btnPrimary: { backgroundColor: C.brand },
   btnOutline: { borderWidth: 1.5, borderColor: C.ink, backgroundColor: 'transparent' },
   btnGhost: { borderWidth: 1, borderColor: C.nightLine },
   btnLink: { paddingHorizontal: 2, paddingVertical: 6, minHeight: 0 },

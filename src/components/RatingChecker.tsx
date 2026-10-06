@@ -174,7 +174,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   groupHead: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   aboutH: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2 },
   level: { fontFamily: F.head, fontSize: 18, color: C.white, backgroundColor: C.sel, borderRadius: 999, paddingVertical: 3, paddingHorizontal: 10, overflow: 'hidden' },
-  levelMet: { backgroundColor: C.gold, color: C.onGold },
+  levelMet: { backgroundColor: C.brand, color: C.onBrand },
   pay: { fontFamily: F.mono, fontSize: 14, color: C.muted },
   matchTag: { fontFamily: F.monoSemi, fontSize: 11, color: C.goldInk },
   req: { fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted },

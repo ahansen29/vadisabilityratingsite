@@ -18,14 +18,14 @@ const FONTS = `
 const RESPONSIVE = `
 @media (min-width: 760px) { [data-only="compact"] { display: none !important; } }
 @media (max-width: 759.98px) { [data-only="wide"] { display: none !important; } }
-body { background-color: #F6F7F8; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { background-color: #F5F7FA; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 @media (max-width: 599.98px) {
   [data-hero="band"] { padding-top: 24px !important; }
   [data-hero="title"] { font-size: 30px !important; line-height: 34px !important; letter-spacing: -0.8px !important; }
   [data-hero="lead"] { font-size: 17px !important; line-height: 25px !important; }
 }
-:focus-visible { outline: 2px solid #0E1A2B; outline-offset: 3px; }
-html[data-theme="dark"] :focus-visible { outline-color: #F0B43C; }
+:focus-visible { outline: 2px solid #2C5299; outline-offset: 3px; }
+html[data-theme="dark"] :focus-visible { outline-color: #9DC0FF; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 `;
 
@@ -36,8 +36,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#0A1018" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#09101F" media="(prefers-color-scheme: dark)" />
         {/* Brand mark: a folded flag cut into a V, on an ink tile. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />

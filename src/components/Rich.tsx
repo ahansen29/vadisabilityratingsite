@@ -63,5 +63,5 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   li: { flexDirection: 'row', gap: 10 },
   bullet: { fontFamily: F.monoSemi, fontSize: 16, lineHeight: 27, color: C.steel, minWidth: 18 },
   callout: { backgroundColor: C.band, borderRadius: 12, padding: 16, marginVertical: 8 },
-  todo: { backgroundColor: C.goldSoft, borderWidth: 1, borderStyle: 'dashed', borderColor: C.gold, borderRadius: R, padding: 16, marginVertical: 8 },
+  todo: { backgroundColor: C.goldSoft, borderWidth: 1, borderStyle: 'dashed', borderColor: C.goldInk, borderRadius: R, padding: 16, marginVertical: 8 },
 });

@@ -4,9 +4,9 @@ import { CONCEPTS, ConceptMark, type Concept } from '@/components/LogoConcepts';
 import { FIFTY } from '@/components/LogoFifty';
 import { MOUNTAIN } from '@/components/LogoMountain';
 import { TRUST } from '@/components/LogoTrust';
-import { setMarkPreview, useMarkPreview } from '@/components/Mark';
-import { MARK_PREVIEWS } from '@/components/markPreviews';
-import { Btn, Fine, Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
+import { Mark, MarkSolid } from '@/components/Mark';
+import { BRAND } from '@/lib/theme';
+import { Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
 import { SHOW_EXTRAS } from '@/lib/flags';
 import { F } from '@/lib/theme';
 import { useTheme } from '@/lib/themeContext';
@@ -14,7 +14,6 @@ import NotFound from './+not-found';
 
 export default function Logo() {
   const { C } = useTheme();
-  const preview = useMarkPreview();
   if (!SHOW_EXTRAS) return <NotFound />;
   const bigPanels = (list: Concept[], title: string, sub: string) => (
     <View style={{ backgroundColor: C.band, paddingVertical: 32 }}>
@@ -67,17 +66,54 @@ export default function Logo() {
   return (
     <View>
       <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
-      <Hero eyebrow="Test site only" title="Logo concepts" lead="Newest first: the simplified mountain, 50 calmer trust-first ideas (T1–T50), earlier rounds, then the first 50 quick ideas. Each mark is shown at real browser-tab sizes." />
-      <View style={{ paddingTop: 28 }}>
+      <Hero eyebrow="Test site only" title="Logo concepts" lead="The Flag Check is the official mark. Its brand kit is first, then every concept explored on the way there." />
+      <View style={{ paddingVertical: 32 }}>
         <Wrap>
-          <Panel>
-            <PanelTitle sub="Swap the header and footer mark to see a check option in place. A2 stays the official mark; this only changes your own browser on the test site.">Try a mark in the header</PanelTitle>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }} aria-label="Header mark">
-              {([['', 'A2 · official'], ...Object.entries(MARK_PREVIEWS).map(([k, v]) => [k, v.label])] as [string, string][]).map(([k, label]) => (
-                <Btn key={k || 'a2'} label={label} small kind={(preview ?? '') === k ? 'primary' : 'outline'} onPress={() => setMarkPreview(k || null)} />
-              ))}
-            </View>
-            <Fine style={{ marginTop: 10 }}>The browser-tab icon stays A2. Pick A2 to switch back.</Fine>
+          <PanelTitle sub="The Flag Check is the official mark. Everything on the site now takes its colours from it.">Brand kit</PanelTitle>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 16 }}>
+            {([
+              ['Full colour', 'Default. On white and light pages, and in dark mode.', C.surface, <Mark key="m" size={120} />],
+              ['On dark', 'The same drawing holds on near-black.', '#09101F', <Mark key="m" size={120} />],
+              ['One colour', 'Flag blue. Star cut out, white stripes become gaps. For stamps, embroidery, print.', C.surface, <MarkSolid key="m" size={120} color={BRAND.blue} />],
+              ['Reversed', 'White on the navy result panel and on photos.', BRAND.navy, <MarkSolid key="m" size={120} color="#FFFFFF" />],
+            ] as const).map(([name, use, bg, mark]) => (
+              <Panel key={name} style={{ flexGrow: 1, flexBasis: 220, maxWidth: 280 }}>
+                <View style={{ backgroundColor: bg, borderRadius: 10, alignItems: 'center', paddingVertical: 20, marginBottom: 12 }}>{mark}</View>
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 16, color: C.ink }}>{name}</Text>
+                <Text style={{ fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted, marginTop: 4 }}>{use}</Text>
+              </Panel>
+            ))}
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 20 }}>
+            {[
+              ['Flag blue', BRAND.blue, 'Brand. Primary buttons, selected keys, links.'],
+              ['Navy', BRAND.navy, 'Headings and the result panel.'],
+              ['Signal blue', BRAND.signal, 'Highlights on navy: the % sign, progress, totals.'],
+              ['Flag red', BRAND.red, 'In the mark only. Never used to mean anything in the UI.'],
+              ['Paper', '#F5F7FA', 'Page background.'],
+            ].map(([name, hex, use]) => (
+              <View key={name} style={{ flexGrow: 1, flexBasis: 180, maxWidth: 220 }}>
+                <View style={{ height: 64, borderRadius: 10, backgroundColor: hex, borderWidth: 1, borderColor: C.line }} />
+                <Text style={{ fontFamily: F.bodySemi, fontSize: 15, color: C.ink, marginTop: 8 }}>{name}</Text>
+                <MonoLabel>{hex}</MonoLabel>
+                <Text style={{ fontFamily: F.body, fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 2 }}>{use}</Text>
+              </View>
+            ))}
+          </View>
+          <Panel style={{ marginTop: 20 }}>
+            <PanelTitle>Using the mark</PanelTitle>
+            {[
+              'No tile or box behind it. It sits straight on the page.',
+              'Smallest size: 16px on screen (the browser tab). Below 24px, keep it away from other small icons.',
+              'Clear space: leave at least half the mark’s width empty on every side.',
+              'Type: Archivo Expanded for headlines and numbers, Archivo for reading text.',
+              'Don’t recolour the stripes, rotate or stretch the check, add shadows, or put it on a busy photo without the reversed version.',
+            ].map((t) => (
+              <View key={t} style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
+                <MarkSolid size={18} color={BRAND.blue} />
+                <Text style={{ fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.text, flexShrink: 1 }}>{t}</Text>
+              </View>
+            ))}
           </Panel>
         </Wrap>
       </View>

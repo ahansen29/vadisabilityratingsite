@@ -105,7 +105,7 @@ export default function IncreaseRating() {
                   const on = data.target === t;
                   return (
                     <Pressable key={t} onPress={() => setTarget(t)} role="radio" aria-checked={on} aria-label={`Target ${t}%`} style={[st.target, on && st.targetOn]}>
-                      <Text style={[st.targetText, on && { color: C.onGold }]}>{t}%</Text>
+                      <Text style={[st.targetText, on && { color: C.onBrand }]}>{t}%</Text>
                     </Pressable>
                   );
                 })}
@@ -298,7 +298,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   chipLabel: { fontFamily: F.monoSemi, fontSize: 12, color: C.muted2, width: 44 },
   targets: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   target: { minWidth: 72, minHeight: 44, borderRadius: 999, borderWidth: 1, borderColor: C.nightLine, backgroundColor: C.nightCard, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
-  targetOn: { backgroundColor: C.gold, borderColor: C.gold },
+  targetOn: { backgroundColor: C.brand, borderColor: C.brand },
   targetText: { fontFamily: F.headBold, fontSize: 16, color: C.white },
   chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface, minHeight: 36, justifyContent: 'center' },
   chipOn: { backgroundColor: C.sel, borderColor: C.sel },

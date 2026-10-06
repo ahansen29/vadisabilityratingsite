@@ -137,6 +137,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   rh: { width: 72, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.headBold, fontSize: 13, color: C.ink, backgroundColor: C.surface, borderRightWidth: 1, borderRightColor: C.border },
   zebra: { backgroundColor: C.band },
   td: { flex: 1, minWidth: CELL, height: ROW_H, lineHeight: ROW_H, textAlign: 'center', fontFamily: F.mono, fontSize: 15, color: C.text, borderBottomWidth: 1, borderBottomColor: C.surface },
-  hit: { backgroundColor: C.gold, color: C.onGold, fontFamily: F.monoSemi },
-  step: { fontSize: 11, color: C.onGold },
+  hit: { backgroundColor: C.brand, color: C.onBrand, fontFamily: F.monoSemi },
+  step: { fontSize: 11, color: C.onBrand },
 });
