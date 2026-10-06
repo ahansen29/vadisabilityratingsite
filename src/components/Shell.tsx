@@ -3,7 +3,9 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { AccessibilityInfo, Animated, BackHandler, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useViewportWidth } from '@/lib/device';
+import upcoming from '@/data/upcoming-rates.json';
 import { SHOW_EXTRAS } from '@/lib/flags';
+import { meta } from '@/lib/site';
 import { F, PILL, R, type Palette } from '@/lib/theme';
 import { useStyles, useTheme } from '@/lib/themeContext';
 import { Icon } from './Icon';
@@ -19,6 +21,8 @@ const NAV: [string, string][] = [
   ['/back-pay', 'Back pay'],
   ['/abroad', 'Abroad'],
   ['/pay-rates', 'Pay chart'],
+  // Next year's rates, until rates.json rolls over and the pay chart shows them.
+  ...(upcoming.year > meta.year ? [[`/${upcoming.year}-va-disability-rates`, `${upcoming.year} rates`] as [string, string]] : []),
   ['/learn', 'Learn'],
   ...(SHOW_EXTRAS ? [['/extras', 'Extras'] as [string, string]] : []),
   ['/about', 'About'],
