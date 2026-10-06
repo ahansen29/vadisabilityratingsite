@@ -12,23 +12,23 @@ export default function Logo() {
   if (!SHOW_EXTRAS) return <NotFound />;
   return (
     <View>
-      <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Folded-flag V logo concepts." noindex />
-      <Hero eyebrow="Test site only" title="Logo concepts" lead="Takes on a folded star flag shaped like a V. A2 and A3 build on A. Each one is shown large, at real browser-tab sizes, and in the header." />
+      <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
+      <Hero eyebrow="Test site only" title="Logo concepts" lead="Six brandmark ideas (1–6), then the two folded-flag V favorites (A and A2). Each one is shown large, at real browser-tab sizes, and in the header." />
       <View style={{ backgroundColor: C.band, paddingVertical: 32 }}>
         <Wrap style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20 }}>
           {CONCEPTS.map((c) => (
             <Panel key={c.key} style={{ flexGrow: 1, flexBasis: 280, maxWidth: 420 }}>
               <PanelTitle sub={c.idea}>{`${c.key} · ${c.name}`}</PanelTitle>
               <View style={{ alignItems: 'center', paddingVertical: 12 }}>
-                <ConceptMark concept={c} size={180} />
+                <ConceptMark concept={c} size={180} bg={C.surface} />
               </View>
               <MonoLabel>Icon sizes: 64 · 32 · 16 px</MonoLabel>
               <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 16, marginTop: 8, marginBottom: 18 }}>
-                {[64, 32, 16].map((s) => <ConceptMark key={s} concept={c} size={s} />)}
+                {[64, 32, 16].map((s) => <ConceptMark key={s} concept={c} size={s} bg={C.surface} />)}
               </View>
               <MonoLabel>In the header</MonoLabel>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8, marginBottom: 14 }}>
-                <ConceptMark concept={c} size={34} />
+                <ConceptMark concept={c} size={34} bg={C.surface} />
                 <Text style={{ fontFamily: F.bodySemi, fontSize: 18, letterSpacing: -0.2, color: C.ink, flexShrink: 1 }}>VA Disability Rating Tools</Text>
               </View>
               <Text style={{ fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.muted }}>{c.note}</Text>
