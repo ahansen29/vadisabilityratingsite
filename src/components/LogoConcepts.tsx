@@ -4,7 +4,8 @@ import Svg, { Path } from 'react-native-svg';
 
 // A fill of BG is a cut-out, painted in the page background (the dog tag's side notch).
 export const BG = 'BG';
-export type Concept = { key: string; name: string; idea: string; note: string; paths: [string, string][] };
+// vb is the drawing's square grid size; most concepts are drawn on 40.
+export type Concept = { key: string; name: string; idea: string; note: string; vb?: number; paths: [string, string][] };
 
 export const CONCEPTS: Concept[] = [
   {
@@ -67,7 +68,7 @@ export const CONCEPTS: Concept[] = [
 
 export function ConceptMark({ concept, size, bg }: { concept: Concept; size: number; bg: string }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
+    <Svg width={size} height={size} viewBox={`0 0 ${concept.vb ?? 40} ${concept.vb ?? 40}`} aria-hidden>
       {concept.paths.map(([d, fill], i) => <Path key={i} d={d} fill={fill === BG ? bg : fill} />)}
     </Svg>
   );

@@ -21,8 +21,8 @@ execSync('npx expo export --platform web --clear', { cwd: root, stdio: 'inherit'
 
 // Expo's route index and the unrendered dynamic-route template aren't real pages.
 for (const f of ['_sitemap.html', 'learn/[slug].html', 'conditions/[slug].html']) rmSync(join(dist, f), { force: true });
-// Without Extras, drop its pages (and the logo concepts page) so the host serves 404.html there.
-if (!extras) for (const f of ['extras', 'logo.html']) rmSync(join(dist, f), { recursive: true, force: true });
+// Without Extras, drop its pages (and the logo and brand kit pages) so the host serves 404.html there.
+if (!extras) for (const f of ['extras', 'logo.html', 'brand.html']) rmSync(join(dist, f), { recursive: true, force: true });
 // Serve /learn itself rather than redirecting to /learn/ (the address in links, canonical and sitemap).
 for (const dir of ['learn', 'conditions', 'extras'])
   if (existsSync(join(dist, dir, 'index.html'))) renameSync(join(dist, dir, 'index.html'), join(dist, `${dir}.html`));

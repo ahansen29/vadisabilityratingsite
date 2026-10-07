@@ -1,5 +1,6 @@
 // Test-site only: the logo concepts side by side, at full size, at real icon sizes, and in the header.
 import { Text, View } from 'react-native';
+import { CHEVRONS } from '@/components/LogoChevrons';
 import { CONCEPTS, ConceptMark, type Concept } from '@/components/LogoConcepts';
 import { FIFTY } from '@/components/LogoFifty';
 import { MOUNTAIN } from '@/components/LogoMountain';
@@ -117,6 +118,7 @@ export default function Logo() {
           </Panel>
         </Wrap>
       </View>
+      {bigPanels(CHEVRONS, 'Flag chevrons (new)', 'A separate idea, not part of the brand kit above: two rank chevrons cut from the flag. C1 puts the star field over the stripes; C2 is stars only.')}
       {bigPanels(MOUNTAIN, 'Mountain, simplified', 'Your pick from the 50 (#25 Summit Flag), stripped back: no snowcap, steeper 60° slopes, a bigger flag that survives at 16px.')}
       {smallGrid(TRUST, '50 trustworthy ideas (newest)', 'A calmer round in the site palette: steel blue and navy, gold and green only as small accents. The T numbers make it easy to pick favorites.')}
       {bigPanels(CONCEPTS, 'Earlier rounds', 'Six brandmark ideas (1–6), then the two folded-flag V favorites (A and A2).')}
