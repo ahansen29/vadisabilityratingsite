@@ -2,6 +2,7 @@
 // its own (no logo in it), so it works with whichever mark is chosen. Nothing here changes the live site's colours.
 import { Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { Mark, MarkSolid } from '@/components/Mark';
 import { Ribbon } from '@/components/Ribbon';
 import { Btn, Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
 import ratesJson from '@/data/rates.json';
@@ -90,7 +91,30 @@ export default function Brand() {
   return (
     <View>
       <PageHead crumbs={[['Brand kit', '/brand']]} title="Brand kit" description="Brand colours, type and rules." noindex />
-      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, warm graphite in dark mode, and the Stars & Stripes Chevrons as the mark." />
+      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, warm graphite in dark mode, and the reversed Stars & Stripes Chevrons, white on navy, as the logo." />
+
+      {section(
+        <>
+          {h2('The logo', 'White and Service Navy: the Stars & Stripes Chevrons, reversed. Calm, official-feeling, and readable at 16px.')}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 14 }}>
+            <View style={{ flexGrow: 2, flexBasis: 360, backgroundColor: K.navy, borderRadius: 20, padding: 28, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+              <MarkSolid size={84} color="#FFFFFF" />
+              <View style={{ flexShrink: 1 }}>
+                <Text style={{ fontFamily: F.headBold, fontSize: 24, lineHeight: 30, color: '#FFFFFF' }}>VA Disability Rating Tools</Text>
+                <Text style={{ fontFamily: F.body, fontSize: 15, color: '#CDD6E6', marginTop: 4 }}>Built by a veteran, for veterans.</Text>
+              </View>
+            </View>
+            <View style={{ flexGrow: 1, flexBasis: 240, backgroundColor: K.ivory, borderRadius: 20, padding: 28, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderColor: '#DAD3C3' }}>
+              <Mark size={56} />
+              <Text style={{ fontFamily: F.bodySemi, fontSize: 18, color: K.navy, flexShrink: 1 }}>VA Disability Rating Tools</Text>
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, marginTop: 16 }}>
+            {[96, 48, 32, 16].map((n) => <Mark key={n} size={n} />)}
+            <Text style={{ fontFamily: F.mono, fontSize: 12, color: C.muted2 }}>96 · 48 · 32 · 16 px</Text>
+          </View>
+        </>,
+      )}
 
       {section(
         <>
