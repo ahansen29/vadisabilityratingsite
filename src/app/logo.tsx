@@ -67,15 +67,15 @@ export default function Logo() {
   return (
     <View>
       <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
-      <Hero eyebrow="Test site only" title="Logo concepts" lead="The Stars & Stripes Chevrons (C1), reversed: white on Service Navy, is the official logo. Its versions and rules are first, then every concept explored on the way there. Colours and type live in the Brand tab." />
+      <Hero eyebrow="Test site only" title="Logo concepts" lead="The Stars & Stripes Chevrons (C1) in one colour, standing alone, is the official logo. Its versions and rules are first, then every concept explored on the way there. Colours and type live in the Brand tab." />
       <View style={{ paddingVertical: 32 }}>
         <Wrap>
           <PanelTitle sub="Two rank chevrons cut from the flag: the blue star field on top, red and white stripes below. Earned rank, in flag form.">The mark</PanelTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 16 }}>
             {([
-              ['Primary: navy badge', 'The logo. White chevrons on a rounded Service Navy badge, on any page colour, light or dark. Header, favicon, app icon.', BRAND.ivory, <Mark key="m" size={120} />],
-              ['Reversed, open', 'White chevrons straight on a navy surface: the results panel, the footer of a navy page, photos.', BRAND.navy, <MarkSolid key="m" size={120} color="#FFFFFF" />],
-              ['One colour', 'Navy chevrons on a light surface, no badge. Stamps, embroidery, print.', BRAND.ivory, <MarkSolid key="m" size={120} color={BRAND.navy} />],
+              ['Primary: navy', 'The logo. Service Navy chevrons standing alone on light pages. Header, footer, favicon, app icon, print.', BRAND.ivory, <Mark key="m" size={120} color={BRAND.navy} />],
+              ['Dark mode', 'Soft white #F3EFE6 on graphite. The site switches automatically.', BRAND.graphite, <Mark key="m" size={120} color="#F3EFE6" />],
+              ['Reversed', 'Pure white on navy surfaces: the results panel, photos.', BRAND.navy, <MarkSolid key="m" size={120} color="#FFFFFF" />],
               ['Flag colour (secondary)', 'Blue star field, red stripes. Only for special moments, like Veterans Day or merch. Never in the header.', BRAND.ivory, <MarkColor key="m" size={120} />],
             ] as const).map(([name, use, bg, mark]) => (
               <Panel key={name} style={{ flexGrow: 1, flexBasis: 220, maxWidth: 280 }}>
@@ -88,13 +88,12 @@ export default function Logo() {
           <Panel style={{ marginTop: 20 }}>
             <PanelTitle>Using the mark</PanelTitle>
             {[
-              'Colours: white on Service Navy #14284B. The badge corner radius is 22% of its width.',
-              'Use the navy badge everywhere by default. Drop the badge only when the surface is already navy.',
+              'One colour only: Service Navy #14284B on light, soft white on dark and on navy.',
+              'No box, badge or tile behind it. It stands alone on the page.',
               'Points up, star chevron on top, stripes below. Never flip, rotate, stretch or swap the order.',
               'Smallest size: 16px (browser tab). Below 24px the stars drop out; the favicon uses that small cut.',
-              'Inside the badge the chevrons fill 64% of the width. Don’t enlarge them to the edge.',
               'Clear space: at least the height of one chevron on every side.',
-              'Don’t recolour the badge, add a third chevron, add shadows or outlines, or use the flag-colour version as the main logo.',
+              'Don’t put it in a box, add a third chevron, add shadows or outlines, or use the flag-colour version as the main logo.',
             ].map((t) => (
               <View key={t} style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
                 <Mark size={18} />
@@ -105,7 +104,7 @@ export default function Logo() {
           </Panel>
         </Wrap>
       </View>
-      {bigPanels(CHEVRONS, 'Flag chevrons', 'Two rank chevrons cut from the flag. C1, the star field over the stripes, is the official mark (used reversed, on navy); C2 is stars only.')}
+      {bigPanels(CHEVRONS, 'Flag chevrons', 'Two rank chevrons cut from the flag. C1, the star field over the stripes, is the official mark (in one colour); C2 is stars only.')}
       {bigPanels(MOUNTAIN, 'Mountain, simplified', 'Your pick from the 50 (#25 Summit Flag), stripped back: no snowcap, steeper 60° slopes, a bigger flag that survives at 16px.')}
       {smallGrid(TRUST, '50 trustworthy ideas (newest)', 'A calmer round in the site palette: steel blue and navy, gold and green only as small accents. The T numbers make it easy to pick favorites.')}
       {bigPanels(CONCEPTS, 'Earlier rounds', 'Six brandmark ideas (1–6), then the two folded-flag V favorites (A and A2).')}

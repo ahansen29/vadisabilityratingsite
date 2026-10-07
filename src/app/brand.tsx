@@ -91,11 +91,11 @@ export default function Brand() {
   return (
     <View>
       <PageHead crumbs={[['Brand kit', '/brand']]} title="Brand kit" description="Brand colours, type and rules." noindex />
-      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, warm graphite in dark mode, and the reversed Stars & Stripes Chevrons, white on navy, as the logo." />
+      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, warm graphite in dark mode, and the Stars & Stripes Chevrons in navy and white as the logo." />
 
       {section(
         <>
-          {h2('The logo', 'White and Service Navy: the Stars & Stripes Chevrons, reversed. Calm, official-feeling, and readable at 16px.')}
+          {h2('The logo', 'The Stars & Stripes Chevrons in one colour, standing alone: Service Navy on light, white on navy and in dark mode. Calm, official-feeling, and readable at 16px.')}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 14 }}>
             <View style={{ flexGrow: 2, flexBasis: 360, backgroundColor: K.navy, borderRadius: 20, padding: 28, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
               <MarkSolid size={84} color="#FFFFFF" />
@@ -105,7 +105,7 @@ export default function Brand() {
               </View>
             </View>
             <View style={{ flexGrow: 1, flexBasis: 240, backgroundColor: K.ivory, borderRadius: 20, padding: 28, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderColor: '#DAD3C3' }}>
-              <Mark size={56} />
+              <Mark size={56} color={K.navy} />
               <Text style={{ fontFamily: F.bodySemi, fontSize: 18, color: K.navy, flexShrink: 1 }}>VA Disability Rating Tools</Text>
             </View>
           </View>
