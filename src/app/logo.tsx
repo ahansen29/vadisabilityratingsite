@@ -66,16 +66,16 @@ export default function Logo() {
   return (
     <View>
       <PageHead crumbs={[['Logo', '/logo']]} title="Logo concepts" description="Logo and brandmark concepts." noindex />
-      <Hero eyebrow="Test site only" title="Logo concepts" lead="The Flag Check is the official mark. Its brand kit is first, then every concept explored on the way there." />
+      <Hero eyebrow="Test site only" title="Logo concepts" lead="The Flag V, the original concept, is the official mark again. Its brand kit is first, then every concept explored on the way there." />
       <View style={{ paddingVertical: 32 }}>
         <Wrap>
-          <PanelTitle sub="The Flag Check is the official mark. Everything on the site now takes its colours from it.">Brand kit</PanelTitle>
+          <PanelTitle sub="The Flag V: a V cut from a folded flag. The two blues are the two sides of the fold, the stars are the field. Everything on the site takes its colours from it.">Brand kit</PanelTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 16 }}>
             {([
               ['Full colour', 'Default. On white and light pages, and in dark mode.', C.surface, <Mark key="m" size={120} />],
               ['On dark', 'The same drawing holds on near-black.', '#09101F', <Mark key="m" size={120} />],
-              ['One colour', 'Flag blue. Star cut out, white stripes become gaps. For stamps, embroidery, print.', C.surface, <MarkSolid key="m" size={120} color={BRAND.blue} />],
-              ['Reversed', 'White on the navy result panel and on photos.', BRAND.navy, <MarkSolid key="m" size={120} color="#FFFFFF" />],
+              ['One colour', 'Flag blue, stars cut out. For stamps, embroidery, print.', C.surface, <MarkSolid key="m" size={120} color={BRAND.blue} />],
+              ['Reversed', 'White on the navy result panel and on photos. The far side drops to 70% so the fold still shows.', BRAND.navy, <MarkSolid key="m" size={120} color="#FFFFFF" fold={0.7} />],
             ] as const).map(([name, use, bg, mark]) => (
               <Panel key={name} style={{ flexGrow: 1, flexBasis: 220, maxWidth: 280 }}>
                 <View style={{ backgroundColor: bg, borderRadius: 10, alignItems: 'center', paddingVertical: 20, marginBottom: 12 }}>{mark}</View>
@@ -89,7 +89,7 @@ export default function Logo() {
               ['Flag blue', BRAND.blue, 'Brand. Primary buttons, selected keys, links.'],
               ['Navy', BRAND.navy, 'Headings and the result panel.'],
               ['Signal blue', BRAND.signal, 'Highlights on navy: the % sign, progress, totals.'],
-              ['Flag red', BRAND.red, 'In the mark only. Never used to mean anything in the UI.'],
+              ['Fold blue', BRAND.fold, 'The lit side of the fold. In the mark only.'],
               ['Paper', '#F5F7FA', 'Page background.'],
             ].map(([name, hex, use]) => (
               <View key={name} style={{ flexGrow: 1, flexBasis: 180, maxWidth: 220 }}>
@@ -107,10 +107,10 @@ export default function Logo() {
               'Smallest size: 16px on screen (the browser tab). Below 24px, keep it away from other small icons.',
               'Clear space: leave at least half the mark’s width empty on every side.',
               'Type: Archivo Expanded for headlines and numbers, Archivo for reading text.',
-              'Don’t recolour the stripes, rotate or stretch the check, add shadows, or put it on a busy photo without the reversed version.',
+              'Keep the darker blue on the left. Don’t add red, swap the two blues, put it back on a tile, rotate or stretch the V, add shadows, or put it on a busy photo without the reversed version.',
             ].map((t) => (
               <View key={t} style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
-                <MarkSolid size={18} color={BRAND.blue} />
+                <Mark size={18} />
                 <Text style={{ fontFamily: F.body, fontSize: 15, lineHeight: 22, color: C.text, flexShrink: 1 }}>{t}</Text>
               </View>
             ))}

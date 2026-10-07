@@ -1,5 +1,5 @@
 // The logo concepts for the test-site Logo page: six brandmark ideas, then the two V favorites. They sit on the page with no tile behind them.
-// The official mark is concept 6, the Flag Check (Mark.tsx), shown with no tile.
+// The official mark is concept A, the Flag V (Mark.tsx), shown with no tile.
 import Svg, { Path } from 'react-native-svg';
 
 // A fill of BG is a cut-out, painted in the page background (the dog tag's side notch).
@@ -46,14 +46,14 @@ export const CONCEPTS: Concept[] = [
     key: '6',
     name: 'Flag Check',
     idea: 'A checkmark with a star arm and a striped arm: claim approved.',
-    note: 'Official mark. The site’s colours, header, icons and share image are built from it.',
+    note: 'Runner-up. Was the official mark before the return to the Flag V.',
     paths: [['M1.30 21.80 L15.03 37.49 L14.97 24.51 L7.70 16.20Z', '#2C5299'], ['M9.15 21.40 L9.87 23.61 L12.19 23.61 L10.31 24.98 L11.03 27.19 L9.15 25.82 L7.27 27.19 L7.99 24.98 L6.11 23.61 L8.43 23.61Z', '#FBFCFD'], ['M34.57 4.34 L33.28 3.23 L33.28 3.23 L33.28 3.23 L14.97 24.51 L14.98 27.11ZM37.14 6.55 L35.86 5.45 L14.99 29.70 L15.01 32.30ZM15.03 37.49 L39.72 8.77 L39.72 8.77 L38.43 7.66 L15.02 34.89 L15.03 37.49Z', '#B22234'], ['M35.86 5.45 L34.57 4.34 L14.98 27.11 L14.99 29.70ZM38.43 7.66 L37.14 6.55 L15.01 32.30 L15.02 34.89Z', '#FBFCFD']],
   },
   {
     key: 'A',
     name: 'Flag V',
     idea: 'A V cut from a folded flag. The two blues are the two sides of the fold.',
-    note: 'The original favorite, now without the navy tile. Reads as a V even at 16px.',
+    note: 'Official mark, the original favorite. The site’s colours, header, icons and share image are built from it.',
     paths: [['M2.50 4.50 L13.70 4.50 L20.00 16.50 L20.00 35.50Z', '#2C5299'], ['M37.50 4.50 L26.30 4.50 L20.00 16.50 L20.00 35.50Z', '#3D6CC2'], ['M10.90 6.50 L11.64 8.78 L14.04 8.78 L12.10 10.19 L12.84 12.47 L10.90 11.06 L8.96 12.47 L9.70 10.19 L7.76 8.78 L10.16 8.78ZM29.10 6.50 L29.84 8.78 L32.24 8.78 L30.30 10.19 L31.04 12.47 L29.10 11.06 L27.16 12.47 L27.90 10.19 L25.96 8.78 L28.36 8.78ZM20.00 22.10 L20.74 24.38 L23.14 24.38 L21.20 25.79 L21.94 28.07 L20.00 26.66 L18.06 28.07 L18.80 25.79 L16.86 24.38 L19.26 24.38Z', '#FBFCFD']],
   },
   {

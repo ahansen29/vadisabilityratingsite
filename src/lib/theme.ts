@@ -1,7 +1,7 @@
-// Design tokens, built from the Flag Check mark. Flag blue is the brand: primary buttons, selected keys, links.
+// Design tokens, built from the Flag V mark. Flag blue is the brand: primary buttons, selected keys, links.
 // Answers sit on the navy "instrument" panel (a deep version of flag blue) in both themes; on that panel the
-// highlight is signal blue (the `gold` token, kept by name so components didn't churn). Flag red is a brand
-// detail only, in the mark; it never carries meaning in the UI, because red reads as an error in a money tool.
+// highlight is signal blue (the `gold` token, kept by name so components didn't churn). Fold blue is the lit side
+// of the fold in the mark. The mark has no red, and the UI keeps red for errors only.
 export type Palette = {
   scheme: 'light' | 'dark';
   bg: string;        // page background
@@ -37,8 +37,8 @@ export type Palette = {
   shadeTo: [number, number, number];   // pay chart: highest pay
 };
 
-// The mark's own colours. Flag red lives in the mark only.
-export const BRAND = { blue: '#2C5299', red: '#B22234', navy: '#12224A', signal: '#9DC0FF' };
+// The mark's own colours (blue and fold blue), plus the navy and signal blue built from them.
+export const BRAND = { blue: '#2C5299', fold: '#3D6CC2', navy: '#12224A', signal: '#9DC0FF' };
 
 const shared = {
   navy: BRAND.navy,

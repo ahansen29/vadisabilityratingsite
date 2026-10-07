@@ -295,7 +295,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
           <Text style={st.resLabel}>Combined VA rating</Text>
           <View style={st.bigRow}>
             <Text style={st.big}>{data?.combined ?? 0}<Text style={st.bigPct}>%</Text></Text>
-            {data?.combined ? <MarkSolid size={36} color={C.white} /> : null}
+            {data?.combined ? <MarkSolid size={36} color={C.white} fold={0.7} /> : null}
           </View>
         </View>
         <View style={st.resPay}>
@@ -469,7 +469,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   resLabel: { fontFamily: F.mono, fontSize: 14, color: C.nightMuted },
   big: { fontFamily: F.num, fontSize: 104, lineHeight: 100, letterSpacing: -5, color: C.white, fontVariant: ['tabular-nums'], marginTop: 6 },
   bigPct: { fontSize: 44, letterSpacing: 0, color: C.gold },
-  // The brand check stamps the answer once there is one.
+  // The brand V stamps the answer once there is one.
   bigRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
   resPay: { paddingTop: 16, borderTopWidth: 1, borderTopColor: C.nightLine },
   month: { fontFamily: F.num, fontSize: 34, lineHeight: 40, marginTop: 2, letterSpacing: -0.8, color: C.white, fontVariant: ['tabular-nums'] },
