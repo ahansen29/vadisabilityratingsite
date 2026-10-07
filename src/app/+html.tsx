@@ -37,7 +37,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#14284B" media="(prefers-color-scheme: dark)" />
         {/* Brand mark: the Stars & Stripes Chevrons. The favicon is the small cut, without stars. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />

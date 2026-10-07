@@ -20,12 +20,11 @@ const K = {
 
 type Swatch = { name: string; hex: string; rgb: string; role: string; contrast: string; dark?: boolean };
 const CORE: Swatch[] = [
-  { name: 'Service Navy', hex: K.navy, rgb: '20 40 75', role: 'The anchor. Headlines, the results panel, footers.', contrast: '14.6:1 on white · any text', dark: true },
+  { name: 'Service Navy', hex: K.navy, rgb: '20 40 75', role: 'The anchor. Headlines, the results panel, and the dark-mode page.', contrast: '14.6:1 on white · any text', dark: true },
   { name: 'Flag Blue', hex: K.blue, rgb: '44 82 153', role: 'Action. Primary buttons, links, selected keys.', contrast: '7.6:1 on white · any text', dark: true },
   { name: 'Parchment', hex: K.parchment, rgb: '244 241 232', role: 'Page background. Warm like a discharge paper, not cold app grey.', contrast: 'Navy on it: 13.0:1' },
   { name: 'Ivory', hex: K.ivory, rgb: '252 250 245', role: 'Cards and panels. Soft, never stark white.', contrast: 'Ink on it: 15.0:1' },
   { name: 'Ink', hex: K.ink, rgb: '24 35 58', role: 'Reading text.', contrast: '15.7:1 on white', dark: true },
-  { name: 'Graphite', hex: K.graphite, rgb: '22 21 20', role: 'Dark mode background. Warm charcoal, not navy.', contrast: 'Soft white text on it: 14.5:1', dark: true },
 ];
 const ACCENTS: Swatch[] = [
   { name: 'Old Glory Red', hex: K.red, rgb: '178 34 52', role: 'Commitment. Brand moments only: the service stripe, ribbons, a key fact.', contrast: '6.6:1 on white', dark: true },
@@ -91,7 +90,7 @@ export default function Brand() {
   return (
     <View>
       <PageHead crumbs={[['Brand kit', '/brand']]} title="Brand kit" description="Brand colours, type and rules." noindex />
-      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, warm graphite in dark mode, and the Stars & Stripes Chevrons in navy and white as the logo." />
+      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, Service Navy in dark mode, and the Stars & Stripes Chevrons in navy and white as the logo." />
 
       {section(
         <>

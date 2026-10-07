@@ -2,7 +2,7 @@
 // Flag Blue is for action (primary buttons, selected keys, links); Medal Brass is the highlight on the instrument
 // (the % sign, progress, totals; the `gold` token); Field Olive means done or verified; Old Glory Red lives in the
 // mark and brand details only, never on buttons. Light mode is warm parchment with soft ivory cards instead of
-// stark white; dark mode is warm graphite rather than blue.
+// stark white; dark mode is Service Navy, the logo's colour.
 export type Palette = {
   scheme: 'light' | 'dark';
   bg: string;        // page background
@@ -41,7 +41,7 @@ export type Palette = {
 // The kit's named colours. The mark uses blue, red and white.
 export const BRAND = {
   navy: '#14284B', blue: '#2C5299', red: '#B22234', brass: '#C8962E', olive: '#4E6B3E', signal: '#9DC0FF',
-  parchment: '#F4F1E8', ivory: '#FCFAF5', graphite: '#161514',
+  parchment: '#F4F1E8', ivory: '#FCFAF5',
 };
 
 const shared = {
@@ -83,37 +83,39 @@ export const LIGHT: Palette = {
   shadeTo: [140, 164, 212],
 };
 
-// Warm graphite, not navy. The instrument is a raised graphite panel with the same brass highlights.
+// Dark mode is Service Navy, the logo's own colour: navy page, slightly lighter navy cards, and a deeper navy
+// instrument with the same brass highlights. Selected keys use a brighter blue so they stand out from the cards.
 export const DARK: Palette = {
   ...shared,
   scheme: 'dark',
-  bg: BRAND.graphite,
-  surface: '#201F1D',
-  row: '#282724',
-  band: '#1B1A18',
-  border: '#3A3833',
-  line: '#2C2B28',
+  bg: BRAND.navy,
+  surface: '#1A3158',
+  row: '#213962',
+  band: '#172D53',
+  border: '#2F4875',
+  line: '#243C66',
   text: '#E9E5DC',
   ink: '#F3EFE6',
-  muted: '#BDB7AB',
-  muted2: '#9A9488',
+  muted: '#C3CBDA',
+  muted2: '#A3AFC6',
   steel: BRAND.signal,
-  sel: BRAND.blue,
-  navy: '#2B2926',
+  sel: '#3D6CC2',
+  brand: '#3D6CC2',
+  navy: '#0D1C38',
   white: '#F3EFE6',
-  onGold: BRAND.graphite,
-  goldSoft: '#3A3020',
+  onGold: BRAND.navy,
+  goldSoft: '#2A3A5C',
   goldInk: '#E2B85A',
   green: '#8DBF7A',
   red: '#F08A96',
-  nightLine: '#45423C',
-  nightCard: '#35322E',
-  nightTrack: '#1C1B19',
-  nightMuted: '#B3AC9F',
-  nightText: '#D6D0C4',
-  nightText2: '#ECE7DD',
-  shadeFrom: [32, 31, 29],
-  shadeTo: [62, 92, 150],
+  nightLine: '#2B4170',
+  nightCard: '#1C3360',
+  nightTrack: '#081429',
+  nightMuted: '#A9B6CF',
+  nightText: '#CDD6E6',
+  nightText2: '#E6EBF3',
+  shadeFrom: [26, 49, 88],
+  shadeTo: [70, 108, 180],
 };
 
 // One family, two widths. Archivo Expanded carries headlines and every number (wide, steady, like an

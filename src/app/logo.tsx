@@ -74,8 +74,8 @@ export default function Logo() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 16 }}>
             {([
               ['Primary: navy', 'The logo. Service Navy chevrons standing alone on light pages. Header, footer, favicon, app icon, print.', BRAND.ivory, <Mark key="m" size={120} color={BRAND.navy} />],
-              ['Dark mode', 'Soft white #F3EFE6 on graphite. The site switches automatically.', BRAND.graphite, <Mark key="m" size={120} color="#F3EFE6" />],
-              ['Reversed', 'Pure white on navy surfaces: the results panel, photos.', BRAND.navy, <MarkSolid key="m" size={120} color="#FFFFFF" />],
+              ['Dark mode', 'Soft white #F3EFE6 on Service Navy, the dark-mode page colour. The site switches automatically.', BRAND.navy, <Mark key="m" size={120} color="#F3EFE6" />],
+              ['Reversed', 'Pure white on the deep navy results panel and on photos.', '#0D1C38', <MarkSolid key="m" size={120} color="#FFFFFF" />],
               ['Flag colour (secondary)', 'Blue star field, red stripes. Only for special moments, like Veterans Day or merch. Never in the header.', BRAND.ivory, <MarkColor key="m" size={120} />],
             ] as const).map(([name, use, bg, mark]) => (
               <Panel key={name} style={{ flexGrow: 1, flexBasis: 220, maxWidth: 280 }}>
