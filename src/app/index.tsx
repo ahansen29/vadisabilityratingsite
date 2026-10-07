@@ -13,6 +13,7 @@ import { LIMBS, MAX_RATINGS, TENS, toHash, useProfile, type Limb, type Profile }
 import { BAR_PALETTE, barInk, F, PILL, R, R_KEY, WIDE, type Palette } from '@/lib/theme';
 import { Icon } from '@/components/Icon';
 import { MarkSolid } from '@/components/Mark';
+import { Ribbon } from '@/components/Ribbon';
 import { useViewportWidth } from '@/lib/device';
 import { useStyles, useTheme } from '@/lib/themeContext';
 
@@ -290,12 +291,13 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
   const next = data?.next;
   return (
     <View style={st.res} aria-label="Your results">
+      <View style={st.ribbon}><Ribbon height={6} radius={0} /></View>
       <View aria-live="polite" style={st.resTop}>
         <View>
           <Text style={st.resLabel}>Combined VA rating</Text>
           <View style={st.bigRow}>
             <Text style={st.big}>{data?.combined ?? 0}<Text style={st.bigPct}>%</Text></Text>
-            {data?.combined ? <MarkSolid size={36} color={C.white} fold={0.7} /> : null}
+            {data?.combined ? <MarkSolid size={40} color={C.white} /> : null}
           </View>
         </View>
         <View style={st.resPay}>
@@ -332,7 +334,7 @@ function Results({ data, profile }: { data: CalculateResult | null; profile: Pro
                 {next.needOneRating ? `One more condition rated ${next.needOneRating}% or higher would get you to ${next.target}%.` : `Reaching ${next.target}% would take more than one new condition.`}
               </Text>
               <Text style={st.resText}>{next.target}% pays {money(next.targetMonthly)}/month for your household, {money(next.increase)} more.</Text>
-              <Btn kind="link" href="/increase-rating" label="How to increase your rating" style={{ alignSelf: 'flex-start' }} />
+              <Text style={{ paddingVertical: 6 }}><TextLink href="/increase-rating" style={{ color: C.sky, fontSize: 17 }}>How to increase your rating</TextLink></Text>
             </>
           )}
         </View>
@@ -464,12 +466,14 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   famLabel: { fontFamily: F.bodySemi, fontSize: 17, color: C.text },
   famHint: { fontFamily: F.body, fontSize: 14, color: C.muted2 },
   // The result instrument: the one dark surface on the page. Every answer on the site lives on one of these.
-  res: { backgroundColor: C.navy, borderRadius: R, padding: 28, borderWidth: C.scheme === 'dark' ? 1 : 0, borderColor: C.nightLine },
+  res: { backgroundColor: C.navy, borderRadius: R, padding: 28, overflow: 'hidden', borderWidth: C.scheme === 'dark' ? 1 : 0, borderColor: C.nightLine },
+  // The brand ribbon runs along the panel's top edge.
+  ribbon: { marginTop: -28, marginHorizontal: -28, marginBottom: 22 },
   resTop: { gap: 18 },
   resLabel: { fontFamily: F.mono, fontSize: 14, color: C.nightMuted },
   big: { fontFamily: F.num, fontSize: 104, lineHeight: 100, letterSpacing: -5, color: C.white, fontVariant: ['tabular-nums'], marginTop: 6 },
   bigPct: { fontSize: 44, letterSpacing: 0, color: C.gold },
-  // The brand V stamps the answer once there is one.
+  // The brand chevrons stamp the answer once there is one.
   bigRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
   resPay: { paddingTop: 16, borderTopWidth: 1, borderTopColor: C.nightLine },
   month: { fontFamily: F.num, fontSize: 34, lineHeight: 40, marginTop: 2, letterSpacing: -0.8, color: C.white, fontVariant: ['tabular-nums'] },

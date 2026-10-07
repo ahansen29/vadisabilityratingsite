@@ -1,5 +1,5 @@
 // The logo concepts for the test-site Logo page: six brandmark ideas, then the two V favorites. They sit on the page with no tile behind them.
-// The official mark is concept A, the Flag V (Mark.tsx), shown with no tile.
+// The official mark is now C1, the Stars & Stripes Chevrons (LogoChevrons.ts, Mark.tsx).
 import Svg, { Path } from 'react-native-svg';
 
 // A fill of BG is a cut-out, painted in the page background (the dog tag's side notch).
@@ -54,7 +54,7 @@ export const CONCEPTS: Concept[] = [
     key: 'A',
     name: 'Flag V',
     idea: 'A V cut from a folded flag. The two blues are the two sides of the fold.',
-    note: 'Official mark, the original favorite. The site’s colours, header, icons and share image are built from it.',
+    note: 'The original favorite. Was the official mark before the Stars & Stripes Chevrons.',
     paths: [['M2.50 4.50 L13.70 4.50 L20.00 16.50 L20.00 35.50Z', '#2C5299'], ['M37.50 4.50 L26.30 4.50 L20.00 16.50 L20.00 35.50Z', '#3D6CC2'], ['M10.90 6.50 L11.64 8.78 L14.04 8.78 L12.10 10.19 L12.84 12.47 L10.90 11.06 L8.96 12.47 L9.70 10.19 L7.76 8.78 L10.16 8.78ZM29.10 6.50 L29.84 8.78 L32.24 8.78 L30.30 10.19 L31.04 12.47 L29.10 11.06 L27.16 12.47 L27.90 10.19 L25.96 8.78 L28.36 8.78ZM20.00 22.10 L20.74 24.38 L23.14 24.38 L21.20 25.79 L21.94 28.07 L20.00 26.66 L18.06 28.07 L18.80 25.79 L16.86 24.38 L19.26 24.38Z', '#FBFCFD']],
   },
   {

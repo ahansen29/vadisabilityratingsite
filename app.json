@@ -23,8 +23,8 @@
       "bundler": "metro",
       "output": "static",
       "name": "VA Disability Rating Tools",
-      "themeColor": "#F5F7FA",
-      "backgroundColor": "#F5F7FA"
+      "themeColor": "#F4F1E8",
+      "backgroundColor": "#F4F1E8"
     },
     "plugins": [
       "expo-router",

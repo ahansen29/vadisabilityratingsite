@@ -1,7 +1,8 @@
-// Design tokens, built from the Flag V mark. Flag blue is the brand: primary buttons, selected keys, links.
-// Answers sit on the navy "instrument" panel (a deep version of flag blue) in both themes; on that panel the
-// highlight is signal blue (the `gold` token, kept by name so components didn't churn). Fold blue is the lit side
-// of the fold in the mark. The mark has no red, and the UI keeps red for errors only.
+// Design tokens, from the brand kit (the Brand tab). Service Navy anchors headings and the results "instrument";
+// Flag Blue is for action (primary buttons, selected keys, links); Medal Brass is the highlight on the instrument
+// (the % sign, progress, totals; the `gold` token); Field Olive means done or verified; Old Glory Red lives in the
+// mark and brand details only, never on buttons. Light mode is warm parchment with soft ivory cards instead of
+// stark white; dark mode is warm graphite rather than blue.
 export type Palette = {
   scheme: 'light' | 'dark';
   bg: string;        // page background
@@ -18,11 +19,11 @@ export type Palette = {
   sel: string;       // selected buttons / chips
   navy: string;      // the result instrument (and the phone summary bar)
   white: string;     // text on navy / selected
-  onGold: string;    // text on signal blue
-  gold: string;      // signal blue: highlights on the navy instrument (the % sign, progress, totals)
+  onGold: string;    // text on brass
+  gold: string;      // medal brass: highlights on the instrument (the % sign, progress, totals)
   brand: string;     // flag blue: primary buttons and selected states on the page
   onBrand: string;   // text on flag blue
-  goldSoft: string;  // soft blue tint: badges, highlighted rows, notes
+  goldSoft: string;  // soft brass tint: badges, highlighted rows, notes
   goldInk: string;   // text on goldSoft, and accent text on light surfaces
   green: string;
   red: string;
@@ -37,70 +38,82 @@ export type Palette = {
   shadeTo: [number, number, number];   // pay chart: highest pay
 };
 
-// The mark's own colours (blue and fold blue), plus the navy and signal blue built from them.
-export const BRAND = { blue: '#2C5299', fold: '#3D6CC2', navy: '#12224A', signal: '#9DC0FF' };
+// The kit's named colours. The mark uses blue, red and white.
+export const BRAND = {
+  navy: '#14284B', blue: '#2C5299', red: '#B22234', brass: '#C8962E', olive: '#4E6B3E', signal: '#9DC0FF',
+  parchment: '#F4F1E8', ivory: '#FCFAF5', graphite: '#161514',
+};
 
 const shared = {
-  navy: BRAND.navy,
-  white: '#FBFCFD',
-  onGold: BRAND.navy,
-  gold: BRAND.signal,
+  gold: BRAND.brass,
   brand: BRAND.blue,
   onBrand: '#FFFFFF',
-  sky: '#BBD2FF',
-  nightLine: '#2A3D66',
-  nightCard: '#1A2D5A',
-  nightTrack: '#0B1633',
-  nightMuted: '#A3B2CE',
-  nightText: '#CBD5E8',
-  nightText2: '#E3E9F4',
+  sky: BRAND.signal,
 };
 
 export const LIGHT: Palette = {
   ...shared,
   scheme: 'light',
-  bg: '#F5F7FA',
-  surface: '#FFFFFF',
-  row: '#EEF2F7',
-  band: '#E9EEF5',
-  border: '#D0D8E3',
-  line: '#E2E8F0',
+  bg: BRAND.parchment,
+  surface: BRAND.ivory,
+  row: '#F0ECE2',
+  band: '#ECE7DB',
+  border: '#DAD3C3',
+  line: '#E6E0D2',
   text: '#18233A',
   ink: BRAND.navy,
-  muted: '#44506A',
-  muted2: '#5A6680',
+  muted: '#4A5367',
+  muted2: '#5E6678',
   steel: BRAND.blue,
   sel: BRAND.blue,
-  goldSoft: '#E4ECFA',
-  goldInk: '#23468C',
-  green: '#23704A',
+  navy: BRAND.navy,
+  white: '#FBF8F1',
+  onGold: BRAND.navy,
+  goldSoft: '#F3E8CC',
+  goldInk: '#7A5810',
+  green: BRAND.olive,
   red: '#B42E3F',
-  shadeFrom: [245, 247, 250],
-  shadeTo: [132, 160, 218],
+  nightLine: '#2B4170',
+  nightCard: '#1C3460',
+  nightTrack: '#0C1A33',
+  nightMuted: '#A9B6CF',
+  nightText: '#CDD6E6',
+  nightText2: '#E6EBF3',
+  shadeFrom: [244, 241, 232],
+  shadeTo: [140, 164, 212],
 };
 
+// Warm graphite, not navy. The instrument is a raised graphite panel with the same brass highlights.
 export const DARK: Palette = {
   ...shared,
   scheme: 'dark',
-  navy: '#15264F',
-  bg: '#09101F',
-  surface: '#101A2C',
-  row: '#16223A',
-  band: '#0D1628',
-  border: '#283652',
-  line: '#1B2740',
-  text: '#E4E8EE',
-  ink: '#F4F6FB',
-  muted: '#B4BFD2',
-  muted2: '#8E9AB2',
+  bg: BRAND.graphite,
+  surface: '#201F1D',
+  row: '#282724',
+  band: '#1B1A18',
+  border: '#3A3833',
+  line: '#2C2B28',
+  text: '#E9E5DC',
+  ink: '#F3EFE6',
+  muted: '#BDB7AB',
+  muted2: '#9A9488',
   steel: BRAND.signal,
   sel: BRAND.blue,
-  goldSoft: '#16294F',
-  goldInk: '#AFC9FF',
-  green: '#6FCF97',
+  navy: '#2B2926',
+  white: '#F3EFE6',
+  onGold: BRAND.graphite,
+  goldSoft: '#3A3020',
+  goldInk: '#E2B85A',
+  green: '#8DBF7A',
   red: '#F08A96',
-  shadeFrom: [16, 26, 44],
-  shadeTo: [44, 82, 153],
+  nightLine: '#45423C',
+  nightCard: '#35322E',
+  nightTrack: '#1C1B19',
+  nightMuted: '#B3AC9F',
+  nightText: '#D6D0C4',
+  nightText2: '#ECE7DD',
+  shadeFrom: [32, 31, 29],
+  shadeTo: [62, 92, 150],
 };
 
 // One family, two widths. Archivo Expanded carries headlines and every number (wide, steady, like an
@@ -133,7 +146,7 @@ export function shade(C: Palette, t: number) {
   return `rgb(${C.shadeFrom.map((x, i) => Math.round(x + (C.shadeTo[i] - x) * t)).join(',')})`;
 }
 
-// "How your ratings combine" bar, on navy: signal blue for the first (largest) rating, then pale steel that
+// "How your ratings combine" bar, on the instrument: brass for the first (largest) rating, then pale steel that
 // dims as each later rating takes a smaller share of what's left. barInk gives readable text for each slice.
-export const BAR_PALETTE = ['#9DC0FF', '#DCE5F2', '#C2D0E6', '#A6B9D8', '#8AA2C9', '#6F8BBA', '#5A77A8', '#4A6596'];
-export const barInk = (i: number) => ((i % BAR_PALETTE.length) < 6 ? '#12224A' : '#FBFCFD');
+export const BAR_PALETTE = ['#C8962E', '#DCE5F2', '#C2D0E6', '#A6B9D8', '#8AA2C9', '#6F8BBA', '#5A77A8', '#4A6596'];
+export const barInk = (i: number) => ((i % BAR_PALETTE.length) < 6 ? '#14284B' : '#FBF8F1');

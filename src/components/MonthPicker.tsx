@@ -106,7 +106,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   fieldOpen: { borderColor: C.steel, borderWidth: 2, paddingVertical: 10, paddingHorizontal: 11 },
   value: { flex: 1, fontFamily: F.bodySemi, fontSize: 17, color: C.text },
   caret: { fontSize: 14, color: C.steel },
-  panel: { marginTop: 6, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 14, maxWidth: 360, shadowColor: '#12224A', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  panel: { marginTop: 6, backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 14, maxWidth: 360, shadowColor: '#14284B', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
   panelLabel: { fontFamily: F.monoSemi, fontSize: 11, color: C.muted2, marginBottom: 8 },
   years: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   yr: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: C.border },

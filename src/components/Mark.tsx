@@ -1,40 +1,32 @@
 import Svg, { Path } from 'react-native-svg';
 
-// The brand mark: the Flag V. A V cut from a folded flag; the two blues are the two sides of the fold,
-// and the three stars are the flag's field. V for veteran, and for VA. It sits on the page with no tile behind it.
-export const FOLD_LEFT = 'M2.5 4.5H13.7L20 16.5V35.5Z';
-export const FOLD_RIGHT = 'M37.5 4.5H26.3L20 16.5V35.5Z';
-const STAR_LEFT = 'M10.9 6.5L11.64 8.78H14.04L12.1 10.19L12.84 12.47L10.9 11.06L8.96 12.47L9.7 10.19L7.76 8.78H10.16Z';
-const STAR_RIGHT = 'M29.1 6.5L29.84 8.78H32.24L30.3 10.19L31.04 12.47L29.1 11.06L27.16 12.47L27.9 10.19L25.96 8.78H28.36Z';
-// The centre star straddles the fold, so each side carries its own half (used for the cut-outs below).
-const STAR_MID_L = 'M20 22.1L19.26 24.38H16.86L18.8 25.79L18.06 28.07L20 26.66Z';
-const STAR_MID_R = 'M20 22.1L20.74 24.38H23.14L21.2 25.79L21.94 28.07L20 26.66Z';
-export const STARS = `${STAR_LEFT}${STAR_RIGHT}M20 22.1L20.74 24.38H23.14L21.2 25.79L21.94 28.07L20 26.66L18.06 28.07L18.8 25.79L16.86 24.38H19.26Z`;
+// The brand mark: the Stars & Stripes Chevrons (concept C1). Two rank chevrons cut from the flag: the blue star
+// field on top, red and white stripes below. Earned rank, in flag form. Drawn on a 256 grid with 30° arms; it sits
+// on the page with no tile behind it. Source and renders: brand/chevrons/ at the workspace root.
+export const FIELD = 'M24 98.02L128 37.98L232 98.02V144.02L128 83.98L24 144.02Z';
+export const STARS = 'M70 79.96L73.26 89.98L83.79 89.98L75.27 96.18L78.52 106.19L70 100L61.48 106.19L64.73 96.18L56.21 89.98L66.74 89.98ZM128 46.48L131.26 56.5L141.79 56.5L133.27 62.69L136.52 72.71L128 66.52L119.48 72.71L122.73 62.69L114.21 56.5L124.74 56.5ZM186 79.96L189.26 89.98L199.79 89.98L191.27 96.18L194.52 106.19L186 100L177.48 106.19L180.73 96.18L172.21 89.98L182.74 89.98Z';
+export const STRIPES = 'M24 168.02L128 107.98L232 168.02V186.02L128 125.98L24 186.02ZM24 196.02L128 135.98L232 196.02V214.02L128 153.98L24 214.02Z';
 
 export const MARK_PATHS: [string, string][] = [
-  [FOLD_LEFT, '#2C5299'],
-  [FOLD_RIGHT, '#3D6CC2'],
+  [FIELD, '#2C5299'],
   [STARS, '#FFFFFF'],
+  [STRIPES, '#B22234'],
 ];
-
-// Single-colour drawing, stars cut out, for one-colour uses and the navy panel.
-export const MARK_SOLID = [FOLD_LEFT + STAR_LEFT + STAR_MID_L, FOLD_RIGHT + STAR_RIGHT + STAR_MID_R];
 
 export function Mark({ size = 32 }: { size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
+    <Svg width={size} height={size} viewBox="0 0 256 256" aria-hidden>
       {MARK_PATHS.map(([d, fill], i) => <Path key={i} d={d} fill={fill} />)}
     </Svg>
   );
 }
 
-// The mark in one colour, e.g. white on the navy result panel. `fold` dims the right side so the fold
-// still reads (0.7 for the reversed mark); leave it at 1 for true one-ink print.
-export function MarkSolid({ size = 32, color, fold = 1 }: { size?: number; color: string; fold?: number }) {
+// The mark in one colour, stars cut out, white stripes left as gaps: white on the results panel, one ink in print.
+export function MarkSolid({ size = 32, color }: { size?: number; color: string }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
-      <Path d={MARK_SOLID[0]} fill={color} fillRule="evenodd" />
-      <Path d={MARK_SOLID[1]} fill={color} fillOpacity={fold} fillRule="evenodd" />
+    <Svg width={size} height={size} viewBox="0 0 256 256" aria-hidden>
+      <Path d={FIELD + STARS} fill={color} fillRule="evenodd" />
+      <Path d={STRIPES} fill={color} />
     </Svg>
   );
 }

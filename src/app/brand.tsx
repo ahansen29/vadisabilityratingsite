@@ -2,18 +2,18 @@
 // its own (no logo in it), so it works with whichever mark is chosen. Nothing here changes the live site's colours.
 import { Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { Ribbon } from '@/components/Ribbon';
 import { Btn, Hero, MonoLabel, PageHead, Panel, PanelTitle, Wrap } from '@/components/ui';
 import ratesJson from '@/data/rates.json';
 import { SHOW_EXTRAS } from '@/lib/flags';
 import { money } from '@/lib/format';
-import { F } from '@/lib/theme';
+import { BRAND, F } from '@/lib/theme';
 import { useTheme } from '@/lib/themeContext';
 import NotFound from './+not-found';
 
 // The kit's colours. Contrast figures are WCAG ratios against white, worked out once.
 const K = {
-  navy: '#14284B', blue: '#2C5299', parchment: '#F7F4EC', ink: '#18233A', steel: '#55617A',
-  red: '#B22234', brass: '#C8962E', brassInk: '#8A6414', olive: '#4E6B3E', signal: '#9DC0FF',
+  ...BRAND, ink: '#18233A', steel: '#55617A', brassInk: '#7A5810',
   sky: '#E3ECFA', brassSoft: '#F6ECD3', oliveSoft: '#E6EDDD', redSoft: '#F7E1E3',
 };
 
@@ -21,8 +21,10 @@ type Swatch = { name: string; hex: string; rgb: string; role: string; contrast: 
 const CORE: Swatch[] = [
   { name: 'Service Navy', hex: K.navy, rgb: '20 40 75', role: 'The anchor. Headlines, the results panel, footers.', contrast: '14.6:1 on white · any text', dark: true },
   { name: 'Flag Blue', hex: K.blue, rgb: '44 82 153', role: 'Action. Primary buttons, links, selected keys.', contrast: '7.6:1 on white · any text', dark: true },
-  { name: 'Parchment', hex: K.parchment, rgb: '247 244 236', role: 'Page background. Warm like a discharge paper, not cold app grey.', contrast: 'Navy on it: 13.3:1' },
+  { name: 'Parchment', hex: K.parchment, rgb: '244 241 232', role: 'Page background. Warm like a discharge paper, not cold app grey.', contrast: 'Navy on it: 13.0:1' },
+  { name: 'Ivory', hex: K.ivory, rgb: '252 250 245', role: 'Cards and panels. Soft, never stark white.', contrast: 'Ink on it: 15.0:1' },
   { name: 'Ink', hex: K.ink, rgb: '24 35 58', role: 'Reading text.', contrast: '15.7:1 on white', dark: true },
+  { name: 'Graphite', hex: K.graphite, rgb: '22 21 20', role: 'Dark mode background. Warm charcoal, not navy.', contrast: 'Soft white text on it: 14.5:1', dark: true },
 ];
 const ACCENTS: Swatch[] = [
   { name: 'Old Glory Red', hex: K.red, rgb: '178 34 52', role: 'Commitment. Brand moments only: the service stripe, ribbons, a key fact.', contrast: '6.6:1 on white', dark: true },
@@ -43,18 +45,7 @@ const VALUES: [string, string, string][] = [
 const MIX: [string, string, number][] = [
   ['Parchment', K.parchment, 52], ['Navy', K.navy, 24], ['Flag Blue', K.blue, 12], ['Brass', K.brass, 5], ['Olive', K.olive, 4], ['Red', K.red, 3],
 ];
-// The ribbon: a service-ribbon bar in the value colours, Flag Blue at the ends so it shows on navy and on white.
-// The kit's signature, used as a top edge or divider.
-const RIBBON: [string, number][] = [[K.blue, 3], ['#FFFFFF', 1], [K.red, 2], ['#FFFFFF', 1], [K.brass, 2], ['#FFFFFF', 1], [K.olive, 2], ['#FFFFFF', 1], [K.blue, 3]];
 const STAR = 'M12 2.5l2.24 6.9h7.26l-5.87 4.26 2.24 6.9L12 16.3l-5.87 4.26 2.24-6.9L2.5 9.4h7.26z';
-
-function Ribbon({ height = 10, radius = 3 }: { height?: number; radius?: number }) {
-  return (
-    <View style={{ flexDirection: 'row', height, borderRadius: radius, overflow: 'hidden' }}>
-      {RIBBON.map(([c, f], i) => <View key={i} style={{ flex: f, backgroundColor: c }} />)}
-    </View>
-  );
-}
 
 function StarRule({ color, line }: { color: string; line: string }) {
   return (
@@ -99,7 +90,7 @@ export default function Brand() {
   return (
     <View>
       <PageHead crumbs={[['Brand kit', '/brand']]} title="Brand kit" description="Brand colours, type and rules." noindex />
-      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It stands on its own: no logo in it, so it works with whichever mark wins. Nothing here changes the live site yet." />
+      <Hero eyebrow="Test site only" title="Brand kit" lead="A warmer, more colourful system that says trust and commitment. It now runs the test site: parchment and soft ivory instead of stark white, warm graphite in dark mode, and the Stars & Stripes Chevrons as the mark." />
 
       {section(
         <>
@@ -212,7 +203,7 @@ export default function Brand() {
                 <Text style={{ fontFamily: F.body, fontSize: 13, color: '#C9D3E6', marginTop: 6 }}>Exact value 75 · 10 points from 90%</Text>
               </View>
             </View>
-            <View style={{ flexGrow: 1, flexBasis: 300, maxWidth: 460, backgroundColor: K.parchment, borderRadius: 20, padding: 22, borderWidth: 1, borderColor: '#E6E0D2' }}>
+            <View style={{ flexGrow: 1, flexBasis: 300, maxWidth: 460, backgroundColor: K.parchment, borderRadius: 20, padding: 22, borderWidth: 1, borderColor: '#DAD3C3' }}>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                 {pill('Sourced from 38 CFR', K.oliveSoft, K.olive)}
                 {pill('Updated Dec 1, 2026', K.brassSoft, K.brassInk)}
@@ -243,7 +234,7 @@ export default function Brand() {
                 'Let navy and parchment do most of the work.',
                 'Give each accent one meaning and keep it there.',
                 'Pair every colour cue with words or an icon, never colour alone.',
-                'Use brass for highlights on navy; use Brass Ink #8A6414 for brass-coloured text on light pages.',
+                'Use brass for highlights on navy; use Brass Ink #7A5810 for brass-coloured text on light pages.',
               ]],
               ['Don’t', K.red, [
                 'Don’t use red for buttons, or red with blue as big flag blocks. It reads as a claim-shark ad.',

@@ -18,7 +18,7 @@ const FONTS = `
 const RESPONSIVE = `
 @media (min-width: 760px) { [data-only="compact"] { display: none !important; } }
 @media (max-width: 759.98px) { [data-only="wide"] { display: none !important; } }
-body { background-color: #F5F7FA; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { background-color: #F4F1E8; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 @media (max-width: 599.98px) {
   [data-hero="band"] { padding-top: 24px !important; }
   [data-hero="title"] { font-size: 30px !important; line-height: 34px !important; letter-spacing: -0.8px !important; }
@@ -36,9 +36,9 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#09101F" media="(prefers-color-scheme: dark)" />
-        {/* Brand mark: the Flag V, a folded flag cut into a V. */}
+        <meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+        {/* Brand mark: the Stars & Stripes Chevrons. The favicon is the small cut, without stars. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
