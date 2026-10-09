@@ -295,7 +295,7 @@ function Footer({ year, lastUpdatedLabel, bottom }: { year?: number; lastUpdated
           <Text style={st.footName}>VA Disability Rating Tools</Text>
         </View>
         <View style={st.footNav} role="navigation" aria-label="Footer">
-          {[['/combined-ratings-table', 'Combined ratings table'], ['/conditions', 'VA ratings by condition'], ['/about', 'About'], ['/privacy', 'Privacy'], ['/disclaimer', 'Disclaimer'], ['/contact', 'Contact'], ['/learn', 'Guides']].map(([href, label]) => (
+          {[['/pay-rates', 'VA disability pay chart'], ['/combined-ratings-table', 'Combined ratings table'], ['/conditions', 'VA ratings by condition'], ['/about', 'About'], ['/privacy', 'Privacy'], ['/disclaimer', 'Disclaimer'], ['/contact', 'Contact'], ['/learn', 'Guides']].map(([href, label]) => (
             <TextLink key={href} href={href} style={st.footLink}>{label}</TextLink>
           ))}
         </View>

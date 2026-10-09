@@ -428,7 +428,7 @@
         },
         {
           "type": "p",
-          "text": "See the current amounts in the [{year} pay chart](/pay-rates)."
+          "text": "See the current amounts in the [VA disability pay chart](/pay-rates)."
         }
       ]
     },
@@ -440,7 +440,7 @@
       "description": "VA disability rates change every December 1 with the cost-of-living adjustment (COLA). Here is how it works.",
       "cta": {
         "href": "/pay-rates",
-        "label": "See the {year} pay chart"
+        "label": "See the VA disability pay chart"
       },
       "blocks": [
         {
