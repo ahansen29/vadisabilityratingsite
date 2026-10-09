@@ -27,7 +27,12 @@
       "backgroundColor": "#F4F1E8"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": { "web": true }
+        }
+      ],
       "expo-font",
       [
         "expo-splash-screen",

@@ -261,7 +261,7 @@ const makeUi = (C: Palette) => StyleSheet.create({
   wrap: { width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 20 },
   // Hero: on the page itself, left-aligned, so the tool below starts above the fold. No band, no rule.
   hero: { paddingTop: 40, paddingBottom: 8 },
-  eyebrow: { fontFamily: F.mono, fontSize: 15, color: C.muted2, marginBottom: 10 },
+  eyebrow: { fontFamily: F.mono, fontSize: 15, lineHeight: 16, color: C.muted2, marginBottom: 10 },
   heroTitle: { fontFamily: F.head, fontSize: 44, lineHeight: 48, letterSpacing: -1.4, color: C.ink, marginBottom: 12, maxWidth: 860 },
   heroLead: { fontFamily: F.body, fontSize: 19, lineHeight: 29, color: C.muted, maxWidth: 640 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },

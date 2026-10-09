@@ -323,8 +323,9 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   logoText: { fontFamily: F.bodySemi, fontSize: 18, letterSpacing: -0.2, color: C.ink, flexShrink: 1 },
   iconBtn: { width: 44, height: 44, borderRadius: PILL, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.border },
   iconBtnOn: { backgroundColor: C.row },
-  promise: { fontFamily: F.body, fontSize: 15, color: C.muted2, flexShrink: 1 },
-  promiseCompact: { fontSize: 13, marginTop: 6 },
+  promise: { fontFamily: F.body, fontSize: 15, lineHeight: 18, color: C.muted2, flexShrink: 1 },
+  // Fixed line heights: Archivo and the fallback font differ at 'normal', which shifted the page when the font swapped in.
+  promiseCompact: { fontSize: 13, lineHeight: 14, marginTop: 6 },
   promiseBold: { fontFamily: F.bodySemi, color: C.ink },
   navWrap: { backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.line, paddingBottom: 10 },
   tabs: { gap: 2, paddingHorizontal: 12, flexGrow: 1, justifyContent: 'center' },

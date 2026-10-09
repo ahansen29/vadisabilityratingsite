@@ -32,10 +32,20 @@ if (existsSync(join(dist, '+not-found.html'))) renameSync(join(dist, '+not-found
 // Page speed: fonts are self-hosted woff2 declared in +html.tsx. Drop any font preloads Expo adds on its own.
 const htmlFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? htmlFiles(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
+// Page speed: the pre-rendered page is complete without JavaScript, so paint it first. Expo's deferred scripts
+// could finish downloading before the first paint and then hold it back for 1–4 s on phones while React started.
+// Instead: load and run them in order right after the first frame (or after 1 s if no frame comes, e.g. a
+// background tab). Preloading them in <head> was slower: on phone connections they competed with the page and fonts.
+// Links are real <a> tags, so the page works in the meantime.
+const afterPaint = (srcs) => `<script>(function(){var s=${JSON.stringify(srcs)},d=0;function go(){if(d)return;d=1;s.forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e)})}requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1000)})()</script>`;
 for (const f of htmlFiles(dist)) {
-  const html = readFileSync(f, 'utf8')
+  let html = readFileSync(f, 'utf8')
     .replace(/<link rel="preload" href="[^"]+\.ttf" as="font" crossorigin="" \/>/g, '')
     .replace(/font-display:auto/g, 'font-display:swap');
+  const srcs = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map((m) => m[1]);
+  if (srcs.length) {
+    html = html.replace(/<script src="[^"]+" defer><\/script>/g, '').replace('</body>', afterPaint(srcs) + '</body>');
+  }
   writeFileSync(f, html);
 }
 

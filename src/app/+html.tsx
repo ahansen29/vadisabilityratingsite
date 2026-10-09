@@ -4,6 +4,8 @@ import type { PropsWithChildren } from 'react';
 
 // Until the app knows the screen width it renders both headers; CSS shows the right one immediately,
 // so phones never flash the desktop tabs and desktops never flash the phone menu.
+const FONT_FILES = ['Archivo-Regular', 'Archivo-Medium', 'Archivo-SemiBold', 'ArchivoExpanded-SemiBold', 'ArchivoExpanded-Bold'];
+
 // Self-hosted Archivo cuts (latin subset, ~14 KB each). The family names match the ones native loads.
 const FONTS = `
 @font-face { font-family: 'Archivo-Regular'; src: url(/fonts/Archivo-Regular.woff2) format('woff2'); font-display: swap; }
@@ -44,8 +46,8 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="author" content="VA Disability Rating Tools, built by a U.S. veteran" />
-        <link rel="preload" href="/fonts/Archivo-Regular.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/ArchivoExpanded-SemiBold.woff2" as="font" type="font/woff2" crossOrigin="" />
+        {/* Preload every cut (~14 KB each) so text first paints in Archivo; a late swap reflowed the page (layout shift). */}
+        {FONT_FILES.map((f) => <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="" />)}
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: FONTS }} />
         <style dangerouslySetInnerHTML={{ __html: RESPONSIVE }} />
